@@ -1,6 +1,6 @@
 // The quick-start instructions are localized. The rest of the catalog is in English.
 const starts = {
- en:['English','Make your first clip','Hello, world!','Open the example and replace the title.','Choose a shape for your screen.','Select “Save video” and stay on this tab for four seconds.','Try the example'],
+ en:['English','Make your first moving title','Hello, world!','Open the example and type a few words.','Pick Vertical for a Reel or Wide for YouTube.','Select “Save video” and stay on this tab for four seconds.','Make my title'],
  es:['Español','Crea tu primer vídeo','¡Hola, mundo!','Abre el ejemplo y cambia el título.','Elige el formato de pantalla.','Pulsa «Save video» y deja esta pestaña abierta y visible durante cuatro segundos.','Probar el ejemplo'],
  pt:['Português','Crie seu primeiro vídeo','Olá, mundo!','Abra o exemplo e altere o título.','Escolha o formato da tela.','Clique em “Save video” e mantenha a aba visível por quatro segundos.','Testar o exemplo'],
  fr:['Français','Créez votre première vidéo','Bonjour le monde !','Ouvrez l’exemple et changez le titre.','Choisissez un format d’écran.','Cliquez sur « Save video » et restez sur cet onglet pendant quatre secondes.','Essayer l’exemple'],

@@ -1,74 +1,65 @@
 # Awesome AI Video Skills
 
-**[Browse all 140 skills](WORKFLOWS.md)** · **[Use in Claude, ChatGPT or Antigravity](SETUP.md)** · **[Get one skill](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-quiz-reveal)**
+**[Make a clip](https://shamimnasir.github.io/awesome-ai-video-skills/)** · **[Browse 108 video plans](WORKFLOWS.md)** · [Follow your first edit](GUIDE.md) · [♡ Sponsor this project](SPONSOR.md)
 
-**[Open the gallery](https://shamimnasir.github.io/awesome-ai-video-skills/)** · **[Follow the beginner guide](GUIDE.md)** · [Download for offline use](https://github.com/shamimnasir/awesome-ai-video-skills/archive/refs/heads/main.zip)
+Need an opening for a Reel? Type a few words, pick your colors and save a **silent 4-second animation**. You can put it straight into a video you’re editing. No account, payment or AI credits needed.
 
-Make a **silent 4-second clip** in your browser, or take a ready-to-edit prompt into your AI assistant to plan a longer video. The browser editor is free and works without an account, API key or coding experience.
+Want help planning an entire video? Choose a plan and copy the message into your favorite AI chat. You’ll get a starting point for **what to film, what to say and where to cut**.
 
-## Will this use my credits?
+[![Moving titles, a logo reveal, an animated chart and a countdown. Open the clip maker.](cover.svg)](https://shamimnasir.github.io/awesome-ai-video-skills/)
 
-| Action | Cost |
+## What are you making?
+
+| I want to… | Start here | Have this ready |
+| --- | --- | --- |
+| Give my Short a bold opening | [Make a moving title](https://shamimnasir.github.io/awesome-ai-video-skills/#video-kinetic-headline) | A few words |
+| Get viewers to guess before I reveal the answer | [Plan a quiz](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-quiz-reveal) | One question and three choices |
+| Turn a podcast into a social clip | [Plan a podcast highlight](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-podcast-pulse) | Your favorite line from the episode |
+| Show what makes a product useful | [Plan a product video](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-product-spotlight) | A photo and one benefit |
+| Turn holiday photos into a story | [Plan a photo essay](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-photo-essay) | Three to six photos |
+| Teach something without speaking | [Plan a silent tutorial](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-silent-tutorial) | A recording of the steps |
+| Add a second language | [Plan bilingual captions](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-bilingual-subtitles) | The words spoken and a translation |
+
+## Make your first clip
+
+1. [Open the moving title](https://shamimnasir.github.io/awesome-ai-video-skills/#video-kinetic-headline). Change **MOVE** to **My first solo trip**.
+2. Pick **Vertical** for Reels or Shorts, **Wide** for YouTube or **Square** for a feed post.
+3. Choose **Save video**. Keep the tab visible for four seconds. Play the result and look in Downloads.
+4. In your usual editor, add the saved file before your first shot. Trim it to fit the music.
+
+## Get a plan for a full video
+
+Open [Video plans](https://shamimnasir.github.io/awesome-ai-video-skills/#skills), pick one and press **Copy for AI chat**. Paste it into Claude, ChatGPT or Antigravity. Add a sentence about your own video before pressing Send.
+
+> I’m making a 20-second Reel about my bakery. I have clips of kneading, baking and slicing a loaf. Give me a shot list with short captions. I won’t be recording a voiceover.
+
+Use the reply to arrange your footage. A chat may give you a script or instructions. Creating a finished video requires an editor or an assistant with video tools.
+
+**[How to use your own AI account](SETUP.md)** · [See a finished 12-second editing plan](GUIDE.md#make-a-12-second-quiz)
+
+## What’s free?
+
+| You do this | What to expect |
 | --- | --- |
-| Preview, copy instructions, download a ZIP or save the 4-second clip | **Zero AI credits.** The browser draws and records the animation locally. |
-| Paste instructions into an assistant and send a request | Your provider’s usage limits and credit settings apply. |
-| Generate voice, images or video with another service | That service may charge separately. Check before running it. |
+| Preview a design, save a short clip or download a plan | Free. Your browser does the work. |
+| Send a message to an AI assistant | Your account’s usage limits and credit settings apply. |
+| Ask another service to create footage, narration or music | Check that service’s price before you start. |
 
-## Use one skill independently
+The gallery pairs **108 project ideas** with **12 sample animation styles**. You can edit the title, colors and screen shape. A sample map, chart or sound bar shows the look. It won’t automatically use your route, numbers or recording.
 
-1. Pick [Quiz reveal](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-quiz-reveal), [Product spotlight](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-product-spotlight) or [any other skill](WORKFLOWS.md).
-2. Select **Copy instructions**. Paste them into Claude, ChatGPT or Antigravity and add your topic. For example, “Plan a 12-second Spanish vocabulary quiz. Give me a script only. Do not call paid tools.”
-3. To keep a reusable skill, choose **Download one skill (.zip)** and follow the instructions for [Claude](SETUP.md#claude), [ChatGPT](SETUP.md#chatgpt) or [Google Antigravity](SETUP.md#google-antigravity). The ZIP contains written directions. Your assistant needs separate tools to render the full video.
+The **140 video plans and extras** include those same 108 original ideas plus 32 optional skills from other teams. A skill is a set of directions an AI assistant can follow. The **116 editing tools** are links to separate projects. Some require technical help.
 
-[![Open the motion gallery with sample text, orbit, chart and countdown designs](cover.svg)](https://shamimnasir.github.io/awesome-ai-video-skills/)
+## About the creator
 
-## Start with one title
+I’m **Nasir Uddin Shamim**. I built this collection to help you turn an idea into a first cut, whether you edit on your phone or at a desk.
 
-1. [Open the title editor](https://shamimnasir.github.io/awesome-ai-video-skills/#video-kinetic-headline). Replace **MOVE** with a short title such as **Weekend in Lisbon**.
-2. Choose **9:16 · Portrait** for a phone, **16:9 · Landscape** for a wide screen or **1:1 · Square** for a square post.
-3. Select **Save video** and keep the tab visible for four seconds. Play the recording in the editor and look for the WebM or MP4 file in Downloads. For a single frame, choose **Save image (PNG)**.
+**Projects I’ve created**  
+[ZellaHQ.com](https://zellahq.com/) · [ProCreators.io](https://procreators.io/) · [NerdsX.Com](https://nerdsx.com/) · [PrintXPDF.Com](https://printxpdf.com/) · [Posora.com](https://posora.com/) · [AIinBangla.Com](https://aiinbangla.com/)
 
-The [gallery home page](https://shamimnasir.github.io/awesome-ai-video-skills/) offers quick-start instructions in **English · Español · Português · Français · Deutsch · العربية · हिन्दी · বাংলা · 中文 · 日本語 · Bahasa Indonesia · 한국어**. The full guide, controls and catalog are in English. You can type your own title and request narration and captions in another language.
+**Coded from Dhaka, Bangladesh**
 
-## Find a workflow in under a minute
+[![Sponsor this project](sponsor.svg)](SPONSOR.md)
 
-**[Browse the complete list on GitHub](WORKFLOWS.md)** to compare the inputs and quality checks for every project. In the gallery, select **Start here** for simple ideas, **Use your media** for projects using existing assets or **With a reference** for projects that rely on sources. Narrow the list by video type.
+[Suggest a video idea](CONTRIBUTING.md) · [Download the offline version](https://github.com/shamimnasir/awesome-ai-video-skills/archive/refs/heads/main.zip) · [Project review](AUDIT.md) · [License](LICENSE)
 
-Select **Download 108 workflows (.zip)** in the gallery for the complete set of original instructions. Extract the archive and open the file named **SKILL.md** inside a project folder. You can read it in any text editor. The download contains instructions, not rendered videos or third-party software.
-
-## What do you want to make?
-
-| Goal | Open an example | What to bring for a longer project |
-| --- | --- | --- |
-| Introduce a product | [Product spotlight](https://shamimnasir.github.io/awesome-ai-video-skills/#video-product-spotlight) | Your photo and one verified benefit |
-| Explain a journey | [Route trace](https://shamimnasir.github.io/awesome-ai-video-skills/#video-route-trace) | Two places and a reliable map source |
-| Share an interview | [Podcast pulse](https://shamimnasir.github.io/awesome-ai-video-skills/#video-podcast-pulse) | Your recording and speaker names |
-| Teach a phrase | [Bilingual subtitles](https://shamimnasir.github.io/awesome-ai-video-skills/#video-bilingual-subtitles) | Timed dialogue and its translation |
-| Present a quiz | [Quiz reveal](https://shamimnasir.github.io/awesome-ai-video-skills/#video-quiz-reveal) | A question, choices and an answer key |
-| Show a trend | [Signal bars](https://shamimnasir.github.io/awesome-ai-video-skills/#video-signal-bars) | Dated values, units and sources |
-
-For a full project, expand **Make a longer video with AI**, enter your topic and language, then **Copy prompt**. Paste it into an assistant you trust. Ask for a timed script first. Producing a finished movie requires a capable video tool and may cost money. The gallery itself does not upload your footage, generate narration or analyze audio.
-
-## Explore the collection
-
-| Tab | What's inside | First action |
-| --- | --- | --- |
-| Gallery | 108 project ideas sharing 12 motion designs | Edit a title or save an example with the star |
-| AI skills | The same 108 ideas as reusable instruction files, plus 32 external skills | Choose **Original workflows** and **Copy instructions** |
-| Tools | 116 linked projects organized by task | Filter by task and check the project's requirements |
-
-Charts, audio bars and maps show sample graphics. **Copy template link** shares the starting design without your changes. The three tab counts overlap.
-
-## Optional setup for developers
-
-Extract the ZIP and open **index.html** alongside its scripts. With Node.js 20 or later, run the following in the extracted folder to write all 108 original skills and a JSON index into a new directory.
-
-```sh
-node export.mjs
-```
-
-No skills are installed automatically. [See the folder layout and troubleshooting guide](GUIDE.md#6-work-offline). For third-party skills, review the original [Remotion](https://github.com/remotion-dev/skills), [HyperFrames](https://github.com/heygen-com/hyperframes) and [community](https://github.com/heygen-com/hyperframes-community-skills) documentation. Commands are suggestions. Check permissions, costs and licenses before running them. We have not installed or evaluated every external project.
-
-[Contribute an example](CONTRIBUTING.md) · [Report a problem](https://github.com/shamimnasir/awesome-ai-video-skills/issues/new) · [Read the project audit](AUDIT.md)
-
-Created by **Nasir Uddin Shamim**. [MIT license](LICENSE) covers original work. Third-party projects retain their own licenses.
+The MIT license covers the original work here. Other projects and media have their own terms.

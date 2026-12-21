@@ -1,6 +1,8 @@
-# Beginner experience audit
+# How we made the gallery easier to use
 
-21 December 2026 · Baseline [444a35c](https://github.com/shamimnasir/awesome-ai-video-skills/commit/444a35cf2bd3955fda1f928705d680420da6a3cf)
+Looking for a first project? [Try a 12-second quiz](GUIDE.md#make-a-12-second-quiz). This page records how we reviewed the original site. Some buttons have since been renamed.
+
+21 December 2026 · Original version [444a35c](https://github.com/shamimnasir/awesome-ai-video-skills/commit/444a35cf2bd3955fda1f928705d680420da6a3cf)
 
 ## Comparison set
 
@@ -31,9 +33,9 @@ This is a focused sample of large GitHub directories, agent skill projects and v
 | Medium | Tools offered search without a useful task filter. | Group external projects by purpose. | Filter for captions, audio or editing. |
 | Medium | Prospective contributors had no review checklist. | Add issue guidance and a test procedure. | Follow CONTRIBUTING.md with a sample correction. |
 
-## Second pass
+## What changed next
 
-A project-specific input list and acceptance check now accompany every original workflow. The [GitHub index](WORKFLOWS.md) provides a non-interactive alternative for readers who prefer plain text. Filters distinguish easy starting points, source-based projects and tasks that use existing media. A local ZIP generator packages the 108 original instructions without Node or a server. Script versions prevent the previous release from mixing with the updated editor.
+Every idea now lists what to prepare and what to check before sharing. You can also [read the plans as a list](WORKFLOWS.md). Filters distinguish easy starting points, source-based projects and tasks that use existing media. You can save one plan or all 108 directly from the gallery.
 
 ## Limits and next checks
 

@@ -1,133 +1,137 @@
 // Each row describes one production task. The sample in the browser is a separate, silent animation.
-const specifications = `Kinetic headline|A short headline and three action words|All three words land on separate beats with a full second for the closing line
-Bangla hook|Approved Bengali text and a font with Bengali glyphs|Vowel marks stay attached and no word breaks mid-cluster
-Trailer title|Film title, confirmed release date and time zone|Date can be read without pausing and agrees with the release calendar
-Festival poster|Lineup in billing order, venue and sponsor artwork|Every act appears in its approved tier and no sponsor mark is cropped
-Keyboard shortcuts|App version, operating systems and verified key combinations|Each keystroke precedes the correct visible change
-Digital billboard|Venue resolution, viewing distance and a short message|The smallest line is readable from the target distance
-Neon sign|Letter outlines and a reference color|Thin strokes stay visible without clipped glow at the frame edges
-Credit roll|Approved credits in final order|A text comparison finds no lost name, accent or role
-Myth check|A question, dated sources and their limitations|The final frame answers the opening question without overstating the evidence
-Launch orbit|A wordmark and its clear-space requirements|The last frame keeps the full logo clear of all moving elements
-Science short|One misconception and an authoritative explanation|Each diagram arrow matches the explanation and simplified scale is labeled
-Animated monogram|Vector initials and approved final lockup|Overlaying the original on the last frame reveals no shifted paths
-Network diagram|A node list, directed edges and one path to follow|Every highlighted connection exists in the supplied edge list
-Vinyl spin|Disc artwork and playback speed|One turn takes 60 divided by the supplied RPM in seconds
-Solar cycle|A globe texture and a reference for the sun direction|The day-night boundary stays consistent across a full rotation
-Math proof|A proposition, assumptions and worked solution|Every transformation is justified and all stated restrictions are preserved
-Team structure|Current reporting chart and public role names|Each reporting relationship matches the approved chart
-Ecosystem map|Approved partner marks and their roles|Each mark appears once in the correct group at a comparable visual size
-Signal bars|A dated table with values, units and source|The axis begins at zero and each bar agrees with its row
-Quarterly recap|A quarterly series with reporting periods|Missing quarters are gaps and the largest change is reproducible
-Weather history|Monthly readings, station name and dates|Dry periods are distinct from missing observations
-Survey results|Question, response totals and sample size|Percentages use the declared denominator and rounding is explained
-Sales funnel|Stage counts for a single cohort|The conversion denominator is explicit for every stage
-Race leaderboard|Checkpoint times and finishing status|The ranking keeps genuine ties and separates non-finishers
-Inventory report|Opening count, movements and closing count|The displayed closing stock reconciles with net movement
-Color swatches|Brand color tokens and reference color space|Each caption matches its swatch and source token
-Funding pitch|Budget breakdown and milestone status|Budget shares reconcile and planned work is marked as planned
-Podcast pulse|An audio excerpt, transcript and speaker name|The waveform responds to the supplied audio and silence stays quiet
-Music teaser|A cleared music excerpt, tempo and artist credit|The edit covers eight complete bars and ends on a downbeat
-Voice cleanup|A raw voice track with a noise-only gap|The same words play at matched loudness with no obvious metallic artifacts
-Interview audiogram|A recording with time-coded speakers|The active name matches each change of speaker
-Sound breakdown|Isolated dialogue, effects and score tracks|Every solo matches its label and the final mix avoids clipping
-Drum breakdown|Separate drum stems and the intended tempo|Each lane lights at the matching drum onset
-Audio comparison|Raw and processed versions of one take|A time-aligned comparison at matched loudness makes the change audible
-Ambience loop|Cleared environmental audio with a stable section|Two consecutive plays have no click or sudden volume change
-Multilingual dub|Source video, translation and consented voices|Line endings fit natural pauses and difficult translations are flagged
-Night drive|A title and two contrasting colors|Grid lines meet without a jump when the clip repeats
-Game intro|An original game title and tile dimensions|The title stays fixed while terrain travels a whole number of tiles
-Stream break|A channel name and reserved webcam rectangle|No decoration enters the reserved area during a full cycle
-Parallax hills|Separate foreground, middle and distant layers|No gaps open between layers at maximum displacement
-Stick figure gag|A one-sentence setup and a visual punchline|Feet plant before takeoff and the punchline reads without narration
-Tunnel ride|Arch spacing and a camera path|The final camera pose aligns with the next repeated arch
-City timelapse|A fixed-view sequence and capture interval|The horizon remains stable and brightness does not jump at the join
-Retro scan|An approved still and display copy|The scan band disappears offscreen without obscuring the lettering
-Run cycle|A side-view pose sheet and stride length|The planted foot stays fixed relative to the ground
-Paper trail|Three dated documents with source labels|Each displayed claim can be traced to a legible citation
-Photo essay|Three to six photos with dates and captions|Each photo remains paired with the correct date and place
-Recipe steps|Recipe quantities, timings and preparation footage|Every ingredient is introduced before use and elapsed cooking time stays clear
-Book summary|Reading notes with chapter references|Each takeaway is attributed and examples are clearly marked
-Course trailer|A finished student project and three lesson outcomes|Each shown result belongs to an actual lesson
-Archive film|Consented photos and verified names|No unapproved names, addresses or location metadata remain
-Stop motion|Numbered stills and a target pose rate|The frame list has no unintentional gaps or duplicate poses
-Origami lesson|An original fold sequence and overhead demonstration|Every fold starts from the last visible paper position
-Document zoom|A redacted page and the exact passage|The highlighted passage matches the source character for character
-Route trace|Two verified locations and map attribution|Both endpoints and their labels remain in frame at the final zoom
-Delivery journey|A shipment log with confirmed handoffs|Every timestamp uses the intended time zone and route gaps are clear
-Property tour|An approved floor plan and room walkthrough|Each camera move passes through a real doorway
-Population map|A regional dataset with stable identifiers and years|The legend scale is constant and boundary changes are explained
-Transit schedule|Stops, time zones and scheduled times|Observed arrivals are never labeled as scheduled or vice versa
-Travel diary|Daily stops and transit durations|Each route segment follows the itinerary and no booking codes are exposed
-Store opening|An address, verified hours and walking directions|The last pin, hours and destination match the approved listing
-Flight history|Time-stamped coordinates and known data gaps|No path connects distant points across a missing interval
-Cycling climb|A route file with altitude and distance|The moving marker and elevation profile reach the same summit together
-Countdown|An event name and start cue|The title lands exactly three seconds after the first number
-Focus timer|A work duration and a final message|Remaining time reaches zero at the requested frame
-Budget split|Expense categories and a reconciled total|All ring sectors sum to the stated total
-Quiz reveal|Question, answer choices and verified explanation|The correct answer is hidden until the thinking interval ends
-Goal tracker|Target quantity and progress by date|The final value matches the source even above 100 percent
-Workout timer|A round list with rest and exercise durations|All rounds and breaks add up to the displayed runtime
-Sports replay|Cleared sports footage and the decisive timestamp|Replay speed is labeled and the original moment stays identifiable
-Battery test|Device details and timed readings|The chart marks missing samples and states the test conditions
-Beat montage|Cleared music and a selection of shots|The strongest visual reveal coincides with the selected accent
-Product spotlight|A product photo and one supported benefit|The product stays recognizable and the benefit matches documentation
-App reveal|Before and after screens from the same build|The tapped target leads to the correct result with no layout jump
-Mobile comparison|Two app recordings of one task|Both sides begin in the same state and show the same interaction
-Product teardown|Approved component views and a parts list|All pieces return to their original positions without intersecting
-Unboxing|Package footage and the contents list|Every shown accessory is included in the specified edition
-QR end card|A public URL and approved action text|The code scans from the encoded file on a second device
-Restoration wipe|Aligned original and restored photos|The reveal keeps landmarks fixed and identifies reconstructed areas
-Vertical recut|A landscape recording and speaker timeline|Faces and subtitles remain clear of platform controls
-Watch face|A product image and the requested time|Hands stay anchored to the spindle and show the correct time
-Word by word|A voice recording and checked transcript|Highlighted words match spoken onsets and an SRT file is included
-Quote reel|A verified quotation and its source|The complete text and attribution are readable together
-Dictionary short|A term, pronunciation and sourced definition|The example uses the same sense as the displayed definition
-Bilingual subtitles|Timed transcript and approved translation|Both language tracks share time codes and stay in their assigned lanes
-Lyric timing|Licensed lyrics and the matching recording|Highlighted syllables follow the actual vocal track after encoding
-Flashcards|A phrase, translation and example sentence|The learner gets a pause before seeing the answer
-Speaker intro|Approved portrait, current role and preferred name|The lower third settles before the first line of speech
-Testimonial|A consented statement and source recording|The cut preserves all qualifications and the original meaning
-Silent tutorial|An action recording and concise instructions|A viewer can complete the task with audio muted
-Particle bloom|A color pair and loop period|The flower closes smoothly without repeating the first frame twice
-Breathing loop|A color palette and cycle duration|Both changes of direction are smooth without abrupt brightness changes
-Star tunnel|A deterministic seed and travel speed|Particles fade out before crossing the near plane
-Loading dots|An icon size and background color|The design stays readable at actual size with motion disabled
-Seamless texture|A tile size and two colors|A two-by-two tiled preview shows no visible edges
-Stream alert|An alert phrase and sample display names|The longest sample fits and the exported overlay ends clear
-Color mixing|Three additive light colors|The central overlap matches the declared additive model
-Confetti burst|A short message and brand colors|The last piece leaves the frame before the next burst
-Pendulum wave|A count of pendulums and period|All bobs return to their exact starting phase together
-Screen demo|A redacted recording and one user goal|The cursor reaches the intended control before the visible result
-Feature tour|Three screenshots and a feature list|Each feature appears in the same location as its screenshot
-Waitlist invite|A mock form and approved public URL|No personal data is sent and the call to action matches the link
-App onboarding|An empty account demo and a first task|Every required step is present and the final item is visibly saved
-Code diff|A patch and genuine test output|The visible change matches the patch and secrets are absent
-Bug report|Build number and minimal reproduction steps|A reviewer can distinguish expected and observed behavior
-API demo|A synthetic request and matching response fixture|Each output field maps to a visible UI result without real credentials
-Accessibility demo|A keyboard-only recording with visible focus|All focus changes match the displayed keys and blockers remain visible
-Pricing table|Approved prices, billing terms and currencies|Prices are compared on the same billing basis with conditions visible`
+const specifications = `Kinetic headline|Three punchy words|Give the last word a full second to sink in
+Bangla hook|One line in Bangla|Check the marks above and below each letter on a phone
+Trailer title|The film title, date and time zone|Make the date easy to read in one viewing
+Festival poster|The poster and the agreed order of performers|Keep every act in order and every sponsor visible
+Keyboard shortcuts|A screen recording and the keys you pressed|Show the keys just before the screen changes
+Digital billboard|The screen size and one short message|Step back and read the smallest line
+Neon sign|A name and a glow color|Keep the lettering sharp inside the glow
+Credit roll|The final list of names and roles|Read through once for spelling and missing names
+Myth check|A question and reliable sources|Answer the question without hiding any uncertainty
+Launch orbit|Your logo on a plain or clear background|Leave the whole logo visible at the end
+Science short|A question and a trusted explanation|Check every arrow and label anything drawn out of scale
+Animated monogram|Your initials and a picture of the finished design|Match the final letters to your example
+Network diagram|A list of connections and one path to follow|Check that each arrow points the right way
+Vinyl spin|Album art and the speed of the record|Keep the center of the record steady
+Solar cycle|A globe image and the direction of sunlight|Keep the bright side facing the sun
+Math proof|A problem and a checked solution|Explain why each line follows from the last
+Team structure|Approved names and roles|Check who reports to whom before sharing
+Ecosystem map|Approved logos and a short description of each partner|Show each partner once and keep logos equally easy to see
+Signal bars|Dates, values, units and the source|Start the bars at zero and compare each one with the original numbers
+Quarterly recap|Figures for each quarter|Leave a gap wherever figures are missing
+Weather history|Monthly rainfall, location and year|Keep missing readings separate from days with no rain
+Survey results|The exact question, votes and number of responses|Explain whether people could pick more than one answer
+Sales funnel|Counts for each step from the same group of visitors|Say which group each percentage refers to
+Race leaderboard|Race times and finishing positions|Keep ties and show who left the race early
+Inventory report|Starting stock, deliveries, sales and returns|Check that the final count adds up
+Color swatches|The brand’s approved colors and names|Match each color to the right name
+Funding pitch|A budget and a list of completed and planned work|Check the total and label future plans clearly
+Podcast pulse|A short recording, the words spoken and the speaker’s name|Make the bars follow the voice and settle during pauses
+Music teaser|A music clip you can share and the artist’s name|Listen for a clean ending and check the artist credit
+Voice cleanup|A voice recording with a moment of background noise|Match the volume so louder does not sound better by accident
+Interview audiogram|The recording and a list of who speaks when|Switch names at each change of speaker
+Sound breakdown|Separate recordings for each sound|Keep the words clear when all sounds play
+Drum breakdown|Separate drum recordings and the beat|Check that each flash lands on the right hit
+Audio comparison|The original and edited recording|Start both on the same word at the same volume
+Ambience loop|A steady recording of rain, traffic or room sound|Listen twice for a click or sudden jump in volume
+Multilingual dub|The video, a translation and permission to use the voices|Rewrite lines that sound rushed
+Night drive|A title and two contrasting colors|Watch the road markings as the clip repeats
+Game intro|An original title and a repeating background|Keep the title still as the scenery moves
+Stream break|Your channel name and the space you need for your camera|Keep the camera area clear the entire time
+Parallax hills|Separate images of the sky, hills and foreground|Check the edges for gaps as the layers move
+Stick figure gag|A setup and a visual punchline|Watch with sound off to see if the joke lands
+Tunnel ride|An arch design and the direction of travel|Make the last arch flow into the first
+City timelapse|A series of shots filmed from one position|Check the horizon and watch for sudden brightness changes
+Retro scan|A photo and a short title|Keep the title readable as the light passes
+Run cycle|Side views of the runner taking a full stride|Watch for feet sliding while touching the ground
+Paper trail|Three documents and their sources|Leave each source on screen long enough to read
+Photo essay|Three to six photos with dates and captions|Match each caption to the correct photo
+Recipe steps|Ingredient amounts, cooking times and clips of each step|Tell viewers the real cooking time even when cuts speed it up
+Book summary|Notes and chapter references|Separate your own examples from the author’s claims
+Course trailer|A finished project and three lesson highlights|Show only results the course actually teaches
+Archive film|Photos and names you have permission to share|Remove private addresses and location details
+Stop motion|Photos numbered in the order you shot them|Watch for missing photos or accidental repeats
+Origami lesson|A demonstration of each fold|Start each step with the paper exactly where the last shot ended
+Document zoom|A page with private details hidden and the line to highlight|Compare the highlighted text with the original
+Route trace|Two places and a map you can use|Show both city names and credit the map
+Delivery journey|The stops and confirmed handover times|Label times clearly and flag any unknown route
+Property tour|A floor plan and walkthrough footage|Match each turn to a real doorway
+Population map|Population figures and maps for the years shown|Use the same color scale and explain any boundary changes
+Transit schedule|A stop list and local timetable|Distinguish scheduled times from actual arrivals
+Travel diary|Your daily stops and travel times|Hide booking codes and allow time for travel between stops
+Store opening|The address, opening hours and directions|Double-check the last turn and the opening hours
+Flight history|A flight path with times and any missing sections marked|Leave gaps where the plane’s location was unknown
+Cycling climb|A ride log with distance and height|Reach the summit on the map and chart at the same moment
+Countdown|The event name and the moment it starts|Land the title exactly three seconds after the countdown begins
+Focus timer|The length of the session and a closing message|Check that zero appears when the session ends
+Budget split|Spending by category and the total|Make sure the pieces add up to the total
+Quiz reveal|A question, choices and a checked answer|Keep the answer hidden until the pause ends
+Goal tracker|A target and dated progress updates|Show the actual result even if it exceeds the goal
+Workout timer|A list of rounds and how long each lasts|Check the full length including breaks
+Sports replay|A clip you can use and the moment to highlight|Label slow motion and show the original play first
+Battery test|The device, test conditions and readings with times|Mark any long gaps between readings
+Beat montage|Music you can use and several video clips|Play it back and check that the main reveal lands on time
+Product spotlight|A product photo and a benefit you can back up|Keep the product visible while viewers read the benefit
+App reveal|Screenshots from before and after the tap|Match the button to the result it actually produces
+Mobile comparison|Two recordings of the same task|Start both recordings at the same step
+Product teardown|Approved pictures of the parts and a list of their names|Put every part back in the right place
+Unboxing|Unboxing footage and the contents list|Only show accessories included in that version
+QR end card|A public link and a short invitation|Scan the finished video with a second phone
+Restoration wipe|The original and restored photos|Keep faces aligned and label parts that were recreated
+Vertical recut|A landscape recording and notes on who speaks when|Keep faces and captions clear of app buttons
+Watch face|A watch photo and the time to display|Keep the hands centered and show the intended time
+Word by word|A voice recording and the exact words spoken|Check the timing by playing the finished clip with sound
+Quote reel|A checked quote and the speaker’s name|Leave time to read the full quote and credit together
+Dictionary short|The word, pronunciation and meaning|Use the same meaning in the example
+Bilingual subtitles|The dialogue with timings and a checked translation|Keep each language on its own line at the right time
+Lyric timing|Music and lyrics you have permission to use|Check the timing again after saving the video
+Flashcards|A phrase, its translation and a real-life example|Give viewers time to guess before the answer
+Speaker intro|A portrait, preferred name and current role|Let the name settle before the guest starts talking
+Testimonial|The original interview and permission to share it|Keep the speaker’s meaning and any important conditions
+Silent tutorial|A recording of the task and short instructions|Try following it yourself with the sound muted
+Particle bloom|Two colors and a repeat length|Watch two repeats for a pause at the join
+Breathing loop|A color and the length of one cycle|Make each change of direction feel smooth
+Star tunnel|A background color and a travel speed|Fade stars at the edge before they disappear
+Loading dots|The icon size and background color|Check that the still image also makes sense
+Seamless texture|A pattern size and two colors|Put four copies side by side and look for visible edges
+Stream alert|A greeting and a few sample display names|Try the longest name and check that the alert clears completely
+Color mixing|Red, green and blue light circles|Check the color where all three lights meet
+Confetti burst|A congratulatory message and colors|Let the last piece fall away before the next burst
+Pendulum wave|How many balls to show and how long the pattern should last|Bring every ball back to its starting position together
+Screen demo|A recording with private details hidden and one clear goal|Let viewers see the click before the result
+Feature tour|Three screenshots and a benefit for each feature|Point to each feature where it appears on screen
+Waitlist invite|A sample signup form and the public link|Use made-up details and avoid submitting the form
+App onboarding|A recording from a new account through the first saved item|Include every required step and show the saved result
+Code diff|Before and after views and the real test result|Hide private details and show what the change fixed
+Bug report|The app version and the shortest steps that trigger the problem|Show what you expected alongside what happened
+API demo|Made-up information sent by one app and the reply from the other|Show where each answer appears without revealing passwords
+Accessibility demo|A keyboard-only screen recording with the selected item visible|Match every key to the selection and show any place you get stuck
+Pricing table|The current prices, currencies, limits and billing periods|Compare the same time periods and show extra conditions`
 const formats=[
- ['Titles','6','Reveal one word or phrase','Change emphasis on the key beat','Hold the full message'],
- ['Illustrated stories','20','Introduce the central subject','Show how the parts relate','Resolve on a labeled overview'],
- ['Charts','15','Name the measure and period','Reveal the comparison on a stable scale','Hold the finding and source'],
- ['Audio','20','Identify the sound or speaker','Sync the visuals to the excerpt','Finish on a natural pause and credit'],
- ['Animated scenes','8','Establish the starting pose','Animate the main action','Prepare the return to the first pose'],
- ['Photo and document stories','30','Open on the clearest source','Sequence the evidence with captions','Show the takeaway and credits'],
- ['Maps','20','Show the area and orientation','Trace the route or change','Hold the result with attribution'],
- ['Timers and progress','12','Establish the goal','Advance at the specified rate','Resolve on the outcome'],
- ['Product videos','15','Establish the product','Demonstrate one interaction or detail','Hold a clean result'],
- ['Captions','15','Establish speaker or topic','Time the text to the content','Allow a final reading pause'],
- ['Motion loops','6','Set the initial phase','Animate a complete cycle','Check the transition back to frame one'],
- ['Software demos','25','Show the starting state','Demonstrate the shortest useful sequence','Hold the verified outcome']
+ ['Titles','6','Show the first words','Change the words on the beat','Leave the last line up long enough to read'],
+ ['Illustrated stories','20','Show the main idea','Reveal one detail at a time','Pull back to show how it all fits'],
+ ['Charts','15','Tell us what the numbers measure','Show the biggest difference','Leave the result and its source on screen'],
+ ['Audio','20','Name the speaker or sound','Match the pictures to the recording','End on a natural pause'],
+ ['Animated scenes','8','Show where the action starts','Let the action play out','Bring the scene back to the beginning'],
+ ['Photo and document stories','30','Start with your strongest image','Add a short caption to each shot','End with one thing to remember'],
+ ['Maps','20','Show where we are','Follow the journey or change','Hold the final view and name the map source'],
+ ['Timers and progress','12','Explain the goal','Show time or progress changing','Reveal the result'],
+ ['Product videos','15','Show what the viewer is looking at','Focus on one useful detail','Let viewers see the result'],
+ ['Captions','15','Introduce the speaker or topic','Match the words to the action','Leave time to read the last line'],
+ ['Motion loops','6','Pick a starting shape','Show one full movement','Match the end to the beginning'],
+ ['Software demos','25','Show where to start','Walk through each click','Show what changed']
 ]
 const requirements=new Map(specifications.split('\n').map(line=>{const [title,input,check]=line.split('|');return [title,{input,check}]}))
 const entryPoints=new Set(['Kinetic headline','Quote reel','Countdown','Quiz reveal','Flashcards','Night drive','Breathing loop','Confetti burst','Particle bloom','Neon sign','Dictionary short','Stick figure gag','Myth check','Star tunnel','Color mixing'])
 for(const r of recipes){
  const {input,check}=requirements.get(r.title)
- const [category,seconds,...beats]=formats[r.visual]
+ const [category,seconds,...sequence]=formats[r.visual]
+ let beats=sequence
  const duration=r.title==='Countdown'?'4':seconds
  const level=entryPoints.has(r.title)?'Start here':/audio|recording|stems|footage|photos|image|screen|transcript|files|artwork|portrait|stills|video/i.test(input)?'Use your media':'With a reference'
+ if(r.title==='Quiz reveal')beats=['Ask one question and show the choices','Give viewers three seconds to guess','Reveal the answer and explain it in one line']
+ if(r.title==='Podcast pulse')beats=['Show the guest’s name','Play the best line as the bars move','End with the episode title']
+ if(r.title==='Countdown')beats=['Show 3','Show 2 and 1 for one second each','Reveal the name on zero']
  Object.assign(r,{category,input,check,beats,duration,level})
 }
 const aliases={

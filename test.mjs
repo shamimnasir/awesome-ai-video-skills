@@ -97,3 +97,18 @@ test('one-skill links and individual archives match every original workflow',asy
  assert.equal(b.toString('utf8',30,30+b.readUInt16LE(26)),s.name+'/SKILL.md')
  }
 })
+test('creator plans use the same title online and in the download',()=>{
+ for(const s of skills.filter(x=>x.body)){
+ assert.ok(s.body.includes('# '+s.recipe.display+'\n'))
+ assert.ok(s.body.includes(s.recipe.input))
+ assert.ok(!/undefined|grapheme clusters|acceptance check|implementation helper/i.test(s.body))
+ }
+})
+test('sponsor and project links are present in both places',()=>{
+ for(const file of ['README.md','index.html']){
+ const txt=read(file)
+ for(const url of ['zellahq.com','procreators.io','nerdsx.com','printxpdf.com','posora.com','aiinbangla.com'])assert.ok(txt.includes('https://'+url+'/'))
+ assert.ok(txt.includes('SPONSOR.md'))
+ }
+ assert.ok(read('SPONSOR.md').includes('https://x.com/nusagain'))
+})

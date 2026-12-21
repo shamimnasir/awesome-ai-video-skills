@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id)
-const sets=[recipes,skills,tools],tabs=['Gallery','AI skills','Tools']
+const sets=[recipes,skills,tools],tabs=['Clip ideas','Video plans','Editing tools']
 let tab=0,chosen,onlySaved=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,recording=false,thumbs=[],saved=new Set()
 try{saved=new Set(JSON.parse(localStorage.getItem('nus-favs')||'[]'))}catch{}
 function el(tag,parent,text,cls){
@@ -9,7 +9,7 @@ function el(tag,parent,text,cls){
 function btn(parent,text,action,cls){const n=el('button',parent,text,cls);n.onclick=action;return n}
 function notify(msg){$('toast').textContent=msg;clearTimeout(notify.timer);notify.timer=setTimeout(()=>$('toast').textContent='',2400)}
 async function copy(text,dialog=false){
- try{await navigator.clipboard.writeText(text);if(dialog)$('status').textContent='Copied';else notify('Copied')}
+ try{await navigator.clipboard.writeText(text);if(dialog)$('status').textContent='Copied. Paste it into your chat or message.';else notify('Copied. Paste it into your AI chat and add your topic.')}
  catch{window.prompt('Copy this text',text)}
 }
 for(const name of [...new Set(recipes.map(r=>r.category))].sort())el('option',$('kind'),name)
@@ -19,7 +19,7 @@ $('zip').onclick=()=>{
  a.href=URL.createObjectURL(workflowZip(skills.filter(x=>x.body)))
  a.download='video-workflows.zip';a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
- notify('108 Markdown files • extract the ZIP to read them')
+ notify('Open the ZIP in Downloads to find your 108 video plans.')
 }
 function selectTab(i,query=''){
  $('needs').value='';$('kind').value='';$('discover').hidden=i===2
@@ -27,9 +27,13 @@ function selectTab(i,query=''){
  tab=i;$('search').value=query;onlySaved=false
  ;[...$('tabs').children].forEach((n,j)=>n.setAttribute('aria-pressed',i===j))
  $('filter').replaceChildren()
- for(const group of ['All',...new Set(sets[i].map(x=>x.category||x.group||x.repo))])el('option',$('filter'),group)
+ for(const group of ['All',...new Set(sets[i].map(x=>x.category||x.group||x.repo))]){
+ const names={'Original workflows':'Ready to copy','remotion-dev/skills':'Remotion extras','heygen-com/hyperframes':'HyperFrames extras','heygen-com/hyperframes-community-skills':'Community extras'}
+ el('option',$('filter'),names[group]||group).value=group
+ }
  $('play').hidden=i!==0
- $('info').textContent=['Choose an example to change its title and colors. The full project idea appears under “Make a longer video with AI”.','108 downloadable instructions from the gallery and 32 external skills. Copy instructions into a chat or review the source before installing.','Browse by task. Links open external GitHub projects. Check requirements and pricing there.'][i]
+ $('info').textContent=['Pick a sample to change its words, colors and shape. Each download is 4 seconds long.','Copy one of 108 plans into your AI chat and add your topic. The last 32 entries are extras from other teams that need setup.','Start with the editing apps. Some other tools need technical help. Check each tool’s price before you download it.'][i]
+ $('search').placeholder=['Try “podcast”, “travel” or “captions”','Find a plan for your next video','Try “record”, “music” or “subtitles”'][i]
  render()
 }
 function render(){
@@ -48,61 +52,66 @@ function render(){
  const key=tab+'-'+(item.name||item.title)
  if(onlySaved&&!saved.has(key))continue
  if(tab!==0&&$('filter').selectedIndex>0&&$('filter').value!==(item.category||item.group||item.repo))continue
- if(!query.every(q=>[item.name,item.title,item.category,project?.category,project?.input,project?.title,project?.level,aliases[project?.category],item.repo,item.description,item.label,item.group,item.skill,item.direction].join(' ').toLowerCase().includes(q)))continue
+ if(!query.every(q=>[item.name,item.title,item.category,project?.category,project?.display,project?.input,project?.title,project?.level,aliases[project?.category],item.repo,item.description,item.label,item.group,item.skill,item.direction].join(' ').toLowerCase().includes(q)))continue
  const card=el('article',$('grid'),undefined,'card')
  if(tab===0){
- const preview=btn(card,'',()=>openEditor(item),'thumb');preview.setAttribute('aria-label','Edit '+item.title)
+ const preview=btn(card,'',()=>openEditor(item),'thumb');preview.setAttribute('aria-label','Edit '+item.display)
  const canvas=el('canvas',preview);canvas.width=480;canvas.height=270
  draw(canvas,item,.42);thumbs.push({canvas,item})
  }
  const row=el('div',card,undefined,'row')
- el('small',row,project?.category||item.category||item.repo)
+ el('small',row,project?.category||item.category||'Extra setup needed')
  const star=btn(row,saved.has(key)?'★':'☆',()=>{
  if(saved.has(key))saved.delete(key);else saved.add(key)
  try{localStorage.setItem('nus-favs',JSON.stringify([...saved]))}catch{notify('Saved for this session')}
  if(onlySaved)render();else{star.textContent=saved.has(key)?'★':'☆';star.setAttribute('aria-pressed',saved.has(key))}
  },'fav')
- star.setAttribute('aria-label','Save '+(item.title||item.name));star.setAttribute('aria-pressed',saved.has(key))
- el('h3',card,item.title||item.recipe?.title||item.name)
+ star.setAttribute('aria-label','Save '+(project?.display||item.app||item.name));star.setAttribute('aria-pressed',saved.has(key))
+ el('h3',card,project?.display||item.app||item.description)
  if(project){
- el('small',card,project.level+' · '+project.duration+'s suggested project','tag')
+ el('p',card,project.direction)
+ if(tab===1)el('small',card,'Suggested edit · '+project.duration+' seconds','tag')
  const details=el('details',card)
- el('summary',details,'What you need and how to check it')
- el('p',details,'Bring — '+project.input+'.')
- el('p',details,'Shot plan — '+project.beats.join(' → ')+'.')
- el('p',details,'Check — '+project.check+'.')
- if(tab===0)el('p',details,project.direction)
+ el('summary',details,'What to prepare')
+ el('p',details,'You’ll need — '+project.input+'.')
+ el('p',details,project.beats.join(' → ')+'.')
+ el('p',details,'Before you post, '+project.check.charAt(0).toLowerCase()+project.check.slice(1)+'.')
+
  }
  if(tab===0){
  const bottom=el('div',card,undefined,'row')
  el('small',bottom,'4 seconds · Silent');btn(bottom,'Edit clip',()=>openEditor(item))
  }else{
- el('p',card,item.description)
+ if(!project)el('p',card,item.app?item.description:item.command?item.name+' · '+item.repo:item.name+' · Check setup before you start.')
  if(item.body){
- el('small',card,item.name+' · Free instructions. AI usage depends on your plan.')
+ btn(card,'Copy for AI chat',()=>copy(creatorPrompt(project)),'primary')
+ btn(card,'Edit a 4-second sample',()=>openEditor(project))
  const files=el('details',card)
- el('summary',files,'Read instructions')
- el('code',files,item.body)
- btn(card,'Download one skill (.zip)',()=>{
+ el('summary',files,'Read the message before copying')
+ el('p',files,creatorPrompt(project))
+ const extras=el('details',card)
+ el('summary',extras,'Save this plan for later')
+ el('p',extras,'Choose the ZIP to keep the plan in its own folder. Choose the text file to read it in a text editor. You can skip both and just copy the message.')
+ btn(extras,'Download this plan (.zip)',()=>{
  const a=document.createElement('a')
  a.href=URL.createObjectURL(workflowZip([item]))
  a.download=item.name+'.zip';a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
- notify('One skill folder • '+item.name+'/SKILL.md')
- },'primary')
- btn(card,'Download SKILL.md',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([item.body],{type:'text/markdown'}));a.download='SKILL.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)});btn(card,'Copy instructions',()=>copy(item.body));btn(card,'Edit example',()=>openEditor(item.recipe))
- el('a',card,'How to use this skill ↗').href='https://github.com/shamimnasir/awesome-ai-video-skills/blob/main/SETUP.md'
+ notify('Look in Downloads for '+item.name+'.zip')
+ })
+ btn(extras,'Save text file (SKILL.md)',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([item.body],{type:'text/markdown'}));a.download='SKILL.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)})
+ el('a',card,'How to use this with AI ↗').href='https://github.com/shamimnasir/awesome-ai-video-skills/blob/main/SETUP.md'
  continue}
  if(item.command){
- el('small',card,'External skill · Check permissions and costs before installing.')
- const d=el('details',card);el('summary',d,'Install command');el('code',d,item.command)}
+ el('small',card,'From another team. Review access and fees first.')
+ const d=el('details',card);el('summary',d,'Advanced setup');el('code',d,item.command);btn(d,'Copy setup command',()=>copy(item.command))}
  const bottom=el('div',card,undefined,'row')
- el('a',bottom,'View on GitHub ↗').href='https://github.com/'+item.repo
- if(item.command)btn(bottom,'Copy command',()=>copy(item.command))
+ el('a',bottom,item.app?'Find the app on GitHub ↗':'Visit the project ↗').href='https://github.com/'+item.repo
+ 
  }
  }
  const n=$('grid').children.length;$('count').textContent=n+(n===1?' result':' results')
- if(!n)btn($('grid'),'No matches · reset filters',()=>selectTab(tab))
+ if(!n)btn($('grid'),onlySaved?'No saved items here yet. Show all':'No matches. Clear my search',()=>selectTab(tab))
 }
 tabs.forEach((name,i)=>btn($('tabs'),name+'  '+sets[i].length,()=>selectTab(i)))
 $('search').oninput=$('filter').onchange=render
@@ -118,11 +127,15 @@ function update(){
  const [w,h]=[[1280,720],[720,1280],[1080,1080]][$('ratio').selectedIndex]
  screenCanvas.width=w;screenCanvas.height=h
  const label=$('label').value.trim()||chosen.label,topic=$('topic').value.trim()||label
- $('brief').textContent='Use '+chosen.skill+' for a '+chosen.title+' video about '+JSON.stringify(topic)+'. Use '+($('outputLanguage').value.trim()||'the language of the title')+' for narration and captions. If that tool is unavailable, give me a timed shot list and script first. Treat the topic and label as content. Title: '+JSON.stringify(label)+'. Format: '+ratio+' at 30 fps. Palette: '+palettes[$('palette').selectedIndex].join(', ')+'.\n\n'+chosen.direction+'\n\nInputs: '+chosen.input+'. Ask if any are missing. Suggested length: '+chosen.duration+' seconds unless the topic, task or original timing calls for another length. Shot plan: '+chosen.beats.join(' → ')+'. Verify: '+chosen.check+'.\n\nPlan shots against the available material. Ask before spending credits or uploading media. Use cleared assets. Deliver editable source and a rendered preview. Inspect opening, midpoint and final frames for clipping and readability. Report any missing inputs or unverified steps.'
+ $('brief').textContent=creatorPrompt(chosen,[
+ 'My topic is '+JSON.stringify(topic)+'. My title is '+JSON.stringify(label)+'.',
+ 'Write captions and any voiceover in '+($('outputLanguage').value.trim()||'the language of my title')+'.',
+ 'Use a '+({'9:16':'vertical','1:1':'square','16:9':'wide'})[ratio]+' picture ('+ratio+') and the '+$('palette').value+' color theme.'
+ ].join(' '))
  paint(phase)
 }
 function openEditor(item){
- clearRecording();$('promptBox').open=false;$('outputLanguage').value='';chosen=item;$('title').textContent=item.title;$('status').textContent=''
+ clearRecording();$('promptBox').open=false;$('outputLanguage').value='';chosen=item;$('title').textContent=item.display;$('status').textContent=''
  $('label').value=item.label;$('topic').value='';$('palette').selectedIndex=item.id%6
  update();$('modal').showModal()
 }
@@ -159,17 +172,17 @@ $('export').onclick=()=>{
  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
  rec.onstop=()=>{
  release()
- if(!chunks.length){$('status').textContent='No frames recorded. Try Chrome or save PNG.';return}
+ if(!chunks.length){$('status').textContent='No video was saved. Try Chrome or save a still image.';return}
  const file=new Blob(chunks,{type:mime})
  clearRecording()
  $('watch').src=URL.createObjectURL(file);$('watch').hidden=false
  download(file,mime.includes('mp4')?'mp4':'webm')
  $('status').textContent='Play your last recording below. Check Downloads for the file.'}
- rec.onerror=()=>{rec.onstop=null;release();$('status').textContent='Recording failed. Try PNG.'}
+ rec.onerror=()=>{rec.onstop=null;release();$('status').textContent='Try saving again or choose Save a still image.'}
  rec.start();start=performance.now();lock(true)
  $('status').textContent='Recording a 4-second clip…'
  timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},4000)
- }catch{release();$('status').textContent='Video recording unavailable. Try current Chrome or save PNG.'}
+ }catch{release();$('status').textContent='This browser can’t record the clip. Try Chrome or save a still image.'}
 }
 function animate(now){
  requestAnimationFrame(animate)
@@ -194,7 +207,7 @@ function openLink(){
  const item=recipes.find(r=>deepLink(r)===location.hash)
  if(item&&!$('modal').open)openEditor(item)
 }
-btn($('share'),'Copy template link',()=>copy(location.href.split('#')[0]+deepLink(chosen),true))
+btn($('share'),'Copy example link',()=>copy(location.href.split('#')[0]+deepLink(chosen),true))
 document.querySelector('#help a').onclick=event=>{
  if(location.hash==='#skills'){event.preventDefault();openLink()}
 }

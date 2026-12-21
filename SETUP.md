@@ -1,65 +1,65 @@
-# Use one video skill in your own AI assistant
+# Use a video plan with Claude, ChatGPT or Antigravity
 
-[Browse the 140 entries](WORKFLOWS.md) · [Open the searchable list](https://shamimnasir.github.io/awesome-ai-video-skills/#skills) · [Try Quiz reveal](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-quiz-reveal)
+**[Choose a plan](https://shamimnasir.github.io/awesome-ai-video-skills/#skills)** · [See the full list](WORKFLOWS.md) · [Make a video without AI](GUIDE.md)
 
-**A skill is a set of written directions.** It tells an assistant what to ask for, how to plan the shots and what to check. It includes no model, stock footage, voice credits or video rendering service. The 108 original skills are plain Markdown files. The other 32 belong to separate projects.
+A **skill** is a reusable set of directions. Think of it as a little editing checklist that you can hand to an AI assistant. You can use any of the 108 original plans by copying a message. You don’t need to know how to code.
+
+## Try one in a chat
+
+1. Open [Podcast pulse](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-podcast-pulse). Choose **Read the message before copying** to see what you’ll send.
+2. Select **Copy for AI chat**. Open Claude, ChatGPT or Antigravity and paste the message into a new conversation.
+3. Before you press Send, add your own details. Try this example.
+
+> My guest says, “I filmed my first ten videos on a phone beside a window.” Plan a 15-second vertical clip for new creators. Give me the opening words, the picture to show at each moment and the closing caption. I’ll edit it myself. Don’t use paid services or upload files.
+
+Look for a reply you can follow while editing. A useful plan might open with “No studio?”, cut to the quote, then finish with a shot of the window setup. Read the lines out loud. If the plan runs long, ask the assistant to shorten the captions.
+
+**What if I want a finished video?** Ask whether your assistant can make and save a playable file using the tools it already has. If it can’t, import your footage into your editor and use the shot list as a guide. The text you copied doesn’t include footage, an AI subscription or a video maker.
 
 ## Will I spend credits?
 
-| Action | What pays for it? |
-| --- | --- |
-| Search, copy instructions or download an original ZIP | No AI credits. The gallery does not contact an AI model. |
-| Save a 4-second animation or PNG | Your browser draws the design and records it locally. No API key or AI credits. Normal device and data costs apply. |
-| Ask a chat assistant for a script or code | The assistant's normal plan and usage rules apply. You may use included allowance. |
-| Run an agent that generates images, speech or video | Each connected provider can have its own quota, credits or bill. A subscription to one service does not cover others. |
-| Render existing local files in an offline editor | No AI request is necessary. Check the software and asset licenses. Cloud rendering is separate. |
+- **Free in the gallery.** Search, preview, copy messages, save the silent four-second samples and download plans. These actions use no AI credits.
+- **When you press Send.** Your assistant’s regular usage rules apply. Some requests use an included allowance. Extra usage can cost money if you’ve enabled it.
+- **When another service makes pictures, speech or footage.** That service can charge separately, even if you pay for a chat subscription.
 
-**If you need a guarantee of zero AI usage**, stay in [the browser editor](https://shamimnasir.github.io/awesome-ai-video-skills/#video-quiz-reveal). Type a title, choose a size and select **Save video**. Wait four seconds, then play the downloaded file. You can combine several clips and your own narration in a local editor. This gives you a silent animated design per export, not a generated documentary or a complete narrated quiz.
+If you want to avoid AI usage entirely, follow the [12-second quiz example](GUIDE.md#make-a-12-second-quiz) in your usual editor. Asking an assistant to avoid paid tools is helpful, but the request itself can still use your allowance.
 
-Before using an assistant, check its usage and billing settings. Disable paid overages or automatic top-ups if you do not want them. A request to avoid spending is helpful but cannot override a provider's billing settings or undo the cost of the request itself.
+## Keep a plan for later
 
-## Start without installing anything
+On any original plan, expand **Save this plan for later**. Choose **Download this plan (.zip)** to keep a single folder. Choose **Save text file (SKILL.md)** to keep a readable copy. You can open it with a text editor. The first lines name the plan for the assistant.
 
-1. [Open Quiz reveal in the skill list](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-quiz-reveal). Choose **Read instructions** to inspect it.
-2. Select **Copy instructions**. In your own Claude, ChatGPT or Antigravity conversation, paste the instructions. Add the request below before sending.
-3. Expect a written plan first. Review the answer and decide whether to render anything. Copying into one chat does not install the skill permanently.
+**Save all 108 video plans (.zip)** gives you a collection to browse. Unzip it first. Pick one plan to try rather than uploading the whole collection. The 32 optional extras from other teams have their own setup steps and costs.
 
-> Follow the Quiz reveal instructions. Create a 12-second vertical quiz for beginners learning Spanish. Ask which word means apple. Give three choices, pause for three seconds, then reveal “manzana” with a short explanation. Return a table of time, visual, voiceover and captions. No external services, file uploads, installations or paid tools. Stop after the plan.
-
-**Check the result.** The final row should end at 12 seconds. The answer should appear after the thinking pause. If the assistant gives you prose or code, you still need to render a video. If you already have a compatible local renderer, you can ask for the next step.
-
-> Check which local rendering tools are already available. Use only my supplied files and local drawing or text. If possible, render a silent 720 × 1280 video, play it back and tell me where the file is. If rendering is unavailable, give me a shot list for my editor. Do not install anything or call external APIs.
+The sections below are optional. You can always copy the message instead.
 
 ## Claude
 
-1. On the chosen original skill card, select **Download one skill (.zip)**. Keep this ZIP intact. It contains one folder, for example `video-quiz-reveal/SKILL.md`. Do not upload the entire collection as one skill.
-2. In Claude, check **Settings → Capabilities** and enable **Code execution and file creation** or **Create and edit files** if available. Managed organizations may need admin permission.
-3. Open [Plugins](https://claude.ai/plugins) → **Add → Upload plugin**. Upload the single ZIP. In the older interface, use **Customize → Skills → + → Create skill → Upload a skill**.
-4. Check **Your plugins** and enable the skill if necessary. Start a new chat and ask “Use video-quiz-reveal to plan my Spanish quiz. List the inputs you need before rendering.”
-5. If uploads are unavailable, use the copy-and-paste option above. A paid Claude account with usage credits enabled can spend them after included limits are reached.
+1. Download one plan as a ZIP. Keep it zipped.
+2. In Claude, open [Plugins](https://claude.ai/plugins), select **Add** and then **Upload plugin**. Choose the ZIP you just saved. In older layouts, look under **Customize → Skills → + → Create skill → Upload a skill**.
+3. Check **Your plugins** and enable the plan if needed. If uploads aren’t available, check **Settings → Capabilities** for **Create and edit files** or **Code execution and file creation**. Your organization may manage these settings.
+4. In a fresh chat, ask “Use Podcast pulse to plan a short interview clip. What should I prepare?”
 
-[Claude instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [Claude usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)
+Paid plans with extra credits enabled can use them after the included allowance runs out. [Claude’s instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [Check usage credits](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)
 
 ## ChatGPT
 
-1. For a personal account, including Plus, start with **Copy instructions**. Paste the text and the example request into a new chat. No Skills menu is required.
-2. If your workspace offers native Skills, go to **Plugins → Skills → Add → Upload from your computer**. Choose the single skill in the format the picker accepts. If it asks for a Markdown file, use **Download SKILL.md**. Review the scan and verify the item appears in your skills.
-3. Ask “Use video-quiz-reveal. Give me the shot plan and name the check you will perform before export.” If ChatGPT cannot access the skill, paste the instructions into that conversation.
+For a personal account, including Plus, start with **Copy for AI chat**. Paste the instructions into a chat, add your topic and send. You can return to the same conversation for changes.
 
-OpenAI lists native ChatGPT Skills for eligible Business, Enterprise, Healthcare and Edu workspaces, subject to settings. A personal subscription does not guarantee this menu. Ordinary chat and agent work have different allowances. Check your account before running repeated generations.
+If your workspace offers **Plugins → Skills**, select **Add → Upload from your computer**. Choose the format ChatGPT requests. Review the file before accepting it. Ask ChatGPT to use the plan by name in a new conversation. If there’s no Skills menu, copying the message still works.
 
-[ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Usage limits](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits)
+[ChatGPT’s instructions](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Check usage limits](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits)
 
 ## Google Antigravity
 
-1. Download **one skill (.zip)** and extract it. Open the project folder you want to work in.
-2. At the top of that project, create a folder called `.agents` and a folder named `skills` inside it. Move the extracted `video-quiz-reveal` folder inside `skills`.
-3. Confirm the file path is exactly `.agents/skills/video-quiz-reveal/SKILL.md`. Avoid an extra ZIP wrapper folder. For availability across projects, Antigravity also documents `~/.gemini/config/skills/` as a global location.
-4. Open a fresh task in that workspace. Ask “Use video-quiz-reveal for a 12-second Spanish quiz. Explain its acceptance check before making files.” If the assistant does not find it, check the folder depth, capitalization and workspace root.
-5. For supported paid plans, review **Settings → Models → Enable AI credit overages**. Turn it off if you do not want overage credits used. The CLI has a **Use AI Credits** setting in `/config`. Separate external API keys can still incur charges.
+Paste the message into a task to try it once. To keep the plan in a project, follow these steps.
 
-[Antigravity skill folders](https://antigravity.google/docs/skills/) · [Quotas and overages](https://antigravity.google/docs/plans/)
+1. Download the single [Podcast pulse](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-podcast-pulse) ZIP and unzip it.
+2. Open your project folder. Inside it, create a folder called **.agents** and a folder called **skills** inside that.
+3. Move the **video-podcast-pulse** folder into **skills**. The file should now be at `.agents/skills/video-podcast-pulse/SKILL.md`.
+4. Start a new task in the same project and ask “Use video-podcast-pulse to plan an interview clip.” If it can’t find the plan, check that you didn’t put one extra folder around it.
 
-## Choose another skill
+On supported plans, review **Settings → Models → Enable AI credit overages**. Turn it off if you don’t want to use overage credits. Separate services can still charge for their own work.
 
-The [complete list](WORKFLOWS.md) has links to each original skill and its separate preview. For original skills, **Download 108 workflows (.zip)** saves a library you can extract and browse. For community or vendor skills, use the linked author documentation. Review scripts, access to personal data, costs and licenses before installing. The gallery does not run these external tools for you.
+[Antigravity’s instructions](https://antigravity.google/docs/skills/) · [Check quotas and extra charges](https://antigravity.google/docs/plans/)
+
+**Before sharing a recording**, get permission from the people in it. Remove private details and avoid sending confidential client work to an online service without approval.

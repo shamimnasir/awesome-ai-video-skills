@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390">
 <rect width="1200" height="390" rx="22" fill="#111414"/>
 <g font-family="Arial, sans-serif" font-weight="bold">
-<text x="58" y="72" fill="#c2fb62" font-size="20" letter-spacing="4">▶  VIDEO SKILLS GALLERY</text>
+<text x="58" y="72" fill="#c2fb62" font-size="20" letter-spacing="4">▶  FOR VIDEO CREATORS</text>
 <text x="54" y="172" font-size="78" fill="white" letter-spacing="-4">Awesome AI</text>
 <text x="54" y="252" font-size="78" fill="white" letter-spacing="-4">Video Skills</text>
-<text x="58" y="330" fill="#c2fb62" font-size="25">108 briefs   /   140 skill entries   /   116 tools</text>
+<text x="58" y="330" fill="#c2fb62" font-size="25">Pick an idea. Plan your shots. Start editing.</text>
 <g transform="translate(645 42)">
 <rect width="236" height="146" rx="14" fill="#c2fb62"/>
 <text x="118" y="91" text-anchor="middle" font-size="54" letter-spacing="-3" fill="#10231a">MOVE</text>
