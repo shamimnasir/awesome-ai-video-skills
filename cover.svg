@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="390" viewBox="0 0 1200 390">
+<rect width="1200" height="390" rx="22" fill="#111414"/>
+<g font-family="Arial, sans-serif" font-weight="bold">
+<text x="58" y="72" fill="#c2fb62" font-size="20" letter-spacing="4">▶  VIDEO SKILLS GALLERY</text>
+<text x="54" y="172" font-size="78" fill="white" letter-spacing="-4">Awesome AI</text>
+<text x="54" y="252" font-size="78" fill="white" letter-spacing="-4">Video Skills</text>
+<text x="58" y="330" fill="#c2fb62" font-size="25">108 briefs   /   140 skill entries   /   116 tools</text>
+<g transform="translate(645 42)">
+<rect width="236" height="146" rx="14" fill="#c2fb62"/>
+<text x="118" y="91" text-anchor="middle" font-size="54" letter-spacing="-3" fill="#10231a">MOVE</text>
+<rect x="250" width="236" height="146" rx="14" fill="#302155"/>
+<g transform="translate(368 73)" fill="none" stroke="#c3a8ff" stroke-width="2"><ellipse rx="85" ry="28"/><ellipse rx="85" ry="28" transform="rotate(35)"/><ellipse rx="85" ry="28" transform="rotate(-35)"/><circle r="13" fill="#ffedab"/></g>
+<rect y="160" width="236" height="146" rx="14" fill="#062d55"/>
+<path d="M38 271v-30m27 30v-59m27 59v-45m27 45v-70m27 70v-57m27 57v-88m27 88v-64" stroke="#70e4ff" stroke-width="16"/>
+<rect x="250" y="160" width="236" height="146" rx="14" fill="#49162c"/>
+<g fill="none" stroke="#ff906c" stroke-width="7"><circle cx="368" cy="233" r="51" stroke-opacity=".25"/><path d="M368 182a51 51 0 1 1-51 51"/></g>
+<text x="368" y="250" font-size="48" text-anchor="middle" fill="#ffecce">3</text></g></g></svg>
