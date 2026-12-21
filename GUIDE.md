@@ -77,6 +77,6 @@ Check how names, accents and punctuation look in the exported file. For Arabic, 
 | The AI reply is a script | Use the suggested times to arrange your shots. A chat service needs video-making tools to produce a playable file. |
 | The AI message won’t copy | Expand **Read the message before copying** and select the text manually. |
 
-**Working without internet?** [Download the offline version](https://github.com/shamimnasir/awesome-ai-video-skills/archive/refs/heads/main.zip), unzip the entire folder and open **index.html**. Keep the files together. You can edit the sample clips offline. Follow external links or send messages to online assistants when you reconnect.
+**Working without internet?** [Download the offline version](https://github.com/shamimnasir/awesome-ai-video-skills/archive/refs/heads/main.zip), unzip the entire folder and open **playground.html**. Keep the files together. You can edit the sample clips offline. Follow external links or send messages to online assistants when you reconnect.
 
 [Get help or suggest an idea](CONTRIBUTING.md) · [Back to the gallery](https://shamimnasir.github.io/awesome-ai-video-skills/playground.html)

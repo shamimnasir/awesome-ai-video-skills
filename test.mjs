@@ -175,3 +175,14 @@ test('directory can filter, save, export a bundle and open a skill offline',()=>
  card.children[7].children[0].click();assert.ok(nodes.detail.open)
  nodes.reset.click();nodes.order.value='growth';nodes.order.oninput();assert.equal(nodes.result.textContent,'0 results')
 })
+test('visual gallery counts each source and primary preview once',()=>{
+ const rows=vm.runInNewContext(read('visual-data.js')+';visuals')
+ const total=rows.length+vm.runInNewContext(read('directory-data.js')+';skillIndex.items.length')
+ for(const page of ['README.md','index.html'])assert.ok(read(page).includes(total.toLocaleString('en-US')))
+ for(const key of [r=>r[3],r=>r[4]||r[5][0]])assert.equal(new Set(rows.map(key)).size,rows.length)
+ for(const [publisher,title,category,url,poster,videos] of rows){
+  assert.ok(publisher&&title&&category&&url&&(poster||videos.length))
+  for(const link of [url,poster,...videos].filter(Boolean))assert.equal(new URL(link).protocol,'https:')
+ }
+ assert.equal((read('visuals.html').match(/<li>/g)||[]).length,20)
+})

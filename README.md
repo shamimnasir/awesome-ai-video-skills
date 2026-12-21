@@ -1,5 +1,18 @@
 # Awesome AI Video Skills
 
+**1,011 creative resources** · [511 visual examples](https://shamimnasir.github.io/awesome-ai-video-skills/visuals.html) · [20 motion design picks from X](https://shamimnasir.github.io/awesome-ai-video-skills/visuals.html#picks)
+
+Choose a look, play the example and open **Get a prompt**. Paste it into your AI chat with a screenshot and the name of your editing app. Viewing examples uses no AI credits. Your assistant may have its own costs.
+
+| Collection | Examples | Try it for |
+|---|---:|---|
+| [HyperFrames](https://shamimnasir.github.io/awesome-ai-video-skills/visuals.html?source=HyperFrames) | 203 | Animated titles, transitions and charts |
+| [Video Shotcraft](https://shamimnasir.github.io/awesome-ai-video-skills/visuals.html?source=Shotcraft) | 124 | Camera moves and product reveals |
+| [Explainer Video](https://shamimnasir.github.io/awesome-ai-video-skills/visuals.html?source=Explainer%20Video) | 132 | Visual styles for lessons and demos |
+| [Three.js](https://shamimnasir.github.io/awesome-ai-video-skills/visuals.html?source=Three.js) | 52 | Particles, light, glass and shadows |
+
+The total combines 500 skill listings and 511 visual references. Alternate takes, the X shortlist, playground plans and tool listings add no extra entries. Previews load from their publishers. Check each project's license before reuse.
+
 **[Browse 500 skills](https://shamimnasir.github.io/awesome-ai-video-skills/)** · [Remotion](https://shamimnasir.github.io/awesome-ai-video-skills/#remotion) · [HyperFrames](https://shamimnasir.github.io/awesome-ai-video-skills/#hyperframes) · [Other tools](https://shamimnasir.github.io/awesome-ai-video-skills/#other) · [Beginner guide](START.md)
 
 Find a skill for a specific edit, compare reported installs, watch creator demos and get a prompt for your assistant. **250 curated guides** and **250 additional community listings** link directly to public skill files from **240 GitHub repositories**.
