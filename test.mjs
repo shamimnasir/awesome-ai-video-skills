@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import vm from 'node:vm'
 const read=file=>fs.readFileSync(new URL(file,import.meta.url),'utf8')
-const {recipes,tools,skills,draw}=vm.runInNewContext(['catalog.js','briefs.js','playbooks.js','resources.js'].map(read).join('\n')+'\n'+read('motion.js')+'\n;({recipes,tools,skills,draw})')
+const {recipes,tools,skills,draw,illustrations}=vm.runInNewContext(['catalog.js','briefs.js','playbooks.js','resources.js'].map(read).join('\n')+'\n'+read('motion.js')+'\n;({recipes,tools,skills,draw,illustrations})')
 test('unique names and skill references',()=>{
  for(const items of [recipes,tools,skills])assert.equal(new Set(items.map(x=>x.name||x.title)).size,items.length)
  for(const row of recipes)assert.ok(skills.some(x=>x.name===row.skill))
@@ -111,4 +111,26 @@ test('sponsor and project links are present in both places',()=>{
  assert.ok(txt.includes('SPONSOR.md'))
  }
  assert.ok(read('SPONSOR.md').includes('https://x.com/nusagain'))
+})
+test('every plan and tool has a distinct moving thumbnail',()=>{
+ for(const items of [skills,tools]){
+ const frames=new Set()
+ for(const item of items){
+ const scene=item.recipe||illustrations.get(item.name)
+ assert.ok(scene,item.name)
+ function render(t){
+ const ops=[]
+ const ctx=new Proxy({},{get:(_,key)=>(...args)=>{
+ for(const arg of args)if(typeof arg==='number')assert.ok(Number.isFinite(arg),item.name)
+ ops.push([key,...args])
+ },set:(_,key,value)=>{ops.push([key,value]);return true}})
+ draw({width:480,height:270,getContext:()=>ctx},scene,t)
+ return JSON.stringify(ops)
+ }
+ const first=render(.125)
+ assert.ok(first!==render(.68),item.name)
+ frames.add(first)
+ }
+ assert.equal(frames.size,items.length)
+ }
 })

@@ -14,12 +14,99 @@ function draw(canvas,recipe,t,label=recipe.label,color=recipe.id%6){
  function type(txt,y,size,c=b,max=548,x=0){
  ctx.direction=/^[^\p{L}]*[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(txt)?'rtl':'ltr';ctx.fillStyle=c;ctx.textAlign='center';ctx.textBaseline='middle'
  ctx.font='900 '+size+'px Arial, sans-serif';ctx.fillText(txt,x,y,max)}
+ if(recipe.kind){
+ const {kind,label,id}=recipe,k=id%7,u=.5-.5*cos(q),v=sin(q),p=2+k%4
+ const row=(n,f)=>{for(let i=0;i<n;i++)f(i)}
+ const soft=a+'42'
+ const graph=(i)=>-28+65*sin(i*.4+q)*cos(i*.07*k)
+ ctx.save();ctx.translate(0,-30)
+ const zoom=1+.035*sin(q+id*2.4)
+ ctx.scale(zoom,zoom)
+ switch(kind){
+ case 'cut':
+ row(3,j=>{
+ const trim=recipe.name==='lossless-cut'?u*75:0
+ let x=-224+trim
+ row(4,i=>{
+ const size=(i===3?224-trim-x:72+((i+j+k)%3)*25+12*sin(q+i+j)-trim/2)
+ box(x,-83+j*60,size-6,47,[soft,a,b][(i+j+k)%3],6)
+ x+=size
+ })})
+ line(-222+444*t,-104,-222+444*t,104,b,4);ring(-222+444*t,-104,8,b);break
+ case 'screen':
+ box(-193,-103,386,208,b,14);box(-184,-94,368,190,bg,10)
+ if(['vlc','mpv','video.js','plyr','player','obs-studio','remotion-studio','hyperframes-cli'].includes(recipe.name)){
+ ring(0,-12,43+4*v,a);type('▶',-11,36,bg,60,3)
+ if(recipe.name==='obs-studio'){ring(124,21,39,b);ring(124,13,13,bg);box(100,30,48,17,bg,8);ring(-150,-65,8,'#ff5858')}
+ }else{
+ row(recipe.name==='duo'?2:3,i=>{const w=recipe.name==='duo'?166:110
+ box(-168+i*(w+4),-72,w,110+12*sin(q+i),i===Math.floor(t*3)?a:soft,9)})
+ ring(-132+264*u,10+30*v,11,b)}
+ box(-162,68,324,6,soft);box(-162,68,324*t,6,a);break
+ case 'format':
+ row(2,i=>{const r=i?58+3*k:94
+ box((i?155:-155)-r,-r,2*r,2*r,i?a:b,14)
+ row(3,j=>box((i?155:-155)-r*.65,(j-1)*r*.32,r*(1.3-j*.21),8,bg,4))})
+ row(3,i=>type('›',0,62,i===Math.floor(t*3)?b:a,44,-36+i*36+6*v));break
+ case 'speech':
+ row(45,i=>{const h=7+39*Math.abs(sin(i*.54+k)*cos(i*.19+q));box(i*10-223,-58-h/2,6,h,a,3)})
+ row(3,i=>{const on=i===Math.floor(t*3);box(-235+i*158,0,152,65,on?a:soft,9)
+ type(['Say','it','clearly'][i],34,32,on?bg:b,144,-159+i*158)})
+ box(-235,84,470*t,4,b);break
+ case 'route':
+ row(22,i=>line(-296+i*28,-119,-256+i*28,120,soft))
+ row(8,i=>line(-300,-104+i*30,300,-104+i*30,soft))
+ {const y=x=>56*cos(x*.033+k)-x*.19
+ row(100,i=>{let x=-220+i*4.4;line(x,y(x),x+4.4,y(x+4.4),i<100*t?a:b,5)})
+ row(p+1,i=>{let x=-220+440*i/p;ring(x,y(x),11,b);ring(x,y(x),5,bg)})
+ let x=-220+440*t;ring(x,y(x),21,a);ring(x,y(x),10,bg)}break
+ case 'meter':
+ row(35,i=>{let h=10+93*Math.abs(sin(q+i*.2)*cos(i*.4+k))
+ if(recipe.name==='audacity')h*=1-u*.78
+ box(i*13-226,-h,9,2*h,i%p?a:b,4)});break
+ case 'notes':
+ row(5,i=>line(-214,-70+i*35,214,-70+i*35,soft,3))
+ row(8,i=>{const x=-183+i*52,y=70-((i*p+i*i)%5)*35,c=i===Math.floor(t*8)?b:a
+ ring(x,y,i===Math.floor(t*8)?16:11,c);line(x+9,y,x+9,y-52,c,5)})
+ line(-210+t*420,-104,-210+t*420,106,b,2);break
+ case 'cube':
+ if(recipe.name==='cesium'){
+ ring(0,0,112,a,4)
+ row(8,i=>{ctx.beginPath();ctx.ellipse(0,0,Math.abs(111*cos(q+i*.4)),111,0,0,tau);ctx.stroke()})
+ ring(108*cos(q),48*sin(q),10,b);break}
+ {const point=i=>{let angle=q+(i%4)*pi/2;return [116*cos(angle),(i<4?-61:61)+(28+3*k)*sin(angle)]}
+ row(8,i=>{line(...point(i),...point(i%4===3?i-3:i+1),i<4?a:b,5)
+ if(i<4)line(...point(i),...point(i+4),a,4);ring(...point(i),7,b)})}break
+ case 'graph':
+ row(5,i=>line(-222,-96+i*47,222,-96+i*47,soft,2))
+ row(28,i=>{let x=-224+i*16;line(x,graph(i),x+16,graph(i+1),a,5)
+ if(i%p===0)ring(x,graph(i),8,b)});break
+ case 'frames':
+ row(6,i=>{const x=-219+i%3*150,y=-104+Math.floor(i/3)*108
+ box(x,y,138,99,i===Math.floor(t*6)?b:soft,7)
+ ring(x+42+20*cos(q+i),y+35,16,a)
+ box(x+9,y+72,120,16+i%p,bg,4)});break
+ case 'ink':
+ row(85,i=>{const angle=i*tau/84,r=83+29*sin(p*angle+q)
+ ring(1.6*r*cos(angle),r*sin(angle),3+5*((i/85+t)%1),i%p?a:b)});break
+ case 'sprite':
+ row(14,i=>box(-300+((i+t)*44)%616,85,39,14,soft))
+ {let x=120*v,y=12-91*Math.abs(v)
+ if(recipe.name==='opencv')box(x-65,y-65,130,130,soft,4)
+ ;['0011100','0111110','1101011','1111111','0111110',v>0?'1100010':'0100011'].forEach((s,j)=>row(7,i=>{if(s[i]==='1')box(x+i*14-49,y+j*14-40,14,14,j<4?a:b)}))}break
+ case 'shape':
+ row(p+1,i=>{ctx.save();ctx.translate((i-p/2)*340/p,55*sin(q+i));ctx.rotate(q+i)
+ box(-31,-31,62,62,i%2?a:b,6+i*4);ctx.restore()});break
+ }
+ ctx.restore();type(label,123,37,b,552)
+ ctx.restore();return
+ }
  switch(recipe.visual){
  case 0:
  if(recipe.title==='Neon sign'){
   const lit=t>.19||(t>.05&&t<.09)||(t>.13&&t<.16)
   for(let y=-166;y<180;y+=28)line(-320,y,320,y,b+'0d')
-  ctx.shadowColor=a;ctx.shadowBlur=lit?24*s:0
+  ctx.shadowColor=a;ctx.shadowBlur=lit?(24+8*sin(q))*s:0
   ctx.strokeStyle=lit?a:a+'30';ctx.lineWidth=4
   ctx.beginPath();ctx.roundRect(-260,-99,520,198,28);ctx.stroke()
   type(label,4,116,lit?a:a+'40',460)
@@ -44,6 +131,7 @@ function draw(canvas,recipe,t,label=recipe.label,color=recipe.id%6){
   type(reveal?'FACT':'MYTH',-96,24,bg,180,x)
   type(reveal?(fact||'Bats can see.'):(myth||'Bats are blind.'),2,65,b,548,x)
   type(headline,92,31,a,510,x)
+  box(-150,132,300*t,4,a,2)
   break
  }
  for(let i=-6;i<=6;i++){
@@ -115,3 +203,161 @@ function draw(canvas,recipe,t,label=recipe.label,color=recipe.id%6){
  }
  ctx.restore()
 }
+
+// A named illustration for each external card. No remote assets or tool execution.
+const illustrations=new Map()
+function illustrate(kind,rows){
+ for(const row of rows.split('\n')){
+  const [name,label]=row.split('|')
+  if(illustrations.has(name))throw Error('Duplicate preview '+name)
+  illustrations.set(name,{kind,label,id:illustrations.size})
+ }
+}
+illustrate('cut',`remotion-best-practices|Scene plan
+remotion-create|First sequence
+remotion-markup|Picture + title
+remotion-multimedia|Picture + sound
+media-use|Voice + music
+reverse-any-video|Separate layers
+shotcut|Cut to music
+kdenlive|Three tracks
+openshot-qt|Crossfade
+olive|Arrange clips
+OpenTimelineIO|Transfer edits
+moviepy|Repeat the cut
+OpenMontage|Storyboard
+PySceneDetect|Scene changes
+lossless-cut|Trim ends
+auto-editor|Remove pauses
+pydub|Split voiceover`)
+illustrate('screen',`remotion-studio|Preview
+remotion-saas|Video queue
+remotion-interactivity|Change the title
+remotion-docs|Find an answer
+remotion-license|Check usage
+hyperframes|Page to video
+hyperframes-cli|Playback check
+slideshow|Next slide
+duo|Two screens
+x-posting-license|Creator profile
+obs-studio|Screen + camera
+vlc|Play a file
+mpv|Frame step
+video.js|Web playback
+plyr|Player controls
+player|Custom player
+motion|Menu motion
+rive-wasm|Interactive button
+MediaInfo|File details`)
+illustrate('format',`remotion-render|Edit → MP4
+remotion-upgrade|Old → New
+remotion-to-hyperframes|Transfer motion
+HandBrake|Smaller MP4
+FFmpeg|MOV → MP4
+ffmpeg-python|Filter chain
+ffmpeg.wasm|Browser export
+mediabunny|Audio + video
+gpac|Stream segments
+ImageMagick|Batch resize
+libvips|Large → Small
+sharp|Cover resize
+libavif|Image → AVIF
+OpenImageIO|Convert stills
+pysubs2|SRT → ASS
+libsndfile|WAV → Audio
+opus|Compress sound
+flac|Lossless copy`)
+illustrate('speech',`remotion-captions|Follow the words
+camera-3d-captions|Depth in text
+agent-wrapped|Chat highlights
+session-story|From a chat
+subtitleedit|Sync the line
+whisper|Speech to text
+faster-whisper|Quick transcript
+whisper.cpp|Local transcript
+whisperX|Time each word
+vosk-api|Offline speech
+Montreal-Forced-Aligner|Match the script
+libass|Styled subtitles
+srt|Edit a line
+whisper-timestamped|Word timing
+pyannote-audio|Who speaks next
+silero-vad|Detect speech`)
+illustrate('route',`remotion-maps|City to city
+maplibre-gl-js|Follow the route
+geopandas|Map regions
+turf|Trip distance
+deck.gl|Location clusters
+Leaflet|Route stops
+mapbox-gl-js|Pan the map`)
+illustrate('meter',`audacity|Clean voice
+librosa|Beat finder
+essentia|Rhythm analysis
+pedalboard|Audio effects
+ardour|Mix voices
+demucs|Vocal isolation
+spleeter|Voice + backing
+numpy|Sample values
+shaka-packager|Stream sizes
+hls.js|Live signal
+shaka-player|Network speed
+vmaf|Detail check`)
+illustrate('notes',`prod-by-claude|Build a song
+lmms|Melody loop
+MuseScore|Sheet music
+hydrogen|Drum pattern`)
+illustrate('cube',`blender|Turntable
+three.js|Web scene
+Babylon.js|3D space
+react-three-fiber|Scene layout
+drei|Camera orbit
+glTF-Validator|Inspect mesh
+glTF-Sample-Assets|Sample model
+glTF-Transform|Simplify mesh
+draco|Compress mesh
+cesium|Globe flight`)
+illustrate('graph',`motion-canvas|Build a diagram
+manim|Sine wave
+d3|Data points
+vega|Data layers
+vega-lite|Compare views
+echarts|Dashboard trend
+Chart.js|Line chart
+plotly.js|Inspect values
+matplotlib|Graph sequence`)
+illustrate('frames',`day-in-my-life|A day in frames
+vox-explainer|Photo collage
+Pillow|Contact sheet
+scikit-image|Spot changes
+PyAV|Single frame
+imageio|Frame sequence
+Natron|Composite layers
+OpenColorIO|Match colors
+OpenEXR|Highlight detail
+style-sampling|Color palette
+hyperframes-registry|Transition pack
+remotion-elements|Graphic library`)
+illustrate('ink',`p5-paint-animation|Brush strokes
+pencil|Pencil sketch
+krita|Paint a scene
+opentoonz|Draw a loop
+paper.js|Curved path
+processing4|Pattern study
+p5.js|Generative art
+postprocessing|Light trails`)
+illustrate('sprite',`aseprite|Pixel walk
+LibreSprite|Sprite loop
+godot|Platform jump
+bevy|Jump on cue
+pixijs|Side scroll
+synfig|Moving parts
+opencv|Track a subject`)
+illustrate('shape',`figma|Design in motion
+pixel2motion|Logo lift
+lottie-web|Vector loop
+anime|Shape motion
+react-spring|Spring bounce
+GSAP|Timed sequence
+fabric.js|Resize objects
+konva|Move a layer
+svg.js|Logo pieces`)
