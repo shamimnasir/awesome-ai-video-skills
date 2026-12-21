@@ -7,7 +7,7 @@ Archive film|Our album|Use consented photos. Avoid cropping faces, confirm displ
 Stop motion|Frame by frame|Order numbered stills, detect gaps and stabilize against a fixed corner. Test twelve unique poses per second.
 Origami lesson|Fold along|Maintain overhead orientation. Distinguish valley and mountain creases and pause to check corner alignment after each fold.
 Document zoom|Read the source|Show the page before zooming to the relevant line. Verify OCR against the original and mask private fields.`)
-collection(6,'Data','remotion-maps',`Route trace|Dhaka → Tokyo|Use verified coordinates and credited map data. Animate a route marker and hold at the destination.
+collection(6,'Data','remotion-maps',`Route trace|Lisbon → Tokyo|Use verified coordinates and credited map data. Animate a route marker and hold at the destination.
 Delivery journey|Farm to table|Pause at confirmed handoffs with timestamps. Label schematic paths when exact coordinates are unavailable.
 Property tour|Walk through|Trace the camera through the floor plan, preserving door orientation and using documented dimensions.
 Population map|Changing cities|Join census data on stable region IDs. Keep class breaks fixed and flag boundary changes between years.
@@ -37,7 +37,7 @@ Watch face|Timepiece|Rotate the dial under soft light. Match the supplied time, 
 collection(9,'Type','remotion-captions',`Word by word|Make it count|Align word highlights to the transcript. Break on phrase boundaries, limit lines to two and include corrected SRT.
 Quote reel|Keep making things|Reveal a verified quotation phrase by phrase. Credit the speaker and allow time to read it in full.
 Dictionary short|Serendipity|Give the headword, pronunciation and sourced meaning. Highlight the word in a fresh example sentence.
-Bilingual subtitles|Hello • হ্যালো|Pair translations by timestamp in fixed lanes. Flag phrases that exceed comfortable reading speed.
+Bilingual subtitles|Hola • Hello|Pair translations by timestamp in fixed lanes. Flag phrases that exceed comfortable reading speed.
 Lyric timing|Sing along|Use licensed lyrics. Mark phrase onsets, highlight syllables and recheck timing after encoding.
 Flashcards|Word of the day|Show the phrase alone before revealing translation and pronunciation. Reuse it in context and check text direction.
 Speaker intro|Meet our guest|Use the approved portrait and current role. Let the lower third settle before speech and verify spelling.

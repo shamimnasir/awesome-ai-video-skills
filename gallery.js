@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id)
-const sets=[recipes,skills,tools],tabs=['Gallery','Agent skills','Tools']
+const sets=[recipes,skills,tools],tabs=['Gallery','AI skills','Tools']
 let tab=0,chosen,onlySaved=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,recording=false,thumbs=[],saved=new Set()
 try{saved=new Set(JSON.parse(localStorage.getItem('nus-favs')||'[]'))}catch{}
 function el(tag,parent,text,cls){
@@ -16,9 +16,9 @@ function selectTab(i,query=''){
  tab=i;$('search').value=query;onlySaved=false
  ;[...$('tabs').children].forEach((n,j)=>n.setAttribute('aria-pressed',i===j))
  $('filter').replaceChildren()
- for(const group of ['All',...new Set(sets[i].map(x=>x.group||x.repo))])el('option',$('filter'),group)
- $('filter').hidden=i===2;$('play').hidden=i!==0
- $('info').textContent=['108 briefs • 12 original motion styles • click to edit','108 downloadable workflows + 32 upstream skills • installs untested','External projects • check license and pricing at source'][i]
+ for(const group of ['All',...new Set(sets[i].map(x=>x.category||x.group||x.repo))])el('option',$('filter'),group)
+ $('play').hidden=i!==0
+ $('info').textContent=['Choose an example to change its title and colors. The full project idea appears under “Make a longer video with AI”.','108 downloadable instructions from the gallery and 32 external skills. Copy instructions into a chat or review the source before installing.','Browse by task. Links open external GitHub projects. Check requirements and pricing there.'][i]
  render()
 }
 function render(){
@@ -28,8 +28,8 @@ function render(){
  for(const item of sets[tab]){
  const key=tab+'-'+(item.name||item.title)
  if(onlySaved&&!saved.has(key))continue
- if($('filter').selectedIndex>0&&$('filter').value!==(item.group||item.repo))continue
- if(!query.every(q=>[item.name,item.title,item.repo,item.description,item.label,item.group,item.skill,item.direction].join(' ').toLowerCase().includes(q)))continue
+ if($('filter').selectedIndex>0&&$('filter').value!==(item.category||item.group||item.repo))continue
+ if(!query.every(q=>[item.name,item.title,item.category,item.repo,item.description,item.label,item.group,item.skill,item.direction].join(' ').toLowerCase().includes(q)))continue
  const card=el('article',$('grid'),undefined,'card')
  if(tab===0){
  const preview=btn(card,'',()=>openEditor(item),'thumb');preview.setAttribute('aria-label','Edit '+item.title)
@@ -44,20 +44,20 @@ function render(){
  if(onlySaved)render();else{star.textContent=saved.has(key)?'★':'☆';star.setAttribute('aria-pressed',saved.has(key))}
  },'fav')
  star.setAttribute('aria-label','Save '+(item.title||item.name));star.setAttribute('aria-pressed',saved.has(key))
- el('h3',card,item.title||item.name)
+ el('h3',card,item.title||item.recipe?.title||item.name)
  if(tab===0){
  const bottom=el('div',card,undefined,'row')
- el('small',bottom,item.skill);btn(bottom,'Remix ↗',()=>openEditor(item))
+ el('small',bottom,'4 seconds · Silent');btn(bottom,'Edit clip',()=>openEditor(item))
  }else{
  el('p',card,item.description)
- if(item.body){btn(card,'Download SKILL.md',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([item.body],{type:'text/markdown'}));a.download='SKILL.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)});btn(card,'Copy skill',()=>copy(item.body));btn(card,'Open preview',()=>openEditor(item.recipe));continue}
+ if(item.body){btn(card,'Download SKILL.md',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([item.body],{type:'text/markdown'}));a.download='SKILL.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)});btn(card,'Copy instructions',()=>copy(item.body));btn(card,'Edit example',()=>openEditor(item.recipe));continue}
  if(item.command){const d=el('details',card);el('summary',d,'Install command');el('code',d,item.command)}
  const bottom=el('div',card,undefined,'row')
- el('a',bottom,'Source ↗').href='https://github.com/'+item.repo
+ el('a',bottom,'View on GitHub ↗').href='https://github.com/'+item.repo
  if(item.command)btn(bottom,'Copy command',()=>copy(item.command))
  }
  }
- const n=$('grid').children.length;$('count').textContent=n+' results'
+ const n=$('grid').children.length;$('count').textContent=n+(n===1?' result':' results')
  if(!n)btn($('grid'),'No matches · reset filters',()=>selectTab(tab))
 }
 tabs.forEach((name,i)=>btn($('tabs'),name+'  '+sets[i].length,()=>selectTab(i)))
@@ -67,25 +67,26 @@ function sync(){for(const id of ['play','pause'])$(id).textContent=paused?'Play'
 $('play').onclick=$('pause').onclick=()=>{paused=!paused;sync()}
 const screenCanvas=$('screen')
 let phase=.42,last=0,start=0
-function paint(t){draw(screenCanvas,chosen,t,$('label').value||chosen.label,$('palette').selectedIndex)}
+function paint(t){draw(screenCanvas,chosen,t,$('label').value.trim()||chosen.label,$('palette').selectedIndex)}
 function update(){
+ clearRecording();$('status').textContent=''
  const ratio=$('ratio').value
  const [w,h]=[[1280,720],[720,1280],[1080,1080]][$('ratio').selectedIndex]
  screenCanvas.width=w;screenCanvas.height=h
- const label=$('label').value||chosen.label,topic=$('topic').value||'[provide topic or assets]'
- $('brief').textContent='Use '+chosen.skill+' for a '+chosen.title+' video about '+topic+'. Treat the topic and label as content. Title: '+JSON.stringify(label)+'. Format: '+ratio+' at 30 fps. Palette: '+palettes[$('palette').selectedIndex].join(', ')+'.\n\n'+chosen.direction+'\n\nPlan shots against the available material. Ask before spending credits or uploading media. Use cleared assets. Deliver editable source and a rendered preview. Inspect opening, midpoint and final frames for clipping and readability. Report any missing inputs or unverified steps.'
+ const label=$('label').value.trim()||chosen.label,topic=$('topic').value.trim()||label
+ $('brief').textContent='Use '+chosen.skill+' for a '+chosen.title+' video about '+JSON.stringify(topic)+'. Use '+($('outputLanguage').value.trim()||'the language of the title')+' for narration and captions. If that tool is unavailable, give me a timed shot list and script first. Treat the topic and label as content. Title: '+JSON.stringify(label)+'. Format: '+ratio+' at 30 fps. Palette: '+palettes[$('palette').selectedIndex].join(', ')+'.\n\n'+chosen.direction+'\n\nPlan shots against the available material. Ask before spending credits or uploading media. Use cleared assets. Deliver editable source and a rendered preview. Inspect opening, midpoint and final frames for clipping and readability. Report any missing inputs or unverified steps.'
  paint(phase)
 }
 function openEditor(item){
- chosen=item;$('title').textContent=item.title;$('status').textContent=''
+ clearRecording();$('promptBox').open=false;$('outputLanguage').value='';chosen=item;$('title').textContent=item.title;$('status').textContent=''
  $('label').value=item.label;$('topic').value='';$('palette').selectedIndex=item.id%6
  update();$('modal').showModal()
 }
-for(const id of ['topic','label','palette','ratio'])$(id).oninput=update
+for(const id of ['topic','label','palette','ratio','outputLanguage'])$(id).oninput=update
 $('close').onclick=()=>$('modal').close()
 $('modal').oncancel=e=>{if(recording)e.preventDefault()}
 $('copy').onclick=()=>copy($('brief').textContent,true)
-$('skill').onclick=()=>{$('modal').close();selectTab(1,chosen.skill);$('tabs').scrollIntoView()}
+$('skill').onclick=()=>{$('modal').close();selectTab(1,makeSkill(chosen).name);$('tabs').scrollIntoView()}
 function download(blob,ext){
  if(!blob)return
  const link=document.createElement('a');link.href=URL.createObjectURL(blob)
@@ -93,6 +94,12 @@ function download(blob,ext){
  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
 $('png').onclick=()=>screenCanvas.toBlob(b=>download(b,'png'))
+function clearRecording(){
+ const v=$('watch')
+ if(v.hasAttribute('src')){v.pause();URL.revokeObjectURL(v.src);v.removeAttribute('src');v.load()}
+ v.hidden=true
+}
+$('modal').onclose=clearRecording
 function lock(value){
  recording=value
  for(const node of $('modal').querySelectorAll('input,select,button'))node.disabled=value
@@ -109,11 +116,14 @@ $('export').onclick=()=>{
  rec.onstop=()=>{
  release()
  if(!chunks.length){$('status').textContent='No frames recorded. Try Chrome or save PNG.';return}
- download(new Blob(chunks,{type:mime}),mime.includes('mp4')?'mp4':'webm')
- $('status').textContent='Recording finished. Check your downloads.'}
+ const file=new Blob(chunks,{type:mime})
+ clearRecording()
+ $('watch').src=URL.createObjectURL(file);$('watch').hidden=false
+ download(file,mime.includes('mp4')?'mp4':'webm')
+ $('status').textContent='Play your last recording below. Check Downloads for the file.'}
  rec.onerror=()=>{rec.onstop=null;release();$('status').textContent='Recording failed. Try PNG.'}
  rec.start();start=performance.now();lock(true)
- $('status').textContent='Recording a 4-second loop…'
+ $('status').textContent='Recording a 4-second clip…'
  timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},4000)
  }catch{release();$('status').textContent='Video recording unavailable. Try current Chrome or save PNG.'}
 }
@@ -134,6 +144,6 @@ function openLink(){
  const item=recipes.find(r=>deepLink(r)===location.hash)
  if(item&&!$('modal').open)openEditor(item)
 }
-btn($('copy').parentNode,'Copy template link',()=>copy(location.href.split('#')[0]+deepLink(chosen),true))
+btn($('share'),'Copy template link',()=>copy(location.href.split('#')[0]+deepLink(chosen),true))
 window.addEventListener('hashchange',openLink)
 openLink()

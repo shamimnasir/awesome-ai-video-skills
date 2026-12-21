@@ -12,7 +12,7 @@ function draw(canvas,recipe,t,label=recipe.label,color=recipe.id%6){
  ctx.beginPath();ctx.arc(x,y,r,-pi/2,end-pi/2)
  if(d){ctx.strokeStyle=c;ctx.lineWidth=d;ctx.stroke()}else{ctx.fillStyle=c;ctx.fill()}}
  function type(txt,y,size,c=b,max=548,x=0){
- ctx.fillStyle=c;ctx.textAlign='center';ctx.textBaseline='middle'
+ ctx.direction=/^[^\p{L}]*[\p{Script=Arabic}\p{Script=Hebrew}]/u.test(txt)?'rtl':'ltr';ctx.fillStyle=c;ctx.textAlign='center';ctx.textBaseline='middle'
  ctx.font='900 '+size+'px Arial, sans-serif';ctx.fillText(txt,x,y,max)}
  switch(recipe.visual){
  case 0:

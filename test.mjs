@@ -30,3 +30,32 @@ test('draw commands use finite coordinates across all formats',()=>{
  assert.equal(depth,0);assert.ok(labels>=5)
  }
 })
+test('every README example opens a known template and local documents exist',()=>{
+ for(const file of ['README.md','GUIDE.md','CONTRIBUTING.md','AUDIT.md']){
+ const contents=read(file)
+ for(const [,hash] of contents.matchAll(/#(video-[a-z-]+)/g))
+  assert.ok(skills.some(s=>s.body&&s.name===hash),hash)
+ for(const [,path] of contents.matchAll(/\]\(([A-Z]+\.md|LICENSE|cover\.svg)(?:#[^)]*)?\)/g))assert.ok(read(path))
+ }
+})
+test('each project maps to one reusable workflow and each tool has a category',()=>{
+ assert.equal(recipes.length,108)
+ assert.equal(tools.length,116)
+ assert.equal(skills.filter(x=>x.command).length,32)
+ for(const r of recipes){
+ const matches=skills.filter(x=>x.recipe===r)
+ assert.equal(matches.length,1)
+ assert.ok(matches[0].body.includes(r.direction))
+ }
+ assert.ok(tools.every(t=>t.category))
+})
+test('quick starts provide a complete set of labels in each language',()=>{
+ const source=read('start.js')
+ new vm.Script(source)
+ const starts=vm.runInNewContext(source.split('for(const [code')[0]+';starts')
+ assert.equal(Object.keys(starts).length,12)
+ for(const values of Object.values(starts)){
+ assert.equal(values.length,7)
+ assert.ok(values.every(v=>v.trim().length))
+ }
+})

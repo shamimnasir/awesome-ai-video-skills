@@ -132,3 +132,14 @@ skills.push(...recipes.map(makeSkill))
 // Mix preview families on the first screen and bias the skill list toward original downloads.
 recipes.sort((a,b)=>a.id%9-b.id%9||a.id-b.id)
 skills.sort((a,b)=>Number(Boolean(b.body))-Number(Boolean(a.body)))
+
+// Task filters use stable project identifiers rather than positions in the list.
+for(const tool of tools){
+ const t=tool.description.toLowerCase()
+ tool.category=/subtitl|transcri|speaker|caption|speech|align.*word/.test(t)?'Captions and speech':
+ /audio|music|sound|voice|stems|score|percussion|beat|vocal|noise/.test(t)?'Audio and music':
+ /map|globe|geograph|route|plot|data|chart/.test(t)?'Maps and charts':
+ /3d|model|geometry|gltf|scene|shader/.test(t)?'3D and scenes':
+ /animat|sketch|sprite|draw|motion|paint|vector|image|svg|pixel/.test(t)?'Art and animation':
+ /edit|trim|cut |captur|record|timeline|composit/.test(t)?'Editing and capture':'Playback and processing'
+}
