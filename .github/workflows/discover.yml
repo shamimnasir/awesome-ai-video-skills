@@ -1,0 +1,20 @@
+name: Video skill discovery
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 5 * * 1'
+permissions:
+  contents: write
+concurrency: video-skill-discovery
+jobs:
+  refresh:
+    if: github.repository == 'shamimnasir/awesome-ai-video-skills' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node discover.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
