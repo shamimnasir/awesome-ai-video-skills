@@ -171,17 +171,20 @@ function lock(value){
  recording=value
  for(const node of $('modal').querySelectorAll('input,select,button'))node.disabled=value
 }
-$('export').onclick=()=>{
+$('export').onclick=()=>recordClip(false)
+function recordClip(retry){
  let stream,rec,timer
  const release=()=>{clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop());lock(false)}
  try{
- const mime=['video/mp4;codecs=avc1.42E01F','video/webm;codecs=vp9','video/webm;codecs=vp8','video/mp4'].find(s=>MediaRecorder.isTypeSupported(s))
+ const formats=['video/mp4;codecs=avc1.42E01F','video/webm;codecs=vp8','video/webm;codecs=vp9','video/mp4'].filter(s=>MediaRecorder.isTypeSupported(s))
+ const mime=(retry&&formats.find(s=>s.split(';')[0]!==formats[0].split(';')[0]))||formats[0]
  if(!mime)throw Error()
  const chunks=[];paint(0);stream=screenCanvas.captureStream(30)
  rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000})
  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
  rec.onstop=()=>{
  release()
+ if(!chunks.length&&!retry){recordClip(true);return}
  if(!chunks.length){$('status').textContent='No video was saved. Try Chrome or save a still image.';return}
  const file=new Blob(chunks,{type:mime})
  clearRecording()
@@ -189,9 +192,17 @@ $('export').onclick=()=>{
  download(file,mime.includes('mp4')?'mp4':'webm')
  $('status').textContent='Play your last recording below. Check Downloads for the file.'}
  rec.onerror=()=>{rec.onstop=null;release();$('status').textContent='Try saving again or choose Save a still image.'}
- rec.start();start=performance.now();lock(true)
+ lock(true);start=Infinity
+ $('status').textContent=retry?'Retrying in a compatible format…':'Preparing video…'
+ timer=setTimeout(()=>{rec.onstart=null;rec.onstop=null;release();$('status').textContent='Recorder could not start. Try another browser.'},12000)
+ rec.onstart=()=>{
+ clearTimeout(timer)
+ start=performance.now()
+ paint(0)
  $('status').textContent='Recording a 4-second clip…'
  timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},4000)
+ }
+ rec.start()
  }catch{release();$('status').textContent='This browser can’t record the clip. Try Chrome or save a still image.'}
 }
 function animate(now){
@@ -199,7 +210,7 @@ function animate(now){
  if(now-last<(recording?15:40))return
  if(!paused)phase=(phase+Math.min(now-last,100)/4000)%1
  last=now
- if($('modal').open){if(!paused||recording)paint(recording?Math.min(.9999,(now-start)/4000):phase)}
+ if($('modal').open){if(!paused||recording)paint(recording?Math.max(0,Math.min(.9999,(now-start)/4000)):phase)}
  else if(!paused)for(const {canvas,item} of thumbs){
  const r=canvas.getBoundingClientRect()
  if(r.bottom>0&&r.top<innerHeight)draw(canvas,item,phase)
