@@ -31,6 +31,10 @@ This is a focused sample of large GitHub directories, agent skill projects and v
 | Medium | Tools offered search without a useful task filter. | Group external projects by purpose. | Filter for captions, audio or editing. |
 | Medium | Prospective contributors had no review checklist. | Add issue guidance and a test procedure. | Follow CONTRIBUTING.md with a sample correction. |
 
+## Second pass
+
+A project-specific input list and acceptance check now accompany every original workflow. The [GitHub index](WORKFLOWS.md) provides a non-interactive alternative for readers who prefer plain text. Filters distinguish easy starting points, source-based projects and tasks that use existing media. A local ZIP generator packages the 108 original instructions without Node or a server. Script versions prevent the previous release from mixing with the updated editor.
+
 ## Limits and next checks
 
 The gallery has 12 motion styles across 108 briefs. It does not render the full project described by each prompt. A useful next step is a rights-cleared finished example beside each style. Other priorities are native-speaker review, full interface localization, browser tests across devices and regular rechecks of external skill commands. A reachable repository does not guarantee an installation is safe or compatible.

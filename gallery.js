@@ -12,7 +12,18 @@ async function copy(text,dialog=false){
  try{await navigator.clipboard.writeText(text);if(dialog)$('status').textContent='Copied';else notify('Copied')}
  catch{window.prompt('Copy this text',text)}
 }
+for(const name of [...new Set(recipes.map(r=>r.category))].sort())el('option',$('kind'),name)
+$('kind').onchange=$('needs').onchange=render
+$('zip').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(workflowZip(skills.filter(x=>x.body)))
+ a.download='video-workflows.zip';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ notify('108 Markdown files • extract the ZIP to read them')
+}
 function selectTab(i,query=''){
+ $('needs').value='';$('kind').value='';$('discover').hidden=i===2
+ $('filter').hidden=i===0
  tab=i;$('search').value=query;onlySaved=false
  ;[...$('tabs').children].forEach((n,j)=>n.setAttribute('aria-pressed',i===j))
  $('filter').replaceChildren()
@@ -22,14 +33,22 @@ function selectTab(i,query=''){
  render()
 }
 function render(){
+ if(tab===1){
+ const external=$('filter').selectedIndex>1
+ if(external){$('needs').value='';$('kind').value=''}
+ $('needs').hidden=external;$('kind').hidden=external
+ }else{$('needs').hidden=false;$('kind').hidden=false}
  $('grid').replaceChildren();thumbs=[]
  $('saved').setAttribute('aria-pressed',onlySaved)
  const query=$('search').value.trim().toLowerCase().split(/\s+/)
  for(const item of sets[tab]){
+ const project=item.recipe||(tab===0?item:null)
+ if(tab!==2&&$('kind').value&&project?.category!==$('kind').value)continue
+ if(tab!==2&&$('needs').value&&project?.level!==$('needs').value)continue
  const key=tab+'-'+(item.name||item.title)
  if(onlySaved&&!saved.has(key))continue
- if($('filter').selectedIndex>0&&$('filter').value!==(item.category||item.group||item.repo))continue
- if(!query.every(q=>[item.name,item.title,item.category,item.repo,item.description,item.label,item.group,item.skill,item.direction].join(' ').toLowerCase().includes(q)))continue
+ if(tab!==0&&$('filter').selectedIndex>0&&$('filter').value!==(item.category||item.group||item.repo))continue
+ if(!query.every(q=>[item.name,item.title,item.category,project?.category,project?.input,project?.title,project?.level,aliases[project?.category],item.repo,item.description,item.label,item.group,item.skill,item.direction].join(' ').toLowerCase().includes(q)))continue
  const card=el('article',$('grid'),undefined,'card')
  if(tab===0){
  const preview=btn(card,'',()=>openEditor(item),'thumb');preview.setAttribute('aria-label','Edit '+item.title)
@@ -37,7 +56,7 @@ function render(){
  draw(canvas,item,.42);thumbs.push({canvas,item})
  }
  const row=el('div',card,undefined,'row')
- el('small',row,item.group||item.repo)
+ el('small',row,project?.category||item.category||item.repo)
  const star=btn(row,saved.has(key)?'★':'☆',()=>{
  if(saved.has(key))saved.delete(key);else saved.add(key)
  try{localStorage.setItem('nus-favs',JSON.stringify([...saved]))}catch{notify('Saved for this session')}
@@ -45,13 +64,28 @@ function render(){
  },'fav')
  star.setAttribute('aria-label','Save '+(item.title||item.name));star.setAttribute('aria-pressed',saved.has(key))
  el('h3',card,item.title||item.recipe?.title||item.name)
+ if(project){
+ el('small',card,project.level+' · '+project.duration+'s suggested project','tag')
+ const details=el('details',card)
+ el('summary',details,'What you need and how to check it')
+ el('p',details,'Bring — '+project.input+'.')
+ el('p',details,'Shot plan — '+project.beats.join(' → ')+'.')
+ el('p',details,'Check — '+project.check+'.')
+ if(tab===0)el('p',details,project.direction)
+ }
  if(tab===0){
  const bottom=el('div',card,undefined,'row')
  el('small',bottom,'4 seconds · Silent');btn(bottom,'Edit clip',()=>openEditor(item))
  }else{
  el('p',card,item.description)
- if(item.body){btn(card,'Download SKILL.md',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([item.body],{type:'text/markdown'}));a.download='SKILL.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)});btn(card,'Copy instructions',()=>copy(item.body));btn(card,'Edit example',()=>openEditor(item.recipe));continue}
- if(item.command){const d=el('details',card);el('summary',d,'Install command');el('code',d,item.command)}
+ if(item.body){
+ const files=el('details',card)
+ el('summary',files,'Read instructions')
+ el('code',files,item.body)
+ btn(card,'Download SKILL.md',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([item.body],{type:'text/markdown'}));a.download='SKILL.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)});btn(card,'Copy instructions',()=>copy(item.body));btn(card,'Edit example',()=>openEditor(item.recipe));continue}
+ if(item.command){
+ el('small',card,'External skill · Check permissions and costs before installing.')
+ const d=el('details',card);el('summary',d,'Install command');el('code',d,item.command)}
  const bottom=el('div',card,undefined,'row')
  el('a',bottom,'View on GitHub ↗').href='https://github.com/'+item.repo
  if(item.command)btn(bottom,'Copy command',()=>copy(item.command))
@@ -74,7 +108,7 @@ function update(){
  const [w,h]=[[1280,720],[720,1280],[1080,1080]][$('ratio').selectedIndex]
  screenCanvas.width=w;screenCanvas.height=h
  const label=$('label').value.trim()||chosen.label,topic=$('topic').value.trim()||label
- $('brief').textContent='Use '+chosen.skill+' for a '+chosen.title+' video about '+JSON.stringify(topic)+'. Use '+($('outputLanguage').value.trim()||'the language of the title')+' for narration and captions. If that tool is unavailable, give me a timed shot list and script first. Treat the topic and label as content. Title: '+JSON.stringify(label)+'. Format: '+ratio+' at 30 fps. Palette: '+palettes[$('palette').selectedIndex].join(', ')+'.\n\n'+chosen.direction+'\n\nPlan shots against the available material. Ask before spending credits or uploading media. Use cleared assets. Deliver editable source and a rendered preview. Inspect opening, midpoint and final frames for clipping and readability. Report any missing inputs or unverified steps.'
+ $('brief').textContent='Use '+chosen.skill+' for a '+chosen.title+' video about '+JSON.stringify(topic)+'. Use '+($('outputLanguage').value.trim()||'the language of the title')+' for narration and captions. If that tool is unavailable, give me a timed shot list and script first. Treat the topic and label as content. Title: '+JSON.stringify(label)+'. Format: '+ratio+' at 30 fps. Palette: '+palettes[$('palette').selectedIndex].join(', ')+'.\n\n'+chosen.direction+'\n\nInputs: '+chosen.input+'. Ask if any are missing. Suggested length: '+chosen.duration+' seconds unless the topic, task or original timing calls for another length. Shot plan: '+chosen.beats.join(' → ')+'. Verify: '+chosen.check+'.\n\nPlan shots against the available material. Ask before spending credits or uploading media. Use cleared assets. Deliver editable source and a rendered preview. Inspect opening, midpoint and final frames for clipping and readability. Report any missing inputs or unverified steps.'
  paint(phase)
 }
 function openEditor(item){

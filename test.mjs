@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import vm from 'node:vm'
 const read=file=>fs.readFileSync(new URL(file,import.meta.url),'utf8')
-const {recipes,tools,skills,draw}=vm.runInNewContext(['catalog.js','briefs.js','resources.js'].map(read).join('\n')+'\n'+read('motion.js')+'\n;({recipes,tools,skills,draw})')
+const {recipes,tools,skills,draw}=vm.runInNewContext(['catalog.js','briefs.js','playbooks.js','resources.js'].map(read).join('\n')+'\n'+read('motion.js')+'\n;({recipes,tools,skills,draw})')
 test('unique names and skill references',()=>{
  for(const items of [recipes,tools,skills])assert.equal(new Set(items.map(x=>x.name||x.title)).size,items.length)
  for(const row of recipes)assert.ok(skills.some(x=>x.name===row.skill))
@@ -14,7 +14,7 @@ test('all scripts and referenced controls exist',()=>{
  const html=read('index.html'),js=read('gallery.js')
  new vm.Script(js)
  for(const [,id] of js.matchAll(/\$\('([^']+)'\)/g))assert.ok(html.includes('id="'+id+'"'),id)
- for(const [,file] of html.matchAll(/script src="([^"]+)"/g))assert.ok(read(file))
+ for(const [,file] of html.matchAll(/script src="([^"]+)"/g))assert.ok(read(file.split('?')[0]))
 })
 test('draw commands use finite coordinates across all formats',()=>{
  for(const recipe of recipes)for(const [width,height] of [[1280,720],[720,1280],[1080,1080]]){
@@ -58,4 +58,32 @@ test('quick starts provide a complete set of labels in each language',()=>{
  assert.equal(values.length,7)
  assert.ok(values.every(v=>v.trim().length))
  }
+})
+test('the GitHub index includes all 108 briefs and each one has an acceptance check',()=>{
+ const index=read('WORKFLOWS.md')
+ assert.equal(new Set(recipes.map(x=>x.check)).size,108)
+ for(const s of skills.filter(x=>x.body)){
+ assert.ok(index.includes('#'+s.name+')'))
+ assert.equal(s.recipe.beats.length,3)
+ assert.ok(s.body.includes(s.recipe.check))
+ assert.ok(s.body.includes(s.recipe.input))
+ }
+})
+test('browser ZIP contains the exact workflow text and no external code',async()=>{
+ const zip=vm.runInNewContext(read('pack.js')+';workflowZip',{Blob,TextEncoder})
+ const local=skills.filter(s=>s.body)
+ const data=Buffer.from(await zip(local).arrayBuffer())
+ assert.equal(data.readUInt32LE(data.length-22),0x06054b50)
+ assert.equal(data.readUInt16LE(data.length-12),108)
+ let pos=0
+ for(const s of local){
+ assert.equal(data.readUInt32LE(pos),0x04034b50)
+ const size=data.readUInt32LE(pos+18),length=data.readUInt16LE(pos+26)
+ pos+=30
+ assert.equal(data.toString('utf8',pos,pos+length),s.name+'/SKILL.md')
+ pos+=length
+ assert.equal(data.toString('utf8',pos,pos+size),s.body+'\n')
+ pos+=size
+ }
+ assert.equal(pos,data.readUInt32LE(data.length-6))
 })

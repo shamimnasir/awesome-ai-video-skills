@@ -14,6 +14,12 @@ Make a **silent 4-second clip** in your browser, or take a ready-to-edit prompt 
 
 The [gallery home page](https://shamimnasir.github.io/awesome-ai-video-skills/) offers quick-start instructions in **English · Español · Português · Français · Deutsch · العربية · हिन्दी · বাংলা · 中文 · 日本語 · Bahasa Indonesia · 한국어**. The full guide, controls and catalog are in English. You can type your own title and request narration and captions in another language.
 
+## Find a workflow in under a minute
+
+**[Browse the complete list on GitHub](WORKFLOWS.md)** to compare the inputs and quality checks for every project. In the gallery, select **Start here** for simple ideas, **Use your media** for projects using existing assets or **With a reference** for projects that rely on sources. Narrow the list by video type.
+
+Select **Download 108 workflows (.zip)** in the gallery for the complete set of original instructions. Extract the archive and open the file named **SKILL.md** inside a project folder. You can read it in any text editor. The download contains instructions, not rendered videos or third-party software.
+
 ## What do you want to make?
 
 | Goal | Open an example | What to bring for a longer project |

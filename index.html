@@ -11,6 +11,11 @@ h1{font-size:clamp(38px,6vw,78px);line-height:1;letter-spacing:-.06em;margin:44p
 #screen{max-height:54vh}button,select{min-height:44px}#status{margin:8px 0;color:#c2fb62}
 #watch{width:100%;max-height:210px;background:black}#walk h2{letter-spacing:normal}
 @media(max-width:730px){#screen{max-height:32vh}#stage{min-height:120px}dialog{padding:12px}input,select{font-size:16px}#starter{padding:14px}}
+#discover{justify-content:flex-start;margin-top:10px}#discover[hidden],[hidden]{display:none!important}
+#zip{color:#c2fb62;margin-inline-start:auto}.card details{padding:8px 0}.card details p{margin:8px 0}.card summary{color:#c2fb62}
+.card h3{line-height:1.25}.tag{font-size:12px;font-weight:600;color:#b8dca3}
+#share{margin-top:12px}.card code{white-space:pre-wrap}
+@media(max-width:600px){#zip{margin:0}#discover select{flex:1 1 45%;min-width:130px}}
 </style></head>
 <body><main>
 <header><b>Awesome AI Video Skills</b><a href="https://github.com/shamimnasir/awesome-ai-video-skills">GitHub ↗</a></header>
@@ -22,6 +27,7 @@ h1{font-size:clamp(38px,6vw,78px);line-height:1;letter-spacing:-.06em;margin:44p
 <noscript>Turn on JavaScript to use the editor. The beginner guide is available on GitHub.</noscript>
 <nav id="tabs" aria-label="Library"></nav>
 <section class="row"><input type="search" id="search" aria-label="Search library" placeholder="Search titles, tools or techniques…"><select id="filter" aria-label="Category"></select><button id="saved">☆ Saved</button><button id="play">Pause</button></section>
+<section class="row" id="discover"><select aria-label="What you have" id="needs"><option value="">All starting points</option><option>Start here</option><option>Use your media</option><option>With a reference</option></select><select aria-label="Video type" id="kind"><option value="">All video types</option></select><button id="zip">Download 108 workflows (.zip)</button></section>
 <p class="row"><small id="info"></small><small id="count" aria-live="polite"></small></p>
 <div id="grid"></div>
 <footer>Created by Nasir Uddin Shamim · <a href="https://github.com/shamimnasir/awesome-ai-video-skills/issues">Suggest a skill</a>
@@ -43,4 +49,4 @@ h1{font-size:clamp(38px,6vw,78px);line-height:1;letter-spacing:-.06em;margin:44p
 <div class="row"><button id="copy">Copy prompt</button><button id="skill">View matching workflow</button></div>
 <small>Paste the prompt into an AI assistant. A separate video tool may be needed to render it.</small></details>
 <div class="row" id="share"></div><small>Template links exclude your edits.</small></div></div></dialog>
-<script src="catalog.js"></script><script src="briefs.js"></script><script src="resources.js"></script><script src="motion.js"></script><script src="gallery.js"></script><script src="start.js"></script></main></body></html>
+<script src="catalog.js?v=3"></script><script src="briefs.js?v=3"></script><script src="playbooks.js?v=3"></script><script src="pack.js?v=3"></script><script src="resources.js?v=3"></script><script src="motion.js?v=3"></script><script src="gallery.js?v=3"></script><script src="start.js?v=3"></script></main></body></html>

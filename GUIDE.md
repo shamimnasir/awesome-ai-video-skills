@@ -29,7 +29,7 @@ The recorder captures the animation you see. For example, the podcast bars illus
 
 The first number is width. A portrait frame is taller than it is wide. Some designs leave extra background above and below the title to keep the layout intact. Check the final crop inside the destination app before publishing.
 
-**Find another idea.** Close the editor and search for a task such as `quiz`, `podcast`, `route` or `captions`. Choose **All** to remove a category filter. Use the star to save an item, then **Saved** on that same tab to see it again. Favorites stay in this browser when storage is available. They do not sync across devices.
+**Find another idea.** Close the editor and search for a task such as `quiz`, `podcast`, `route` or `captions`. Choose **All starting points** and **All video types** to clear the gallery filters. Use the star to save an item, then **Saved** on that same tab to see it again. Favorites stay in this browser when storage is available. They do not sync across devices.
 
 **Share the starting point.** In the online editor, **Copy template link** gives another person the original template. To share your personal version, send the downloaded file. Your title, topic and colors are not in the link.
 
@@ -63,6 +63,18 @@ When making a video for another region, specify the audience, preferred language
 
 ## 5. Reuse a workflow
 
+**[Browse the full list without running the app](WORKFLOWS.md)**. Each row describes what to bring and how to check the finished project. In the gallery, open **What you need and how to check it** to see a three-part shot plan. Suggested project times refer to a longer production. All browser recordings are about four seconds.
+
+| What you already have | Filter | Try |
+| --- | --- | --- |
+| Only a short message | Start here | Kinetic headline |
+| A recording or existing visual | Use your media | Podcast pulse |
+| A table, itinerary or design reference | With a reference | Route trace |
+
+**Download the collection without using a terminal.** On the Gallery or AI skills tab, select **Download 108 workflows (.zip)**. Open the downloaded ZIP and extract its contents. For a quiz, open **video-quiz-reveal/SKILL.md** in a text editor. Copy the contents into a chat, then add “My audience is learning Spanish. Make a vocabulary quiz about fruit with three choices and a short explanation.” You can also tell your assistant to give you a script only.
+
+
+
 A *skill* is a reusable set of instructions. An *agent* is an assistant that can use tools or work with files when you grant access. A *renderer* turns a scene description into an actual video file.
 
 - **No setup.** Select **AI skills**, choose **Original workflows**, find a task and select **Copy instructions**. Paste them into a chat and add your topic, duration and audience.
@@ -83,7 +95,7 @@ Avoid submitting private conversations, customer data, passwords, unlicensed mus
 | What happened | What to try |
 | --- | --- |
 | I see code on GitHub | Use [the live gallery](https://shamimnasir.github.io/awesome-ai-video-skills/). |
-| The gallery is empty | Clear search, switch off Saved and choose All. For offline use, extract the entire archive. |
+| The gallery is empty | Clear search, switch off Saved and reset the filters. For offline use, extract the entire archive. |
 | The video did not download | Allow downloads for this page, keep the tab visible and check your Downloads list. Try a current desktop Chrome browser or save a PNG. |
 | My editor rejects WebM | Open the file in a converter such as [HandBrake](https://handbrake.fr/), choose MP4 with H.264 video and encode a new file. Renaming the extension does not convert it. |
 | The animation skips | Close other demanding tabs, keep the recording tab in front and record again. |
