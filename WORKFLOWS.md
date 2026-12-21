@@ -1,6 +1,6 @@
 # What would you like to make?
 
-[Beginner guide](GUIDE.md) · [Open the gallery](https://shamimnasir.github.io/awesome-ai-video-skills/)
+[Beginner guide](GUIDE.md) · [Open the gallery](https://shamimnasir.github.io/awesome-ai-video-skills/playground.html)
 
 Pick an idea below. **Get the plan** opens a message you can paste into your AI chat. **Try the clip** opens a silent four-second sample you can edit for free. The last column is a reminder for your full edit. [How to use a plan and check costs](SETUP.md).
 

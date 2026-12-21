@@ -11,7 +11,7 @@ test('unique names and skill references',()=>{
  for(const row of skills)if(row.command)assert.match(row.command,/^npx skills add [\w-]+\/[\w-]+ --skill [\w-]+$/)
 })
 test('all scripts and referenced controls exist',()=>{
- const html=read('index.html'),js=read('gallery.js')
+ const html=read('playground.html'),js=read('gallery.js')
  new vm.Script(js)
  for(const [,id] of js.matchAll(/\$\('([^']+)'\)/g))assert.ok(html.includes('id="'+id+'"'),id)
  for(const [,file] of html.matchAll(/script src="([^"]+)"/g))assert.ok(read(file.split('?')[0]))
@@ -105,7 +105,7 @@ test('creator plans use the same title online and in the download',()=>{
  }
 })
 test('sponsor and project links are present in both places',()=>{
- for(const file of ['README.md','index.html']){
+ for(const file of ['README.md','playground.html']){
  const txt=read(file)
  for(const url of ['zellahq.com','procreators.io','nerdsx.com','printxpdf.com','posora.com','aiinbangla.com'])assert.ok(txt.includes('https://'+url+'/'))
  assert.ok(txt.includes('SPONSOR.md'))
@@ -133,4 +133,45 @@ test('every plan and tool has a distinct moving thumbnail',()=>{
  }
  assert.equal(frames.size,items.length)
  }
+})
+
+test('directory entries use distinct source paths and pinned versions',()=>{
+ const {items,projects}=vm.runInNewContext(read('directory-data.js')+';skillIndex')
+ for(const key of ['path','name'])assert.equal(new Set(items.map(x=>x.repo+'/'+x[key])).size,items.length)
+ const index=read('DIRECTORY.md')
+ for(const x of items){
+ assert.match(x.path,/^(?:[\w.-]+\/)*SKILL\.md$/)
+ assert.match(x.name,/^[a-z0-9-]+$/)
+ assert.match(x.sha,/^[a-f0-9]{40}$/)
+ assert.ok(projects[x.repo]&&index.includes('blob/'+x.sha+'/'+x.path))
+ if(!x.community)assert.ok(x.desc)
+ }
+ for(const [,key] of read('README.md').matchAll(/#entry\/([\w./-]+)/g))assert.ok(items.some(x=>x.repo+'/'+x.name===key),key)
+ new vm.Script(read('directory.js'))
+})
+
+test('directory can filter, save, export a bundle and open a skill offline',()=>{
+ class Element{
+ constructor(){this.children=[];this.value=''}
+ append(e){this.children.push(e)}
+ replaceChildren(){this.children=[]}
+ setAttribute(k,v){this[k]=v}
+ getContext(){return new Proxy({},{get:()=>()=>{}})}
+ scrollIntoView(){}
+ showModal(){this.open=true}
+ click(){this.onclick?.({currentTarget:this})}
+ }
+ const nodes=Object.fromEntries([...read('index.html').matchAll(/ id="([^"]+)"/g)].map(m=>[m[1],new Element()]))
+ nodes.order.value='inst'
+ const document={getElementById:id=>nodes[id],createElement:()=>new Element(),querySelector:()=>new Element()}
+ const window={document,requestAnimationFrame(){},matchMedia:()=>({matches:true}),addEventListener(){},location:{href:'file:///index.html',hash:'',protocol:'file:'},Blob,URL,setTimeout:fn=>fn()}
+ vm.runInNewContext(['motion.js','directory-data.js','directory.js'].map(read).join('\n;'),window)
+ assert.equal(nodes.result.textContent,'500 results')
+ nodes.modes.children[1].click();assert.equal(nodes.result.textContent,'58 results')
+ nodes.query.value='remotion-captions';nodes.query.oninput();assert.equal(nodes.cards.children.length,1)
+ const card=nodes.cards.children[0]
+ card.children[1].children[1].click();nodes.saved.click();assert.equal(nodes.cards.children.length,1)
+ nodes.bundle.click()
+ card.children[7].children[0].click();assert.ok(nodes.detail.open)
+ nodes.reset.click();nodes.order.value='growth';nodes.order.oninput();assert.equal(nodes.result.textContent,'0 results')
 })

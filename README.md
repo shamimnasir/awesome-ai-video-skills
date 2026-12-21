@@ -1,12 +1,38 @@
 # Awesome AI Video Skills
 
-**[Make a clip](https://shamimnasir.github.io/awesome-ai-video-skills/)** · **[Browse 108 video plans](WORKFLOWS.md)** · [Follow your first edit](GUIDE.md) · [♡ Sponsor this project](SPONSOR.md)
+**[Browse 500 skills](https://shamimnasir.github.io/awesome-ai-video-skills/)** · [Remotion](https://shamimnasir.github.io/awesome-ai-video-skills/#remotion) · [HyperFrames](https://shamimnasir.github.io/awesome-ai-video-skills/#hyperframes) · [Other tools](https://shamimnasir.github.io/awesome-ai-video-skills/#other) · [Beginner guide](START.md)
+
+Find a skill for a specific edit, compare reported installs, watch creator demos and get a prompt for your assistant. **250 curated guides** and **250 additional community listings** link directly to public skill files from **240 GitHub repositories**.
+
+[Watch 14 examples](https://shamimnasir.github.io/awesome-ai-video-skills/#showcase) · [Found on X](https://shamimnasir.github.io/awesome-ai-video-skills/#found-on-x) · [Browse collections](https://shamimnasir.github.io/awesome-ai-video-skills/#packs) · [Read the full index on GitHub](DIRECTORY.md)
+
+## Choose your first skill
+
+| I want to… | Try this | Bring |
+|---|---|---|
+| Make captions follow speech | [Remotion Captions](https://shamimnasir.github.io/awesome-ai-video-skills/#entry/remotion-dev/skills/remotion-captions) | A recording or transcript |
+| Animate a product launch | [HyperFrames](https://shamimnasir.github.io/awesome-ai-video-skills/#entry/heygen-com/hyperframes/hyperframes) | A website or screenshots you own |
+| Make a stick figure lesson | [Stickman director](https://shamimnasir.github.io/awesome-ai-video-skills/#entry/doorlessai/stickman-video-director/directing-stickman-videos) | One idea or a short script |
+| Narrate a scene | [ElevenLabs Text to Speech](https://shamimnasir.github.io/awesome-ai-video-skills/#entry/elevenlabs/skills/text-to-speech) | A script and an authorized voice |
+| Build an animated chart | [Chart animation](https://shamimnasir.github.io/awesome-ai-video-skills/#entry/iart-ai/motion-skills/chart-animation) | A few verified numbers |
+
+**New to skills?** Choose **Copy prompt** and paste it into a chat with your topic. To use the actual files, open **Setup & install** and [follow the installation guide](START.md). Check source code, fees and licenses first. A prompt alone cannot install a skill.
+
+## How popularity works
+
+The directory sorts by [skills.sh](https://skills.sh/) install estimates where available. GitHub stars, forks and weekly gains describe the whole repository. We track them separately. [Read how rankings work](START.md#compare-and-save).
+
+[Submit a skill](CONTRIBUTING.md) · [Share a demo](CONTRIBUTING.md) · [Request a skill](CONTRIBUTING.md) · [♡ Sponsor](SPONSOR.md)
+
+## Free clip playground
+
+**[Make a clip](https://shamimnasir.github.io/awesome-ai-video-skills/playground.html)** · [Browse 108 editing plans](WORKFLOWS.md) · [Follow your first edit](GUIDE.md) · [Find an editing app](https://shamimnasir.github.io/awesome-ai-video-skills/#tools)
 
 Need an opening for a Reel? Type a few words, pick your colors and save a **silent 4-second animation**. You can put it straight into a video you’re editing. No account, payment or AI credits needed.
 
 Want help planning an entire video? Choose a plan and copy the message into your favorite AI chat. You’ll get a starting point for **what to film, what to say and where to cut**.
 
-[![Moving titles, a logo reveal, an animated chart and a countdown. Open the clip maker.](cover.svg)](https://shamimnasir.github.io/awesome-ai-video-skills/)
+[![Moving titles, a logo reveal, an animated chart and a countdown. Open the clip maker.](cover.svg)](https://shamimnasir.github.io/awesome-ai-video-skills/playground.html)
 
 ## What are you making?
 

@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import vm from 'node:vm'
 const code=['catalog.js','briefs.js','playbooks.js','resources.js'].map(f=>fs.readFileSync(new URL(f,import.meta.url),'utf8')).join('\n')
 const {recipes,skills}=vm.runInNewContext(code+'\n;({recipes,skills})')
-const rows=['# What would you like to make?','','[Beginner guide](GUIDE.md) · [Open the gallery](https://shamimnasir.github.io/awesome-ai-video-skills/)','','Pick an idea below. **Get the plan** opens a message you can paste into your AI chat. **Try the clip** opens a silent four-second sample you can edit for free. The last column is a reminder for your full edit. [How to use a plan and check costs](SETUP.md).','']
+const rows=['# What would you like to make?','','[Beginner guide](GUIDE.md) · [Open the gallery](https://shamimnasir.github.io/awesome-ai-video-skills/playground.html)','','Pick an idea below. **Get the plan** opens a message you can paste into your AI chat. **Try the clip** opens a silent four-second sample you can edit for free. The last column is a reminder for your full edit. [How to use a plan and check costs](SETUP.md).','']
 const categories=[...new Set(recipes.map(r=>r.category))].sort()
 rows.push(categories.map(c=>'['+c+'](#'+c.toLowerCase().replaceAll(' ','-')+')').join(' · '),'','[32 optional extras](#optional-extras)')
 for(const category of categories){

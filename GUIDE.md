@@ -1,6 +1,6 @@
 # Your first edit, from idea to finished clip
 
-[Open the clip maker](https://shamimnasir.github.io/awesome-ai-video-skills/) · [Choose a video plan](WORKFLOWS.md) · [Use your own AI account](SETUP.md)
+[Open the clip maker](https://shamimnasir.github.io/awesome-ai-video-skills/playground.html) · [Choose a video plan](WORKFLOWS.md) · [Use your own AI account](SETUP.md)
 
 You can do both exercises here with a browser and the video editor you already use. You won’t need to sign up for AI or install a skill.
 
@@ -68,7 +68,7 @@ Check how names, accents and punctuation look in the exported file. For Arabic, 
 
 | Problem | Try this |
 | --- | --- |
-| I can only see files on GitHub | [Open the clip maker](https://shamimnasir.github.io/awesome-ai-video-skills/). |
+| I can only see files on GitHub | [Open the clip maker](https://shamimnasir.github.io/awesome-ai-video-skills/playground.html). |
 | Nothing appears in search | Clear your search, switch off Saved and reset the filters. |
 | I can’t find the saved video | Look in your browser’s Downloads. Check that the site can download files. Try a current desktop browser if necessary. |
 | My editor won’t open WebM | Open the clip in [HandBrake](https://handbrake.fr/), choose MP4 with H.264 video and save a new copy. Changing the filename alone won’t convert it. |
@@ -79,4 +79,4 @@ Check how names, accents and punctuation look in the exported file. For Arabic, 
 
 **Working without internet?** [Download the offline version](https://github.com/shamimnasir/awesome-ai-video-skills/archive/refs/heads/main.zip), unzip the entire folder and open **index.html**. Keep the files together. You can edit the sample clips offline. Follow external links or send messages to online assistants when you reconnect.
 
-[Get help or suggest an idea](CONTRIBUTING.md) · [Back to the gallery](https://shamimnasir.github.io/awesome-ai-video-skills/)
+[Get help or suggest an idea](CONTRIBUTING.md) · [Back to the gallery](https://shamimnasir.github.io/awesome-ai-video-skills/playground.html)

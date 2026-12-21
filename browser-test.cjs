@@ -8,7 +8,7 @@ const {pathToFileURL}=require('node:url')
  const errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  page.setDefaultTimeout(9000)
- await page.goto(pathToFileURL(__dirname+'/index.html').href)
+ await page.goto(pathToFileURL(__dirname+'/playground.html').href)
  assert.equal(await page.locator('.card').count(),108)
  await page.selectOption('#language','ar')
  assert.equal(await page.getAttribute('#walk','dir'),'rtl')

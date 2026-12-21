@@ -8,3 +8,11 @@ The public guide is [here](GUIDE.md). These notes are for people changing the si
 - Run `node --test test.mjs` and `node export.mjs review-pack`. The latter creates a new folder containing original instructions and catalog.json. Do not commit that folder.
 - Optional browser checks use `node browser-test.cjs` with Playwright and Chromium installed. Check a phone-sized screen, a right-to-left title, reduced motion, a saved favorite, a shared link and a real download.
 - Submit a pull request with before and after examples, source links, permission details and test results. Keep optional setup commands out of the beginner path.
+
+## Skill directory
+
+The homepage reads directory-data.js. The original editor lives at playground.html. Stable links use the publisher, repository and skill name. Add reviewed entries with a specific Git commit and exact SKILL.md path. Check the license, installation route, demo and intended use. Mark discovery-only files as community entries. Never execute code from submissions to generate metadata.
+
+The weekly workflow runs discover.mjs from main. Its only output is weekly.json on the directory-metrics branch. Inspect the queue, missing paths and failed checks before promoting a result. It never adds a skill to the directory automatically. For repositories above the size limit or truncated GitHub trees, check files by hand. The website reads the public JSON and falls back to bundled data offline. Update rounded skills.sh counts and their date together after checking publisher pages. The growth sort requires two snapshots about one week apart.
+
+Rebuild DIRECTORY.md with node build-directory.mjs and run node --test test.mjs after editing. All directory logic works without a build step for visitors.
