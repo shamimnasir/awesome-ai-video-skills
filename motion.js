@@ -16,6 +16,36 @@ function draw(canvas,recipe,t,label=recipe.label,color=recipe.id%6){
  ctx.font='900 '+size+'px Arial, sans-serif';ctx.fillText(txt,x,y,max)}
  switch(recipe.visual){
  case 0:
+ if(recipe.title==='Neon sign'){
+  const lit=t>.19||(t>.05&&t<.09)||(t>.13&&t<.16)
+  for(let y=-166;y<180;y+=28)line(-320,y,320,y,b+'0d')
+  ctx.shadowColor=a;ctx.shadowBlur=lit?24*s:0
+  ctx.strokeStyle=lit?a:a+'30';ctx.lineWidth=4
+  ctx.beginPath();ctx.roundRect(-260,-99,520,198,28);ctx.stroke()
+  type(label,4,116,lit?a:a+'40',460)
+  if(lit){ctx.shadowBlur=9*s;type(label,4,116,b,460)}
+  break
+ }
+ if(recipe.title==='Credit roll'){
+  const [headline,...names]=label.split('|').map(v=>v.trim())
+  const y=h/(2*s)+40-t*(h/s+640)
+  type(headline,y,64,a)
+  for(const [i,role,name] of [[0,'DIRECTOR','Sam Lee'],[1,'EDITOR','Eva Silva'],[2,'MUSIC','Alex Park']]){
+   type(role,y+84+i*112,19,a)
+   type(names[i]||name,y+124+i*112,39)
+  }
+  break
+ }
+ if(recipe.title==='Myth check'){
+  const [headline,myth,fact]=label.split('|').map(v=>v.trim())
+  const reveal=t>.58
+  const x=reveal?0:Math.max(0,1-t*6)*-600
+  box(-104+x,-121,208,46,a,23)
+  type(reveal?'FACT':'MYTH',-96,24,bg,180,x)
+  type(reveal?(fact||'Bats can see.'):(myth||'Bats are blind.'),2,65,b,548,x)
+  type(headline,92,31,a,510,x)
+  break
+ }
  for(let i=-6;i<=6;i++){
  const y=i*96+sin(q)*15
  type(label,y,90+9*sin(q+i),i===0?a:b+'30',535,20*sin(q+i))}

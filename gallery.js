@@ -32,11 +32,46 @@ function selectTab(i,query=''){
  el('option',$('filter'),names[group]||group).value=group
  }
  $('play').hidden=i!==0
- $('info').textContent=['Pick a sample to change its words, colors and shape. Each download is 4 seconds long.','Copy one of 108 plans into your AI chat and add your topic. The last 32 entries are extras from other teams that need setup.','Start with the editing apps. Some other tools need technical help. Check each tool’s price before you download it.'][i]
+ $('info').textContent=['Pick a sample to change its words, colors and shape. Each download is 4 seconds long.','Tap a picture to watch a free 4-second sample. It shows the animation style. Copy the plan into your AI chat for a longer edit. The last 32 entries are extras from other teams that need setup.','Start with the editing apps. Some other tools need technical help. Check each tool’s price before you download it.'][i]
  $('search').placeholder=['Try “podcast”, “travel” or “captions”','Find a plan for your next video','Try “record”, “music” or “subtitles”'][i]
  render()
 }
+let stopPreview
+function planPreview(card,project){
+ const button=btn(card,'',play,'thumb sample')
+ const canvas=el('canvas',button)
+ canvas.width=640;canvas.height=360
+ const badge=el('span',button)
+ function state(active){
+  badge.textContent=active?'Ⅱ  Stop':'▶  0:04'
+  button.setAttribute('aria-label',(active?'Stop':'Play')+' 4-second sample for '+project.display)
+ }
+ function still(){draw(canvas,project,.42);state(false)}
+ function play(){
+  const replay=stopPreview!==stop
+  stopPreview?.()
+  if(!replay)return
+  stopPreview=stop
+  state(true)
+  const begin=performance.now()
+  function tick(now){
+   const t=Math.max(0,now-begin)/4000
+   if(t>=1)return stop()
+   draw(canvas,project,t)
+   frame=requestAnimationFrame(tick)
+  }
+  frame=requestAnimationFrame(tick)
+ }
+ let frame
+ function stop(){
+  cancelAnimationFrame(frame)
+  stopPreview=null
+  still()
+ }
+ still()
+}
 function render(){
+ stopPreview?.()
  if(tab===1){
  const external=$('filter').selectedIndex>1
  if(external){$('needs').value='';$('kind').value=''}
@@ -59,6 +94,7 @@ function render(){
  const canvas=el('canvas',preview);canvas.width=480;canvas.height=270
  draw(canvas,item,.42);thumbs.push({canvas,item})
  }
+ if(tab===1&&project)planPreview(card,project)
  const row=el('div',card,undefined,'row')
  el('small',row,project?.category||item.category||'Extra setup needed')
  const star=btn(row,saved.has(key)?'★':'☆',()=>{
@@ -135,8 +171,11 @@ function update(){
  paint(phase)
 }
 function openEditor(item){
+ stopPreview?.()
  clearRecording();$('promptBox').open=false;$('outputLanguage').value='';chosen=item;$('title').textContent=item.display;$('status').textContent=''
- $('label').value=item.label;$('topic').value='';$('palette').selectedIndex=item.id%6
+ const example={'Credit roll':' | Sam Lee | Eva Silva | Alex Park','Myth check':' | Bats are blind. | Bats can see.'}[item.title]||''
+ $('label').maxLength=example?180:60
+ $('label').value=item.label+example;$('topic').value='';$('palette').selectedIndex=item.id%6
  update();$('modal').showModal()
 }
 for(const id of ['topic','label','palette','ratio','outputLanguage'])$(id).oninput=update
