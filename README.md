@@ -1,8 +1,24 @@
 # Awesome AI Video Skills
 
+**[Browse all 140 skills](WORKFLOWS.md)** · **[Use in Claude, ChatGPT or Antigravity](SETUP.md)** · **[Get one skill](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-quiz-reveal)**
+
 **[Open the gallery](https://shamimnasir.github.io/awesome-ai-video-skills/)** · **[Follow the beginner guide](GUIDE.md)** · [Download for offline use](https://github.com/shamimnasir/awesome-ai-video-skills/archive/refs/heads/main.zip)
 
 Make a **silent 4-second clip** in your browser, or take a ready-to-edit prompt into your AI assistant to plan a longer video. The browser editor is free and works without an account, API key or coding experience.
+
+## Will this use my credits?
+
+| Action | Cost |
+| --- | --- |
+| Preview, copy instructions, download a ZIP or save the 4-second clip | **Zero AI credits.** The browser draws and records the animation locally. |
+| Paste instructions into an assistant and send a request | Your provider’s usage limits and credit settings apply. |
+| Generate voice, images or video with another service | That service may charge separately. Check before running it. |
+
+## Use one skill independently
+
+1. Pick [Quiz reveal](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-quiz-reveal), [Product spotlight](https://shamimnasir.github.io/awesome-ai-video-skills/#skill-video-product-spotlight) or [any other skill](WORKFLOWS.md).
+2. Select **Copy instructions**. Paste them into Claude, ChatGPT or Antigravity and add your topic. For example, “Plan a 12-second Spanish vocabulary quiz. Give me a script only. Do not call paid tools.”
+3. To keep a reusable skill, choose **Download one skill (.zip)** and follow the instructions for [Claude](SETUP.md#claude), [ChatGPT](SETUP.md#chatgpt) or [Google Antigravity](SETUP.md#google-antigravity). The ZIP contains written directions. Your assistant needs separate tools to render the full video.
 
 [![Open the motion gallery with sample text, orbit, chart and countdown designs](cover.svg)](https://shamimnasir.github.io/awesome-ai-video-skills/)
 

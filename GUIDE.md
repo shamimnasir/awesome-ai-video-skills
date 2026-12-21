@@ -1,5 +1,7 @@
 # Your first video, step by step
 
+**[Credit rules and setup for Claude, ChatGPT and Antigravity](SETUP.md)** · **[All 140 skill entries](WORKFLOWS.md)**
+
 **[Open the gallery](https://shamimnasir.github.io/awesome-ai-video-skills/)** in a second tab. Keep this guide open while you try it. You only need a current browser. You can start on a phone or a computer without installing software.
 
 [First clip](#1-save-your-first-clip) · [Formats](#2-choose-a-shape) · [AI instructions](#3-plan-a-longer-video) · [Languages](#4-create-in-your-language) · [Skills](#5-reuse-a-workflow) · [Offline](#6-work-offline) · [Troubleshooting](#7-solve-common-problems)

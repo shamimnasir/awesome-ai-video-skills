@@ -87,3 +87,13 @@ test('browser ZIP contains the exact workflow text and no external code',async()
  }
  assert.equal(pos,data.readUInt32LE(data.length-6))
 })
+test('one-skill links and individual archives match every original workflow',async()=>{
+ const zip=vm.runInNewContext(read('pack.js')+';workflowZip',{Blob,TextEncoder})
+ const index=read('WORKFLOWS.md')
+ for(const s of skills.filter(x=>x.body)){
+ assert.ok(index.includes('#skill-'+s.name+')'))
+ const b=Buffer.from(await zip([s]).arrayBuffer())
+ assert.equal(b.readUInt16LE(b.length-12),1)
+ assert.equal(b.toString('utf8',30,30+b.readUInt16LE(26)),s.name+'/SKILL.md')
+ }
+})

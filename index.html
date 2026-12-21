@@ -16,11 +16,14 @@ h1{font-size:clamp(38px,6vw,78px);line-height:1;letter-spacing:-.06em;margin:44p
 .card h3{line-height:1.25}.tag{font-size:12px;font-weight:600;color:#b8dca3}
 #share{margin-top:12px}.card code{white-space:pre-wrap}
 @media(max-width:600px){#zip{margin:0}#discover select{flex:1 1 45%;min-width:130px}}
+#help{display:flex;flex-wrap:wrap;gap:10px 20px;margin:12px 0 18px}#help a{font-weight:600}#fees{border-inline-start:3px solid #c2fb62;padding-inline-start:15px;max-width:85ch}.card .tag{overflow-wrap:anywhere}
 </style></head>
 <body><main>
 <header><b>Awesome AI Video Skills</b><a href="https://github.com/shamimnasir/awesome-ai-video-skills">GitHub ↗</a></header>
 <h1>Video Skills Gallery</h1>
 <p>Make a silent 4-second video in your browser. No account, code or payment needed. For a longer project, copy a prompt to use with your own AI assistant.</p>
+<div id="help"><a href="#skills">Browse all 140 skill entries</a><a href="https://github.com/shamimnasir/awesome-ai-video-skills/blob/main/SETUP.md">Claude · ChatGPT · Antigravity setup ↗</a><a href="https://github.com/shamimnasir/awesome-ai-video-skills/blob/main/WORKFLOWS.md">Full list on GitHub ↗</a></div>
+<p id="fees"><b>Zero AI credits</b> for previews, downloads and Save video. Your browser records the animation locally. Sending a prompt to an AI assistant can use your plan allowance or paid credits. External tools have separate pricing.</p>
 <section id="starter" aria-labelledby="intro"><div id="walk"><h2 id="intro">Make your first clip</h2><ol id="steps"></ol><button class="primary" id="try">Try the example</button></div>
 <div><label>Quick-start language<select id="language"></select></label>
 <a href="https://github.com/shamimnasir/awesome-ai-video-skills/blob/main/GUIDE.md">Read the beginner guide ↗</a></div></section>
@@ -38,15 +41,15 @@ h1{font-size:clamp(38px,6vw,78px);line-height:1;letter-spacing:-.06em;margin:44p
 <div><label>Title shown in the clip<input dir="auto" id="label" maxlength="60"></label>
 <div class="row"><select id="ratio" aria-label="Aspect ratio"><option value="16:9">16:9 · Landscape</option><option value="9:16">9:16 · Portrait</option><option value="1:1">1:1 · Square</option></select>
 <select id="palette" aria-label="Color palette"><option>Lime</option><option>Iris</option><option>Ocean</option><option>Cherry</option><option>Sunset</option><option>Paper</option></select><button id="pause">Pause</button></div>
-<p><small>Keep this tab visible for 4 seconds. Your video will be silent. The file type depends on your browser.</small></p>
+<p><small>Zero AI credits. Keep this tab visible for 4 seconds. Your video will be silent. The file type depends on your browser.</small></p>
 <div class="row"><button class="primary" id="export">Save video</button><button id="png">Save image (PNG)</button></div>
 <p id="status" role="status"></p><video id="watch" aria-label="Last recorded clip" controls playsinline hidden></video>
 <details id="promptBox"><summary>Make a longer video with AI</summary>
-<p><small>These options change the instructions you copy. They do not change the 4-second clip.</small></p>
+<p><small>Copying is free. Sending the prompt may use AI credits. These options change the instructions you copy. They do not change the 4-second clip.</small></p>
 <label>Topic or source material<input id="topic" dir="auto" maxlength="160" placeholder="e.g. a 30-second tour of my app"></label>
 <label>Video language<input id="outputLanguage" dir="auto" maxlength="65" placeholder="e.g. Spanish (Mexico)"></label>
 <div id="brief" tabindex="0"></div>
 <div class="row"><button id="copy">Copy prompt</button><button id="skill">View matching workflow</button></div>
 <small>Paste the prompt into an AI assistant. A separate video tool may be needed to render it.</small></details>
 <div class="row" id="share"></div><small>Template links exclude your edits.</small></div></div></dialog>
-<script src="catalog.js?v=3"></script><script src="briefs.js?v=3"></script><script src="playbooks.js?v=3"></script><script src="pack.js?v=3"></script><script src="resources.js?v=3"></script><script src="motion.js?v=3"></script><script src="gallery.js?v=3"></script><script src="start.js?v=3"></script></main></body></html>
+<script src="catalog.js?v=4"></script><script src="briefs.js?v=4"></script><script src="playbooks.js?v=4"></script><script src="pack.js?v=4"></script><script src="resources.js?v=4"></script><script src="motion.js?v=4"></script><script src="gallery.js?v=4"></script><script src="start.js?v=4"></script></main></body></html>

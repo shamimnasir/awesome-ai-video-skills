@@ -79,10 +79,20 @@ function render(){
  }else{
  el('p',card,item.description)
  if(item.body){
+ el('small',card,item.name+' · Free instructions. AI usage depends on your plan.')
  const files=el('details',card)
  el('summary',files,'Read instructions')
  el('code',files,item.body)
- btn(card,'Download SKILL.md',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([item.body],{type:'text/markdown'}));a.download='SKILL.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)});btn(card,'Copy instructions',()=>copy(item.body));btn(card,'Edit example',()=>openEditor(item.recipe));continue}
+ btn(card,'Download one skill (.zip)',()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(workflowZip([item]))
+ a.download=item.name+'.zip';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ notify('One skill folder • '+item.name+'/SKILL.md')
+ },'primary')
+ btn(card,'Download SKILL.md',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([item.body],{type:'text/markdown'}));a.download='SKILL.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)});btn(card,'Copy instructions',()=>copy(item.body));btn(card,'Edit example',()=>openEditor(item.recipe))
+ el('a',card,'How to use this skill ↗').href='https://github.com/shamimnasir/awesome-ai-video-skills/blob/main/SETUP.md'
+ continue}
  if(item.command){
  el('small',card,'External skill · Check permissions and costs before installing.')
  const d=el('details',card);el('summary',d,'Install command');el('code',d,item.command)}
@@ -175,9 +185,18 @@ function animate(now){
 sync();selectTab(0);requestAnimationFrame(animate)
 function deepLink(item){return '#'+makeSkill(item).name}
 function openLink(){
+ const id=location.hash.slice(7)
+ if(location.hash==='#skills'||(location.hash.startsWith('#skill-')&&skills.some(s=>s.name===id))){
+ selectTab(1,location.hash==='#skills'?'':id)
+ $('tabs').scrollIntoView()
+ return
+ }
  const item=recipes.find(r=>deepLink(r)===location.hash)
  if(item&&!$('modal').open)openEditor(item)
 }
 btn($('share'),'Copy template link',()=>copy(location.href.split('#')[0]+deepLink(chosen),true))
+document.querySelector('#help a').onclick=event=>{
+ if(location.hash==='#skills'){event.preventDefault();openLink()}
+}
 window.addEventListener('hashchange',openLink)
 openLink()
