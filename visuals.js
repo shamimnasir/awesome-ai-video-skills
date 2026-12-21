@@ -44,6 +44,11 @@ function categories(){
 let limit=12
 function render(reset=true){
  if(reset){grid.replaceChildren();limit=12}
+ if(location.protocol.startsWith('http')){
+  const url=new URL(location.href)
+  for(const [name,value] of [['source',src.value],['q',q.value],['category',cat.value]])value?url.searchParams.set(name,value):url.searchParams.delete(name)
+  history.replaceState(null,'',url)
+ }
  const words=q.value.trim().toLowerCase().split(/\s+/)
  const found=visuals.filter(([s,t,c,,,,k])=>(!src.value||src.value===s)&&(!cat.value||cat.value===c)&&words.every(w=>[s,t,c,k].join(' ').toLowerCase().includes(w)))
  found.slice(grid.children.length,limit).forEach(card)
@@ -54,6 +59,8 @@ src.onchange=()=>{categories();render()}
 q.oninput=cat.onchange=()=>render()
 by('clear').onclick=()=>{q.value=src.value='';src.onchange()}
 by('next').onclick=()=>{limit+=12;render(false)}
-src.value=new URLSearchParams(location.search).get('source')||''
-categories();render()
+const params=new URLSearchParams(location.search)
+src.value=params.get('source')||''
+q.value=params.get('q')||''
+categories();cat.value=params.get('category')||'';render()
 if(location.hash==='#picks')by('picks').scrollIntoView()

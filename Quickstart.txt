@@ -1,0 +1,40 @@
+YOUR FIRST EDIT  /  Awesome AI Video Skills
+Nasir Uddin Shamim • https://shamimnasir.github.io/awesome-ai-video-skills/
+
+MAKE A FOUR-SECOND INTRO
+Open https://shamimnasir.github.io/awesome-ai-video-skills/playground.html#video-kinetic-headline
+Replace MOVE with a short title such as "Tokyo after dark". Pick vertical for
+Shorts or wide for YouTube. Choose Save video and keep the tab visible for four
+seconds. Find the silent MP4 or WebM in Downloads. Close the editor to try
+another idea. If your editor rejects WebM, use a browser that offers MP4.
+
+USE AN EFFECT IN YOUR EDITOR
+Unzip the VFX pack. Import one MP4 and place it ABOVE your own footage.
+Choose Screen under Blend or Compositing. Black disappears. These files have
+a black background, not an alpha channel. Start at 40% opacity and adjust.
+• Gold dust — put it over a dark title. Duplicate end to end for a longer shot.
+• Blue flare — line up the brightest moment at 2 seconds with a cut.
+• Light leak — use the warm edge to bridge two scenes. Trim to your beat.
+For portrait video, crop to fill and check that the highlight stays in view.
+Each effect is silent, 1280 × 720, 30 fps, 4 seconds. You may use these three
+original overlays in personal and commercial edits without on-screen credit.
+Include LICENSE with redistributed source files. Third-party assets have
+their own terms.
+
+USE ONE OF THE 108 SKILLS
+Unzip the skill pack. Open video-kinetic-headline/SKILL.md in a text editor.
+Read the instructions below the second --- line. Use them as a checklist or
+paste them into a chat with your topic. Try this request.
+
+"Plan a vertical travel intro called Tokyo after dark. I have one street
+shot. Give me three timed steps in plain English using only my current
+editor. Ask before using paid tools."
+
+A plan is text. You still choose the footage and make the edit. A chat
+service may have usage limits. For a compatible agent, review the file
+and import just its folder using that agent's skill instructions.
+
+FIND A PLUGIN
+Visit https://shamimnasir.github.io/awesome-ai-video-skills/visuals.html#picks
+Open the publisher's project and check app requirements, permissions,
+license and costs before installing. No plugin is required for our downloads.

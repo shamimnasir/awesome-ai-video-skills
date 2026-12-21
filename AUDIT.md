@@ -1,3 +1,22 @@
+# Creator journey review · 22 December 2026
+
+Start from [the free downloads](https://shamimnasir.github.io/awesome-ai-video-skills/#free) or the repository README.
+
+| Visitor goal | What got in the way | What changed |
+|---|---|---|
+| Get something without signing up | The first screen offered an editor and a large index. Downloads were buried. | The homepage and README link to three ZIPs with contents and usage steps. |
+| Get a reusable skill | Download list produced a text index. | The index explains its format. The original pack has 108 individual SKILL.md files. |
+| Learn without code | Installation instructions came before an offline exercise. | Quickstart.txt covers a title, an overlay and a sample chat request. |
+| Find footage to use today | Gallery references are governed by third-party licenses. | Three original overlays have previews, individual MP4 links and a ZIP with terms. |
+| Find a plugin | Plugins were mixed into 20 projects. | The shortlist links directly to the Codex plugins and explains possible costs. |
+| Return from X or share a result | Filters were lost and playground tabs could show stale addresses. | Gallery searches use URL parameters. Playground tabs update their links. |
+
+## Release checks
+
+Run `node --test test.mjs` and `node browser-test.cjs` with Playwright available. Run `node build-freebies.mjs` with zip installed after changing the original plans, guides or overlays. Test each archive with `unzip -t`. Inspect the MP4 files with ffprobe and check the Screen blend over real footage before using them. Third-party listings are references. Their current pricing, availability and compatibility need separate checks.
+
+---
+
 # How we made the gallery easier to use
 
 Looking for a first project? [Try a 12-second quiz](GUIDE.md#make-a-12-second-quiz). This page records how we reviewed the original site. Some buttons have since been renamed.

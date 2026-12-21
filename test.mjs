@@ -186,3 +186,12 @@ test('visual gallery counts each source and primary preview once',()=>{
  }
  assert.equal((read('visuals.html').match(/<li>/g)||[]).length,20)
 })
+test('free kit links resolve and the published skill pack matches all original plans',async()=>{
+ const html=read('index.html')
+ for(const name of ['video-skills.zip','guides.zip','vfx-pack.zip','gold-dust.mp4','blue-flare.mp4','light-leak.mp4']){
+  assert.ok(html.includes('download href="'+name+'"'))
+  assert.ok(fs.statSync(new URL(name,import.meta.url)).size>5000)
+ }
+ const zip=vm.runInNewContext(read('pack.js')+';workflowZip',{Blob,TextEncoder})
+ assert.deepEqual(fs.readFileSync(new URL('video-skills.zip',import.meta.url)),Buffer.from(await zip(skills.filter(x=>x.body)).arrayBuffer()))
+})

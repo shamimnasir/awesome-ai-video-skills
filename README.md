@@ -1,5 +1,19 @@
 # Awesome AI Video Skills
 
+**[Get the free creator kit](https://shamimnasir.github.io/awesome-ai-video-skills/#free)** · [Create Video Free](https://shamimnasir.github.io/awesome-ai-video-skills/playground.html#video-kinetic-headline) · [Browse Skills](https://shamimnasir.github.io/awesome-ai-video-skills/#browse) · [Explore Gallery](https://shamimnasir.github.io/awesome-ai-video-skills/visuals.html)
+
+No email, account or AI credits needed for these downloads. Pick one and start editing.
+
+| Get it now | What to do first |
+|---|---|
+| [108 video skills · ZIP](https://shamimnasir.github.io/awesome-ai-video-skills/video-skills.zip) | Unzip and open one SKILL.md as text. Follow it yourself or paste the instructions into a chat. |
+| [3 VFX overlays · ZIP](https://shamimnasir.github.io/awesome-ai-video-skills/vfx-pack.zip) | [Preview the clips](https://shamimnasir.github.io/awesome-ai-video-skills/#effects). Put an MP4 above your footage and set the blend mode to **Screen**. |
+| [Beginner guides · ZIP](https://shamimnasir.github.io/awesome-ai-video-skills/guides.zip) | Read [Quickstart.txt](Quickstart.txt) for a travel intro, a camera flare and a sample prompt. |
+
+The three original overlays are free for personal and commercial edits. No on-screen credit required. Keep the [license](LICENSE) when redistributing the original files.
+
+## Explore the directory
+
 **1,011 creative resources** · [511 visual examples](https://shamimnasir.github.io/awesome-ai-video-skills/visuals.html) · [20 motion design picks from X](https://shamimnasir.github.io/awesome-ai-video-skills/visuals.html#picks)
 
 Choose a look, play the example and open **Get a prompt**. Paste it into your AI chat with a screenshot and the name of your editing app. Viewing examples uses no AI credits. Your assistant may have its own costs.

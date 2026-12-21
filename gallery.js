@@ -117,7 +117,7 @@ function render(){
  const n=$('grid').children.length;$('count').textContent=n+(n===1?' result':' results')
  if(!n)btn($('grid'),onlySaved?'No saved items here yet. Show all':'No matches. Clear my search',()=>selectTab(tab))
 }
-tabs.forEach((name,i)=>btn($('tabs'),name+'  '+sets[i].length,()=>selectTab(i)))
+tabs.forEach((name,i)=>btn($('tabs'),name+'  '+sets[i].length,()=>{selectTab(i);history.replaceState(null,'',['#clips','#skills','#tools'][i])}))
 $('search').oninput=$('filter').onchange=render
 $('saved').onclick=()=>{onlySaved=!onlySaved;render()}
 function sync(){for(const id of ['play','pause'])$(id).textContent=paused?'Play':'Pause'}
@@ -163,7 +163,10 @@ function clearRecording(){
  if(v.hasAttribute('src')){v.pause();URL.revokeObjectURL(v.src);v.removeAttribute('src');v.load()}
  v.hidden=true
 }
-$('modal').onclose=clearRecording
+$('modal').onclose=()=>{
+ clearRecording()
+ if(location.hash.startsWith('#video-'))history.replaceState(null,'',['#clips','#skills','#tools'][tab])
+}
 function lock(value){
  recording=value
  for(const node of $('modal').querySelectorAll('input,select,button'))node.disabled=value
@@ -172,7 +175,7 @@ $('export').onclick=()=>{
  let stream,rec,timer
  const release=()=>{clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop());lock(false)}
  try{
- const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/mp4'].find(s=>MediaRecorder.isTypeSupported(s))
+ const mime=['video/mp4;codecs=avc1.42E01F','video/webm;codecs=vp9','video/webm;codecs=vp8','video/mp4'].find(s=>MediaRecorder.isTypeSupported(s))
  if(!mime)throw Error()
  const chunks=[];paint(0);stream=screenCanvas.captureStream(30)
  rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:6000000})
@@ -205,6 +208,7 @@ function animate(now){
 sync();selectTab(0);requestAnimationFrame(animate)
 function deepLink(item){return '#'+makeSkill(item).name}
 function openLink(){
+ if(location.hash==='#clips'){selectTab(0);$('tabs').scrollIntoView();return}
  if(location.hash==='#tools'){selectTab(2);$('tabs').scrollIntoView();return}
  const id=location.hash.slice(7)
  if(location.hash==='#skills'||(location.hash.startsWith('#skill-')&&skills.some(s=>s.name===id))){
@@ -216,8 +220,8 @@ function openLink(){
  if(item&&!$('modal').open)openEditor(item)
 }
 btn($('share'),'Copy example link',()=>copy(location.href.split('#')[0]+deepLink(chosen),true))
-document.querySelector('#help a').onclick=event=>{
- if(location.hash==='#skills'){event.preventDefault();openLink()}
-}
+document.querySelectorAll('#help a[href^="#"]').forEach(a=>a.onclick=event=>{
+ if(location.hash===a.hash){event.preventDefault();openLink()}
+})
 window.addEventListener('hashchange',openLink)
 openLink()
