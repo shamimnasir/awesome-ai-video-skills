@@ -1,0 +1,20 @@
+{
+  "title": "The Girl Who Mailed Light",
+  "ending": "Small light still counts.",
+  "lang": "en",
+  "music": "tender",
+  "credit": "Made with Paper Story",
+  "cast": {
+    "tuli": { "size": 0.92, "hair": "braids", "wear": "dress", "skin": "#a9683f", "top": "#e8443a", "bottom": "#f2b84b", "trim": "#ffd166" },
+    "boatman": { "size": 1.08, "hair": "cap", "haircolor": "#d9d4cc", "beard": "#e8e3da", "wear": "long", "skin": "#8f5736", "top": "#3f8f8a", "bottom": "#e6d8bd", "trim": "#f2efe4" },
+    "neighbour": { "size": 1.12, "hair": "short", "wear": "shirt", "skin": "#b47a50", "top": "#5b7fd1", "bottom": "#2d2f52", "trim": "#c9d8ff" }
+  },
+  "scenes": [
+    { "text": "Every night, Tuli lit one small lantern.", "setting": "village", "time": "dusk", "weather": "fireflies", "actors": [{ "who": "tuli", "x": 0.46, "pose": "hold", "mood": "happy", "holds": "lantern" }] },
+    { "text": "She set it on a paper boat and gave it to the river.", "setting": "river", "time": "night", "weather": "stars", "camera": "right", "focus": 0.5, "props": [{ "type": "paperboat", "x": 0.3, "to": 0.72, "size": 1.7, "motion": "float", "lit": true }] },
+    { "text": "\"Who are you sending light to?\" the neighbour laughed.", "setting": "village", "time": "dusk", "shot": "medium", "focus": 0.5, "camera": "still", "actors": [{ "who": "neighbour", "x": 0.7, "pose": "talk", "mood": "happy", "face": "left" }, { "who": "tuli", "x": 0.31, "pose": "stand", "mood": "sad" }] },
+    { "text": "Then the storm came, and an old boatman lost the shore.", "setting": "sea", "time": "storm", "weather": "rain", "camera": "left", "actors": [{ "who": "boatman", "x": 0.5, "pose": "row", "mood": "worried", "in": "boat" }] },
+    { "text": "In the dark he saw one light. Then five. Then a whole road.", "setting": "sea", "time": "night", "weather": "fog", "camera": "pull", "focus": 0.5, "actors": [{ "who": "boatman", "x": 0.3, "to": 0.36, "pose": "row", "mood": "surprised", "in": "boat" }], "props": [{ "type": "paperboat", "x": 0.7, "size": 1, "y": -0.015, "motion": "float", "lit": true }, { "type": "paperboat", "x": 0.88, "size": 0.75, "y": -0.05, "motion": "float", "lit": true }, { "type": "paperboat", "x": 0.6, "size": 0.62, "y": -0.075, "motion": "float", "lit": true }, { "type": "paperboat", "x": 0.77, "size": 0.45, "y": -0.095, "motion": "float", "lit": true }, { "type": "paperboat", "x": 0.95, "size": 1.25, "y": 0.035, "motion": "float", "lit": true, "front": true }] },
+    { "text": "He followed it home. Tuli was already waiting.", "setting": "village", "time": "dawn", "weather": "petals", "actors": [{ "who": "tuli", "x": 0.3, "pose": "cheer", "mood": "happy" }, { "who": "boatman", "x": 0.72, "pose": "wave", "mood": "happy", "face": "left" }] }
+  ]
+}

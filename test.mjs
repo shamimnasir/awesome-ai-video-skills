@@ -195,3 +195,35 @@ test('free kit links resolve and the published skill pack matches all original p
  const zip=vm.runInNewContext(read('pack.js')+';workflowZip',{Blob,TextEncoder})
  assert.deepEqual(fs.readFileSync(new URL('video-skills.zip',import.meta.url)),Buffer.from(await zip(skills.filter(x=>x.body)).arrayBuffer()))
 })
+test('every skill can be installed from the skills folder',()=>{
+ const names=fs.readdirSync(new URL('skills/',import.meta.url))
+ assert.deepEqual(names.sort(),[...skills.filter(x=>x.body).map(x=>x.name),'paper-story'].sort())
+ for(const s of skills.filter(x=>x.body))assert.equal(read('skills/'+s.name+'/SKILL.md'),s.body+'\n',s.name+' is out of date. Run node build-freebies.mjs')
+ for(const name of names){
+ const [,head]=read('skills/'+name+'/SKILL.md').match(/^---\n([\s\S]+?)\n---\n/)
+ assert.match(head,new RegExp('^name: '+name+'$','m'))
+ assert.match(head,/^description: ".{20,1000}"$/m)
+ }
+ for(const plugin of JSON.parse(read('.claude-plugin/marketplace.json')).plugins)for(const path of plugin.skills)assert.ok(read(path+'/SKILL.md'))
+})
+test('Paper Story samples are valid, documented and explain mistakes',async()=>{
+ const {prepare}=await import('./skills/paper-story/story.mjs')
+ const {createRequire}=await import('node:module')
+ const engine=createRequire(import.meta.url)('./skills/paper-story/engine.js')
+ for(const lang of ['en','bn']){
+ const story=prepare(JSON.parse(read('skills/paper-story/stories/lantern.'+lang+'.json')))
+ assert.ok(story.duration>15&&story.duration<60)
+ assert.equal(story.scenes.at(-1).start+story.scenes.at(-1).duration,story.duration)
+ }
+ const doc=read('skills/paper-story/SKILL.md')
+ for(const list of ['SETTINGS','POSES','MOODS','HAIR','WEARS','PROPS','MOTIONS','WEATHER','CAMERAS'])for(const word of engine[list])assert.match(doc,new RegExp('\\b'+word+'\\b'),word)
+ assert.throws(()=>prepare({scenes:[{setting:'moon'}]}),/scene 1 setting.*village/)
+ assert.throws(()=>prepare({scenes:[{actors:[{who:'x'}]}]}),/not in "cast"/)
+ assert.throws(()=>prepare({}),/at least one scene/)
+ assert.equal(prepare({scenes:[{text:'Hi',voice:'a.mp3'}]},()=>5).scenes[0].speak,5)
+})
+test('shared links have a picture',()=>{
+ for(const page of ['index.html','visuals.html','playground.html'])for(const key of ['og:title','og:description','og:image','twitter:card','twitter:image'])assert.ok(read(page).includes('"'+key+'"'),page+' '+key)
+ const png=fs.readFileSync(new URL('media/share.png',import.meta.url))
+ assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630])
+})

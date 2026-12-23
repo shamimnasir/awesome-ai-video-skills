@@ -16,3 +16,11 @@ The homepage reads directory-data.js. The original editor lives at playground.ht
 The weekly workflow runs discover.mjs from main. Its only output is weekly.json on the directory-metrics branch. Inspect the queue, missing paths and failed checks before promoting a result. It never adds a skill to the directory automatically. For repositories above the size limit or truncated GitHub trees, check files by hand. The website reads the public JSON and falls back to bundled data offline. Update rounded skills.sh counts and their date together after checking publisher pages. The growth sort requires two snapshots about one week apart.
 
 Rebuild DIRECTORY.md with node build-directory.mjs and run node --test test.mjs after editing. All directory logic works without a build step for visitors.
+
+## Skills folder and Paper Story
+
+`node build-freebies.mjs` writes the 108 plans to `skills/`. Do not edit those folders by hand. `skills/paper-story` is the exception: it is written by hand and has no build step.
+
+- `engine.js` draws a frame for a given time. `story.mjs` checks the story file. `sound.mjs` makes the score. `render.mjs` runs Chrome and ffmpeg.
+- After changing the drawing code, run `node skills/paper-story/render.mjs skills/paper-story/stories/lantern.en.json sheet.png --stills` and look at the sheet. Do not commit it.
+- `media/` holds the sample videos, the README GIF and `share.png`, the picture X and other sites show for a link.
