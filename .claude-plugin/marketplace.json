@@ -1,0 +1,17 @@
+{
+  "name": "awesome-ai-video-skills",
+  "owner": { "name": "Nasir Uddin Shamim", "url": "https://github.com/shamimnasir" },
+  "metadata": { "description": "Skills that help an AI agent plan and make videos" },
+  "plugins": [
+    {
+      "name": "paper-story",
+      "source": "./",
+      "strict": false,
+      "description": "Turn one idea into a finished paper-cut story video with captions, music and sound. No API key.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": ["video", "animation", "storytelling", "reels", "shorts", "bangla"],
+      "skills": ["./skills/paper-story"]
+    }
+  ]
+}
