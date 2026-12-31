@@ -271,6 +271,11 @@ test('hooks are complete and outlier scores use the median',()=>{
  assert.equal(box.median([5,1,9,3]),4);assert.equal(box.median([]),0);assert.equal(box.fillHook('Try {t}.','$& tea'),'Try $& tea.')
  const html=read('hooks.html');for(const [,id] of read('hooks.js').matchAll(/\$\('([^']+)'\)/g))assert.ok(html.includes('id="'+id+'"'),id)
 })
+test('every inspiration entry links to its source and has our note',()=>{
+ const box={};vm.runInNewContext(read('inspiration.js')+';box.all=inspiration',{box})
+ const rows=box.all.flatMap(g=>g[2]);assert.ok(rows.length>30);assert.equal(new Set(rows.map(x=>x.url)).size,rows.length)
+ for(const x of rows){assert.ok(x.title&&x.idea,x.url);for(const u of [x.url,x.via])assert.match(u,/^https:\/\/(www\.)?(tiktok\.com|instagram\.com|youtube\.com|viralhooks\.org|ytoutlier\.com)\//)}
+})
 test('source descriptions are read from quoted, folded and missing headers',async()=>{
  const {parse,collect}=await import('./describe.mjs')
  assert.equal(parse('---\nname: a\ndescription: "Cut: a clip"\n---\n# Hi').said,'Cut: a clip')

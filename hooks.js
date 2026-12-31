@@ -109,5 +109,20 @@ if(typeof document!=='undefined'&&document.getElementById('hookcards'))(()=>{
   const rows=views.map((v,i)=>({v,i,x:v/mid})).sort((a,b)=>b.x-a.x)
   for(const r of rows.slice(0,10))el($('scores'),'li','Video '+(r.i+1)+': '+r.v.toLocaleString('en-US')+' views, '+r.x.toFixed(1)+'x your usual'+(r.x>=3?'. Study this one.':''),r.x>=3?'best':null)
  }
- render()
+ let group=inspiration[0][0]
+ function examples(){
+  $('ideas').replaceChildren()
+  for(const x of inspiration.find(g=>g[0]===group)[2]){
+   const li=el($('ideas'),'li'),link=(p,text,href)=>{const a=el(p,'a',text);a.href=href;a.rel='noopener nofollow';a.target='_blank';return a}
+   el(li,'small',[x.by,x.stat].filter(Boolean).join(' · '));link(li,x.title,x.url)
+   if(x.on)el(li,'small','On screen: '+x.on)
+   el(li,'p','Idea: '+x.idea)
+   if(x.via!==x.url)link(el(li,'small','Found via '),new URL(x.via).hostname,x.via)
+  }
+  for(const b of $('groups').children)b.setAttribute('aria-pressed',b.dataset.group===group)
+ }
+ for(const [id,name,list] of inspiration){const b=el($('groups'),'button',name+' ('+list.length+')');b.type='button';b.dataset.group=id;b.onclick=()=>{group=id;examples()}}
+ $('collected').textContent='Collected '+inspirationDate+'.'
+ render();examples()
+ if(location.hash)$(location.hash.slice(1))?.scrollIntoView()
 })()

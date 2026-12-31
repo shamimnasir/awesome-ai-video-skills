@@ -73,7 +73,7 @@ The whole film is one readable file. Change a line, render again. Start from the
 
 ## Viral hooks
 
-[Open the hooks page](https://shamimnasir.github.io/awesome-ai-video-skills/hooks.html): 40 original opening ideas with a spoken line, on-screen text and first shot, plus a checker that finds your best-performing videos.
+[Open the hooks page](https://shamimnasir.github.io/awesome-ai-video-skills/hooks.html): 40 original opening ideas with a spoken line, on-screen text and first shot, plus a checker that finds your best-performing videos and an inspiration collection of public examples with links to their creators.
 
 ## Browse the directory
 

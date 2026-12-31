@@ -15,10 +15,12 @@ textarea{font:500 16px/1.5 Anek,system-ui,sans-serif;color:var(--ink);background
 #hookcards small{color:var(--lime);font-weight:650}#hookcards h3{font-size:22px}
 dl{margin:0 0 auto;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}dt{color:var(--soft)}dd{margin:0}
 #score button{margin-top:12px}#usual{margin-top:16px;color:var(--ink)}#scores{padding:0;list-style:none}#scores li{padding:8px 0;border-bottom:1px solid var(--line)}#scores .best{color:var(--lime);font-weight:650}
+#ideas{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}#ideas li{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere}#ideas small{color:var(--soft)}#ideas a{font-weight:650}#ideas p{color:var(--ink)}#groups button{padding:8px 13px;font-weight:500}
 </style></head><body>
 <header class="wrap top"><a class="brand" href="./"><i>▶</i>Awesome AI Video Skills</a><nav aria-label="Main"><a href="directory.html#browse">Skill directory</a><a href="hooks.html" aria-current="page">Viral hooks</a><a href="visuals.html">Visual gallery</a><a href="playground.html">Clip maker</a><a href="directory.html#free">Free downloads</a><a href="https://github.com/shamimnasir/awesome-ai-video-skills">GitHub</a></nav></header>
 <main class="wrap">
 <div class="intro"><h1>Viral hooks</h1><p>A hook is the first few seconds that decide whether someone keeps watching. Each idea here has three parts: what you say, what the screen shows and your first shot.</p><p>These are starting points we wrote, not a promise of views. Only say what is true for you.</p></div>
+<p class="jump" style="margin-bottom:18px"><a href="#inspiration">See real examples in the inspiration collection</a></p>
 <label class="field">What is your video about?<input id="topic" maxlength="140" autocomplete="off" placeholder="making sourdough bread"></label>
 <div id="types" class="row" role="group" aria-label="Type of hook"></div>
 <div class="row"><button type="button" class="go" id="askai">Copy AI prompt for 10 more</button><button type="button" id="savehooks">Save these as .md</button></div>
@@ -31,13 +33,13 @@ dl{margin:0 0 auto;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font
 <p id="usual" role="status"></p><ol id="scores"></ol>
 <p class="hint">Score = a video's views divided by the median views of the videos you entered. We mark 3x and above. Compare videos of the same kind and similar age. Your numbers stay in your browser.</p></section>
 
-<section id="examples"><h2>Study real examples</h2><p>These are other people's sites. We do not copy their videos or data, and we have no partnership with either. Their terms, prices and numbers can change.</p>
-<div class="more" style="grid-template-columns:minmax(0,1fr)"><ul>
-<li><a href="https://viralhooks.org/">Viral Hooks</a><p>A large library of short opening clips from TikTok, Reels and Shorts, sorted by type, with a video studio.</p></li>
-<li><a href="https://ytoutlier.com/">YT Outlier by SocialSculp</a><p>YouTube videos that beat their channel's usual views, mostly from tech and business channels. Our score uses the same basic idea.</p></li>
-</ul></div></section>
+<section id="inspiration"><h2>Inspiration collection</h2><p>Real public videos and clips worth learning from. Watch the original, then make your own version of the idea. Do not copy the footage or the script.</p>
+<p>The videos belong to their creators. We found them through <a href="https://viralhooks.org/">Viral Hooks</a> and <a href="https://ytoutlier.com/">YT Outlier by SocialSculp</a>, and have no partnership with either. The one-line ideas are our own reading of each listing; we did not watch every video.</p>
+<div id="groups" class="row" role="group" aria-label="Kind of example" style="margin-top:18px"></div>
+<p id="collected" class="hint"></p><ul id="ideas"></ul>
+<p class="hint">"Outlier" means views compared with that account's usual views, as the source site calculated it. Numbers change. If you made one of these and want it removed, <a href="https://github.com/shamimnasir/awesome-ai-video-skills/issues/new?title=Remove+from+inspiration+collection">tell us here</a>.</p></section>
 </main>
 <footer class="wrap"><p>Want the full lesson? <a href="./#clip/hook">Open "Opening hook" on the timeline</a>.</p><p>Made by <a href="https://x.com/nusagain">Nasir Uddin Shamim</a> in Dhaka, Bangladesh.</p></footer>
 <div id="toast" role="status"></div>
-<script src="hooks.js"></script>
+<script src="inspiration.js"></script><script src="hooks.js"></script>
 </body></html>
