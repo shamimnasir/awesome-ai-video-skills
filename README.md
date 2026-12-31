@@ -71,6 +71,10 @@ The whole film is one readable file. Change a line, render again. Start from the
 
 **Made something?** [Share your video](https://github.com/shamimnasir/awesome-ai-video-skills/issues/new?title=Made+with+Paper+Story) with the story file so others can learn from it.
 
+## Viral hooks
+
+[Open the hooks page](https://shamimnasir.github.io/awesome-ai-video-skills/hooks.html): 40 original opening ideas with a spoken line, on-screen text and first shot, plus a checker that finds your best-performing videos.
+
 ## Browse the directory
 
 **1,010 creative resources:** 499 skill listings and 511 visual examples, linked to their original publishers.

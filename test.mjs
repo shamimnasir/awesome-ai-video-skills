@@ -223,7 +223,7 @@ test('Paper Story samples are valid, documented and explain mistakes',async()=>{
  assert.equal(prepare({scenes:[{text:'Hi',voice:'a.mp3'}]},()=>5).scenes[0].speak,5)
 })
 test('shared links have a picture',()=>{
- for(const page of ['index.html','directory.html','visuals.html','playground.html'])for(const key of ['og:title','og:description','og:image','twitter:card','twitter:image'])assert.ok(read(page).includes('"'+key+'"'),page+' '+key)
+ for(const page of ['index.html','directory.html','visuals.html','playground.html','hooks.html'])for(const key of ['og:title','og:description','og:image','twitter:card','twitter:image'])assert.ok(read(page).includes('"'+key+'"'),page+' '+key)
  const png=fs.readFileSync(new URL('media/share.png',import.meta.url))
  assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630])
 })
@@ -262,6 +262,14 @@ test('homepage points to skills and searches that exist',()=>{
  for(const [,key] of html.matchAll(/directory\.html#entry\/([^"]+)"/g))assert.ok(items.some(x=>x.repo+'/'+x.name===key),key)
  for(const [,q] of html.matchAll(/directory\.html\?q=([^#"]+)#browse/g)){const w=decodeURIComponent(q);assert.ok(items.filter(x=>w.split(' ').every(v=>(x.name+' '+x.desc).toLowerCase().replaceAll('-',' ').includes(v))).length>2,w)}
  assert.ok(html.includes(items.length+' skills'))
+})
+test('hooks are complete and outlier scores use the median',()=>{
+ const box={};vm.runInNewContext(read('hooks.js')+';Object.assign(box,{hooks,parseViews,median,fillHook})',{box})
+ assert.equal(box.hooks.length,40);assert.ok(box.hooks.every(h=>h.say.includes('{t}')||h.id==='result2'),'every spoken line takes the topic')
+ assert.ok(box.hooks.every(h=>h.say&&h.text&&h.shot));assert.equal(new Set(box.hooks.map(h=>h.say)).size,40)
+ assert.deepEqual([...box.parseViews('1,200\n3.4k 1,20,000; 900,1100, 2M nonsense')],[1200,3400,120000,900,1100,2000000])
+ assert.equal(box.median([5,1,9,3]),4);assert.equal(box.median([]),0);assert.equal(box.fillHook('Try {t}.','$& tea'),'Try $& tea.')
+ const html=read('hooks.html');for(const [,id] of read('hooks.js').matchAll(/\$\('([^']+)'\)/g))assert.ok(html.includes('id="'+id+'"'),id)
 })
 test('source descriptions are read from quoted, folded and missing headers',async()=>{
  const {parse,collect}=await import('./describe.mjs')

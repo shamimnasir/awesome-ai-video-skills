@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viral hooks · Awesome AI Video Skills</title>
+<meta name="description" content="Free hook ideas with a spoken line, on-screen text and first shot, plus a checker that finds your best-performing videos.">
+<link rel="canonical" href="https://shamimnasir.github.io/awesome-ai-video-skills/hooks.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://shamimnasir.github.io/awesome-ai-video-skills/hooks.html"><meta property="og:title" content="Viral hooks: 40 openings for your next video"><meta property="og:description" content="Free hook ideas with a spoken line, on-screen text and first shot, plus a checker that finds your best-performing videos."><meta property="og:image" content="https://shamimnasir.github.io/awesome-ai-video-skills/media/timeline-share.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@nusagain"><meta name="twitter:title" content="Viral hooks: 40 openings for your next video"><meta name="twitter:description" content="Free hook ideas with a spoken line, on-screen text and first shot, plus a checker that finds your best-performing videos."><meta name="twitter:image" content="https://shamimnasir.github.io/awesome-ai-video-skills/media/timeline-share.png">
+<link rel="stylesheet" href="timeline.css">
+<style>
+.intro{padding-block:20px 24px}.intro p{margin-top:14px;font-size:18px}
+.field{display:block;max-width:640px;font-size:15px;color:var(--soft)}.field input,.field textarea{display:block;width:100%;margin-top:5px}
+textarea{font:500 16px/1.5 Anek,system-ui,sans-serif;color:var(--ink);background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:11px 15px}
+#types{margin:18px 0 10px;gap:8px}#types button{padding:8px 13px;font-weight:500}
+#hookcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px;margin-top:18px}
+#hookcards article{display:flex;flex-direction:column;gap:10px;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#hookcards small{color:var(--lime);font-weight:650}#hookcards h3{font-size:22px}
+dl{margin:0 0 auto;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:15px}dt{color:var(--soft)}dd{margin:0}
+#score button{margin-top:12px}#usual{margin-top:16px;color:var(--ink)}#scores{padding:0;list-style:none}#scores li{padding:8px 0;border-bottom:1px solid var(--line)}#scores .best{color:var(--lime);font-weight:650}
+</style></head><body>
+<header class="wrap top"><a class="brand" href="./"><i>▶</i>Awesome AI Video Skills</a><nav aria-label="Main"><a href="directory.html#browse">Skill directory</a><a href="hooks.html" aria-current="page">Viral hooks</a><a href="visuals.html">Visual gallery</a><a href="playground.html">Clip maker</a><a href="directory.html#free">Free downloads</a><a href="https://github.com/shamimnasir/awesome-ai-video-skills">GitHub</a></nav></header>
+<main class="wrap">
+<div class="intro"><h1>Viral hooks</h1><p>A hook is the first few seconds that decide whether someone keeps watching. Each idea here has three parts: what you say, what the screen shows and your first shot.</p><p>These are starting points we wrote, not a promise of views. Only say what is true for you.</p></div>
+<label class="field">What is your video about?<input id="topic" maxlength="140" autocomplete="off" placeholder="making sourdough bread"></label>
+<div id="types" class="row" role="group" aria-label="Type of hook"></div>
+<div class="row"><button type="button" class="go" id="askai">Copy AI prompt for 10 more</button><button type="button" id="savehooks">Save these as .md</button></div>
+<p id="about" role="status" style="margin-top:14px"></p>
+<div id="hookcards"></div>
+<noscript><p>This page needs JavaScript to show the hooks.</p></noscript>
+
+<section id="outliers"><h2>Find your own winning hooks</h2><p>An outlier is a video that did much better than your usual one. Rewatch its first seconds and reuse the idea on a new topic.</p>
+<form id="score" style="margin-top:20px"><label class="field">Views of your recent videos, one per line. You can write 1200, 3.4k or 1.2m.<textarea id="views" rows="7"></textarea></label><button class="go">Score my videos</button></form>
+<p id="usual" role="status"></p><ol id="scores"></ol>
+<p class="hint">Score = a video's views divided by the median views of the videos you entered. We mark 3x and above. Compare videos of the same kind and similar age. Your numbers stay in your browser.</p></section>
+
+<section id="examples"><h2>Study real examples</h2><p>These are other people's sites. We do not copy their videos or data, and we have no partnership with either. Their terms, prices and numbers can change.</p>
+<div class="more" style="grid-template-columns:minmax(0,1fr)"><ul>
+<li><a href="https://viralhooks.org/">Viral Hooks</a><p>A large library of short opening clips from TikTok, Reels and Shorts, sorted by type, with a video studio.</p></li>
+<li><a href="https://ytoutlier.com/">YT Outlier by SocialSculp</a><p>YouTube videos that beat their channel's usual views, mostly from tech and business channels. Our score uses the same basic idea.</p></li>
+</ul></div></section>
+</main>
+<footer class="wrap"><p>Want the full lesson? <a href="./#clip/hook">Open "Opening hook" on the timeline</a>.</p><p>Made by <a href="https://x.com/nusagain">Nasir Uddin Shamim</a> in Dhaka, Bangladesh.</p></footer>
+<div id="toast" role="status"></div>
+<script src="hooks.js"></script>
+</body></html>

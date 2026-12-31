@@ -80,6 +80,7 @@ function show(c){
  el(p,'h3','Go further')
  const ul=el(p,'ul'),plan=recipes.find(r=>r.title===c.plan)
  anchor(el(ul,'li'),'Practice with the free "'+plan.display+'" clip','playground.html#'+skills.find(s=>s.recipe===plan).name)
+ if(c.id==='hook')anchor(el(ul,'li'),'Browse 40 hook ideas','hooks.html')
  if(c.id==='paper'||c.id==='install')anchor(el(ul,'li'),'Watch a finished Paper Story video','directory.html#story')
  for(const s of c.skills){const li=el(ul,'li');anchor(li,s.split('/')[2],'directory.html#entry/'+s);li.append(' by '+s.split('/')[0]+'. Check costs and code first.')}
  const ends=el(p,'div',null,'ends')
