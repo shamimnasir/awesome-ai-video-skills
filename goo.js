@@ -1,8 +1,12 @@
 'use strict'
 // The slime play button on the homepage. One canvas, no libraries.
 // Physics runs here on the CPU. The shader draws the shape by ray marching.
-;(()=>{
+// Starts after the page has loaded and painted, so it can never hold the page back.
+;(start=>document.readyState==='complete'?setTimeout(start,60):addEventListener('load',()=>setTimeout(start,60)))(()=>{
 const box=document.getElementById('goo'),canvas=box.querySelector('canvas')
+// The stylesheet sets the size. If a browser still has an older one saved, leave the slime out:
+// an unsized canvas grows every time its buffer is resized.
+if(getComputedStyle(canvas).position!=='absolute'){box.hidden=true;return}
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches
 const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true,powerPreference:'high-performance'})
 const HALF=1.72,CAM=6,N=9
@@ -161,7 +165,7 @@ function paint(){
 
 // Loop: only while visible, and at a lower resolution if the device struggles.
 let quality=Math.min(devicePixelRatio||1,1.6),seen=false,running=false,last=0,slow=0,frames=0
-function size(){const r=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.round(r.width*quality));canvas.height=Math.max(1,Math.round(r.height*quality))}
+function size(){const r=canvas.getBoundingClientRect(),q=Math.min(quality,1600/r.width,900/r.height);canvas.width=Math.max(1,Math.round(r.width*q));canvas.height=Math.max(1,Math.round(r.height*q))}
 function frame(now){
  if(!seen||document.hidden||document.querySelector('dialog[open]')||calm&&now>wake){running=false;return}
  const gap=Math.min(now-last,50);last=now
@@ -201,4 +205,4 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();seen=false;box
 
 // Hovering a lesson turns the slime into that track's color.
 window.goo={tint(c){goal=rgb(c||palette[colour]);if(!calm)run()},state:()=>({body:{...body},tip:{...tip},colour,quality})}
-})()
+})

@@ -7,6 +7,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pat
   await page.goto(url)
   assert.equal(await page.locator('.clip').count(),52);assert.equal(await page.locator('#copykit').isVisible(),false)
   await page.locator('#goo').scrollIntoViewIfNeeded();const box=await page.locator('#goo canvas').boundingBox(),mx=box.x+box.width/2,my=box.y+box.height/2,slime=()=>page.evaluate(()=>window.goo.state?.())
+  await page.waitForFunction(()=>window.goo)
   if(await slime()){
    await page.mouse.move(mx,my);await page.mouse.down();await page.mouse.move(mx+110,my+20,{steps:4});await page.waitForFunction(()=>goo.state().tip.x>.6);await page.mouse.up()
    assert.equal((await slime()).colour,0,'a pull does not pop it');await page.mouse.move(mx,my);await page.mouse.down();await page.mouse.up();assert.equal((await slime()).colour,1,'a click pops it')
@@ -33,5 +34,9 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pat
   await page.fill('#views','1k\n1k\n1k\n1k\n9k');await page.click('text=Score my videos');assert.match(await page.locator('#scores li').first().innerText(),/9\.0x your usual/)
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
   assert.deepEqual(errors,[]);await page.close();console.log('Timeline passed at '+width+'px')
- }}finally{await browser.close()}
+ }
+  // A browser that saved an older stylesheet must still get a working page.
+  const old=await browser.newPage({viewport:{width:1440,height:844},deviceScaleFactor:2});await old.route(/timeline\.css/,r=>r.fulfill({contentType:'text/css',body:'body{margin:0}'}))
+  await old.goto(url);await old.waitForTimeout(1200);assert.ok(await old.evaluate(()=>document.querySelector('#goo canvas').width<=1600&&document.getElementById('goo').hidden));assert.equal(await old.locator('.clip').count(),52);await old.close();console.log('Old stylesheet case passed')
+ }finally{await browser.close()}
 })()

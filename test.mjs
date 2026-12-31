@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -280,6 +281,12 @@ test('the slime only starts on pages that have it and has a fallback',()=>{
  const js=read('goo.js'),html=read('index.html')
  assert.match(html,/id="goo"[^>]*aria-hidden="true"/);assert.ok(html.indexOf('map.js')<html.indexOf('goo.js'))
  assert.match(js,/prefers-reduced-motion/);assert.match(js,/classList\.add\('flat'\)/);assert.match(read('timeline.css'),/\.goo\.flat:after/)
+})
+test('page files carry a version so browsers never mix old and new',()=>{
+ for(const page of ['index.html','hooks.html'])for(const file of ['timeline.css','map.js','timeline.js','goo.js','hooks.js','inspiration.js']){
+  const m=read(page).match(new RegExp('"'+file.replace('.','\\.')+'(?:\\?v=(\\w+))?"'));if(!m)continue
+  assert.equal(m[1],createHash('sha256').update(read(file)).digest('hex').slice(0,8),page+': update the ?v= for '+file)
+ }
 })
 test('source descriptions are read from quoted, folded and missing headers',async()=>{
  const {parse,collect}=await import('./describe.mjs')
