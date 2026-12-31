@@ -161,10 +161,10 @@ test('directory can filter, save, export a bundle and open a skill offline',()=>
  showModal(){this.open=true}
  click(){this.onclick?.({currentTarget:this})}
  }
- const nodes=Object.fromEntries([...read('index.html').matchAll(/ id="([^"]+)"/g)].map(m=>[m[1],new Element()]))
+ const nodes=Object.fromEntries([...read('directory.html').matchAll(/ id="([^"]+)"/g)].map(m=>[m[1],new Element()]))
  nodes.order.value='inst'
  const document={getElementById:id=>nodes[id],createElement:()=>new Element(),querySelector:()=>new Element()}
- const window={document,requestAnimationFrame(){},matchMedia:()=>({matches:true}),addEventListener(){},location:{href:'file:///index.html',hash:'',protocol:'file:'},Blob,URL,setTimeout:fn=>fn()}
+ const window={document,requestAnimationFrame(){},matchMedia:()=>({matches:true}),addEventListener(){},location:{href:'file:///index.html',hash:'',protocol:'file:'},Blob,URL,URLSearchParams,setTimeout:fn=>fn()}
  vm.runInNewContext(['motion.js','directory-data.js','directory.js'].map(read).join('\n;'),window)
  assert.equal(nodes.result.textContent,'500 results')
  nodes.modes.children[1].click();assert.equal(nodes.result.textContent,'58 results')
@@ -178,7 +178,7 @@ test('directory can filter, save, export a bundle and open a skill offline',()=>
 test('visual gallery counts each source and primary preview once',()=>{
  const rows=vm.runInNewContext(read('visual-data.js')+';visuals')
  const total=rows.length+vm.runInNewContext(read('directory-data.js')+';skillIndex.items.length')
- for(const page of ['README.md','index.html'])assert.ok(read(page).includes(total.toLocaleString('en-US')))
+ for(const page of ['README.md','index.html','directory.html'])assert.ok(read(page).includes(total.toLocaleString('en-US')))
  for(const key of [r=>r[3],r=>r[4]||r[5][0]])assert.equal(new Set(rows.map(key)).size,rows.length)
  for(const [publisher,title,category,url,poster,videos] of rows){
   assert.ok(publisher&&title&&category&&url&&(poster||videos.length))
@@ -187,7 +187,7 @@ test('visual gallery counts each source and primary preview once',()=>{
  assert.equal((read('visuals.html').match(/<li>/g)||[]).length,20)
 })
 test('free kit links resolve and the published skill pack matches all original plans',async()=>{
- const html=read('index.html')
+ const html=read('directory.html')
  for(const name of ['video-skills.zip','guides.zip','vfx-pack.zip','gold-dust.mp4','blue-flare.mp4','light-leak.mp4']){
   assert.ok(html.includes('download href="'+name+'"'))
   assert.ok(fs.statSync(new URL(name,import.meta.url)).size>5000)
@@ -197,7 +197,7 @@ test('free kit links resolve and the published skill pack matches all original p
 })
 test('every skill can be installed from the skills folder',()=>{
  const names=fs.readdirSync(new URL('skills/',import.meta.url))
- assert.deepEqual(names.sort(),[...skills.filter(x=>x.body).map(x=>x.name),'paper-story'].sort())
+ assert.deepEqual(names.sort(),[...skills.filter(x=>x.body).map(x=>x.name),'paper-story','video-director'].sort())
  for(const s of skills.filter(x=>x.body))assert.equal(read('skills/'+s.name+'/SKILL.md'),s.body+'\n',s.name+' is out of date. Run node build-freebies.mjs')
  for(const name of names){
  const [,head]=read('skills/'+name+'/SKILL.md').match(/^---\n([\s\S]+?)\n---\n/)
@@ -223,7 +223,37 @@ test('Paper Story samples are valid, documented and explain mistakes',async()=>{
  assert.equal(prepare({scenes:[{text:'Hi',voice:'a.mp3'}]},()=>5).scenes[0].speak,5)
 })
 test('shared links have a picture',()=>{
- for(const page of ['index.html','visuals.html','playground.html'])for(const key of ['og:title','og:description','og:image','twitter:card','twitter:image'])assert.ok(read(page).includes('"'+key+'"'),page+' '+key)
+ for(const page of ['index.html','directory.html','visuals.html','playground.html'])for(const key of ['og:title','og:description','og:image','twitter:card','twitter:image'])assert.ok(read(page).includes('"'+key+'"'),page+' '+key)
  const png=fs.readFileSync(new URL('media/share.png',import.meta.url))
  assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[1200,630])
+})
+const map=vm.runInNewContext(['catalog.js','briefs.js','playbooks.js','resources.js','map.js'].map(read).join('\n')+';({mapTracks,mapClips,mapKits,kitText,kitMinutes,mapMarkdown})')
+test('timeline lessons are complete and point to real plans and skills',()=>{
+ const {items}=vm.runInNewContext(read('directory-data.js')+';skillIndex'),ids=map.mapClips.map(c=>c.id)
+ assert.equal(ids.length,52);assert.equal(new Set(ids).size,52)
+ for(const c of map.mapClips){
+  assert.ok(c.title&&c.what&&c.now&&c.done&&c.min>0,c.id);assert.ok(c.prompt.includes('{topic}')&&c.prompt.length>250,c.id)
+  assert.ok(recipes.some(r=>r.title===c.plan),c.plan)
+  for(const s of c.skills)assert.ok(items.some(x=>!x.community&&x.repo+'/'+x.name===s),s)
+ }
+ assert.equal(map.mapKits.length,10)
+ for(const k of map.mapKits){
+  assert.equal(new Set(k.clips).size,k.clips.length);for(const id of k.clips)assert.ok(ids.includes(id),id)
+  const text=map.kitText(k,'tea $& cups');assert.ok(text.includes('tea $& cups')&&!text.includes('{topic}')&&text.includes('Step '+k.clips.length+':'))
+ }
+ assert.ok(map.mapClips.every(c=>map.mapTracks.some(t=>t.id===c.track)))
+})
+test('MAP.md and the video-director skill match map.js',()=>{
+ assert.equal(read('MAP.md'),map.mapMarkdown(),'Run node build-map.mjs')
+ const all=read('skills/video-director/SKILL.md')
+ for(const t of map.mapTracks){const file=read('skills/video-director/references/'+t.id+'.md');for(const c of t.clips){assert.ok(file.includes(c.prompt.replaceAll('{topic}','[YOUR TOPIC]')),c.id);assert.ok(all.includes('`'+c.id+'`'))}}
+})
+test('homepage loads its scripts and forwards old directory links',()=>{
+ const html=read('index.html')
+ for(const [,file] of html.matchAll(/script src="([^"]+)"/g))new vm.Script(read(file.split('?')[0]))
+ for(const [,id] of read('timeline.js').matchAll(/\$\('([^']+)'\)/g))assert.ok(html.includes('id="'+id+'"')||id==='inside',id)
+ const code=html.match(/<script>([\s\S]+?)<\/script>/)[1]
+ for(const [hash,page] of [['#entry/remotion-dev/skills/remotion-captions','directory.html'],['#browse','directory.html'],['#free','directory.html'],['#video-quiz-reveal','playground.html'],['#clip/hook',null],['#kits',null]]){
+  let went=null;vm.runInNewContext(code,{location:{hash,search:'',replace:u=>went=u}});assert.equal(went,page&&page+hash,hash)
+ }
 })

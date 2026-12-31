@@ -1,6 +1,6 @@
 # Creator journey review · 22 December 2026
 
-Start from [the free downloads](https://shamimnasir.github.io/awesome-ai-video-skills/#free) or the repository README.
+Start from [the free downloads](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#free) or the repository README.
 
 | Visitor goal | What got in the way | What changed |
 |---|---|---|

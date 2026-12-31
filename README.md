@@ -1,12 +1,34 @@
 # Awesome AI Video Skills
 
-**One idea in. A finished story video out.** Paper Story is a free skill that gives your AI agent a paper theatre. It writes the story, stages every scene and renders an MP4 with captions, music and sound on your own computer.
+**The whole craft of AI video, on one timeline.** 52 short lessons and 10 project kits. Each lesson gives you a task, a full prompt and a way to know it worked. Free, with no signup.
 
-[![The Girl Who Mailed Light, made with Paper Story in English and Bangla](media/paper-story.gif)](https://shamimnasir.github.io/awesome-ai-video-skills/#story)
+[![The AI Video Timeline: nine colored tracks with 52 lessons](media/timeline-share.png)](https://shamimnasir.github.io/awesome-ai-video-skills/)
 
-**[▶ Watch both videos with sound](https://shamimnasir.github.io/awesome-ai-video-skills/#story)** · [Read the skill](skills/paper-story/SKILL.md) · [Browse 500 more skills](https://shamimnasir.github.io/awesome-ai-video-skills/#browse)
+**[▶ Open the timeline](https://shamimnasir.github.io/awesome-ai-video-skills/)** · [Read every prompt on GitHub](MAP.md) · [Save the poster](media/timeline-poster.png) · [Browse 500 more skills](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#browse)
 
-## Make your first video
+## Start in one minute
+
+1. Open the [timeline](https://shamimnasir.github.io/awesome-ai-video-skills/) and type what your video is about.
+2. Pick a project: talking Reel, faceless explainer, product launch, animated story, AI short film, creator ad, podcast clips, screen lesson, data story or dubbed version.
+3. Choose **Copy full brief** and paste it into ChatGPT, Claude or any AI chat. It works through the steps with you one at a time.
+
+**Using a coding agent?** Install the whole timeline as one skill:
+
+```bash
+npx skills add shamimnasir/awesome-ai-video-skills --skill video-director
+```
+
+> Use video-director to help me make a 30-second video about my bakery.
+
+## Paper Story: one idea in, a finished video out
+
+Paper Story is a free skill that gives your AI agent a paper theatre. It writes the story, stages every scene and renders an MP4 with captions, music and sound on your own computer.
+
+[![The Girl Who Mailed Light, made with Paper Story in English and Bangla](media/paper-story.gif)](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#story)
+
+[Watch both videos with sound](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#story) · [Read the skill](skills/paper-story/SKILL.md)
+
+### Make your first video
 
 **1. Install the skill.** You need Node 22 or newer, ffmpeg, Chrome and an agent that can run commands, such as Claude Code.
 
@@ -27,11 +49,12 @@ No API key, video credits or npm packages for the renderer. Your AI agent's usua
 ```
 /plugin marketplace add shamimnasir/awesome-ai-video-skills
 /plugin install paper-story@awesome-ai-video-skills
+/plugin install video-director@awesome-ai-video-skills
 ```
 
 </details>
 
-## What you can change
+### What you can change
 
 | | |
 |---|---|
@@ -55,13 +78,13 @@ The whole film is one readable file. Change a line, render again. Start from the
 | I want to… | Try this | Bring |
 |---|---|---|
 | Tell an animated story | [Paper Story](skills/paper-story/SKILL.md) | One idea |
-| Make captions follow speech | [Remotion Captions](https://shamimnasir.github.io/awesome-ai-video-skills/#entry/remotion-dev/skills/remotion-captions) | A recording or transcript |
-| Animate a product launch | [HyperFrames](https://shamimnasir.github.io/awesome-ai-video-skills/#entry/heygen-com/hyperframes/hyperframes) | A website or screenshots you own |
-| Make a stick figure lesson | [Stickman director](https://shamimnasir.github.io/awesome-ai-video-skills/#entry/doorlessai/stickman-video-director/directing-stickman-videos) | One idea or a short script |
-| Narrate a scene | [ElevenLabs Text to Speech](https://shamimnasir.github.io/awesome-ai-video-skills/#entry/elevenlabs/skills/text-to-speech) | A script and an authorized voice |
-| Build an animated chart | [Chart animation](https://shamimnasir.github.io/awesome-ai-video-skills/#entry/iart-ai/motion-skills/chart-animation) | A few verified numbers |
+| Make captions follow speech | [Remotion Captions](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#entry/remotion-dev/skills/remotion-captions) | A recording or transcript |
+| Animate a product launch | [HyperFrames](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#entry/heygen-com/hyperframes/hyperframes) | A website or screenshots you own |
+| Make a stick figure lesson | [Stickman director](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#entry/doorlessai/stickman-video-director/directing-stickman-videos) | One idea or a short script |
+| Narrate a scene | [ElevenLabs Text to Speech](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#entry/elevenlabs/skills/text-to-speech) | A script and an authorized voice |
+| Build an animated chart | [Chart animation](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#entry/iart-ai/motion-skills/chart-animation) | A few verified numbers |
 
-[Search all skills](https://shamimnasir.github.io/awesome-ai-video-skills/#browse) · [Read the list on GitHub](DIRECTORY.md) · [Explore visual examples](https://shamimnasir.github.io/awesome-ai-video-skills/visuals.html) · [How rankings work](START.md#compare-and-save)
+[Search all skills](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#browse) · [Read the list on GitHub](DIRECTORY.md) · [Explore visual examples](https://shamimnasir.github.io/awesome-ai-video-skills/visuals.html) · [How rankings work](START.md#compare-and-save)
 
 250 of the listings are curated guides. The other 250 are community listings we have not reviewed in depth. Check each project's code, costs and license before you install it.
 
@@ -80,7 +103,7 @@ Install one plan with its name, for example `npx skills add shamimnasir/awesome-
 
 [Submit a skill](CONTRIBUTING.md) · [Request a feature](https://github.com/shamimnasir/awesome-ai-video-skills/issues/new?title=Request) · [Technical notes](MAINTAINERS.md) · [♡ Sponsor](SPONSOR.md)
 
-If Paper Story saves you an evening, a ⭐ helps other creators find it.
+If this saves you an evening, a ⭐ helps other creators find it.
 
 ## About the creator
 

@@ -1,12 +1,12 @@
 # Start with one video skill
 
-[Browse all skills](https://shamimnasir.github.io/awesome-ai-video-skills/) · [See real examples](https://shamimnasir.github.io/awesome-ai-video-skills/#showcase) · [Open the free playground](https://shamimnasir.github.io/awesome-ai-video-skills/playground.html)
+[Browse all skills](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#browse) · [See real examples](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#showcase) · [Open the free playground](https://shamimnasir.github.io/awesome-ai-video-skills/playground.html)
 
 A skill is a set of instructions for an AI assistant. It may come with scripts or depend on another app. Choose one small task for your first try.
 
 ## Try captions without installing anything
 
-1. Open [Remotion Captions](https://shamimnasir.github.io/awesome-ai-video-skills/#entry/remotion-dev/skills/remotion-captions). Read the summary. The animation is a visual hint. A **Watch demo** link, when present, opens a separate example.
+1. Open [Remotion Captions](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#entry/remotion-dev/skills/remotion-captions). Read the summary. The animation is a visual hint. A **Watch demo** link, when present, opens a separate example.
 2. Select **Copy prompt**. Open ChatGPT, Claude or Antigravity and paste it into a new chat. Add a transcript you can share, the length of the clip and its language.
 3. Try this example if you have no footage yet.
 
@@ -33,7 +33,7 @@ These steps are for creators already using a coding assistant. If you prefer to 
 5. Reopen the session. Ask “Which caption skills can you see? Use remotion-captions to suggest timings for my six-second transcript. List any missing dependencies before creating files.”
 6. If it is missing, check the project folder and the publisher’s installation instructions. Some projects use plugins, external apps or different folder layouts. Installing a skill does not install every video tool it uses.
 
-**For HyperFrames**, start with [the main skill](https://shamimnasir.github.io/awesome-ai-video-skills/#entry/heygen-com/hyperframes/hyperframes). Ask for a five-second title with your own wording. Request a preview before exporting. **For a voiceover**, check the voice provider’s permission and billing requirements before generating audio.
+**For HyperFrames**, start with [the main skill](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#entry/heygen-com/hyperframes/hyperframes). Ask for a five-second title with your own wording. Request a preview before exporting. **For a voiceover**, check the voice provider’s permission and billing requirements before generating audio.
 
 ## Compare and save
 
