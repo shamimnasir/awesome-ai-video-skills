@@ -1,0 +1,21 @@
+name: Collect skill descriptions
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [describe.mjs]
+permissions:
+  contents: write
+concurrency: video-skill-discovery
+jobs:
+  collect:
+    if: github.repository == 'shamimnasir/awesome-ai-video-skills' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node describe.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}

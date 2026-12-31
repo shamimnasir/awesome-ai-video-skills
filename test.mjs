@@ -257,3 +257,12 @@ test('homepage loads its scripts and forwards old directory links',()=>{
   let went=null;vm.runInNewContext(code,{location:{hash,search:'',replace:u=>went=u}});assert.equal(went,page&&page+hash,hash)
  }
 })
+test('source descriptions are read from quoted, folded and missing headers',async()=>{
+ const {parse,collect}=await import('./describe.mjs')
+ assert.equal(parse('---\nname: a\ndescription: "Cut: a clip"\n---\n# Hi').said,'Cut: a clip')
+ assert.deepEqual(parse('---\r\ndescription: >-\r\n  One line\r\n  and more\r\nname: b\r\n---\r\nBody  text'),{said:'One line and more',body:'Body text'})
+ assert.deepEqual(parse('# No header'),{said:'',body:'# No header'})
+ const asked=[],rows=[{repo:'a/b',name:'x',path:'s k/SKILL.md',sha:'1'},{repo:'a/b',name:'gone',path:'SKILL.md',sha:'1'},{repo:'a/b',name:'known',desc:'Yes'}]
+ const out=await collect(rows,async p=>{asked.push(p);return p.includes('s%20k')?{content:Buffer.from('---\ndescription: ok\n---\n').toString('base64')}:null},()=>{})
+ assert.equal(out.entries['a/b/x'].said,'ok');assert.deepEqual(out.failures,['a/b/gone']);assert.equal(asked.length,2)
+})

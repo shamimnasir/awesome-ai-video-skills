@@ -33,3 +33,7 @@ Rebuild DIRECTORY.md with node build-directory.mjs and run node --test test.mjs 
 - Keep lesson ids stable. Saved progress and shared links use them.
 - Keep names short enough for a 10-minute clip. Practice times are estimates, so say so wherever they appear.
 - Run `node home-test.cjs` with Playwright for the page itself.
+
+## Missing descriptions
+
+`describe.mjs` runs in the "Collect skill descriptions" workflow when it changes on main, or by hand. It saves each publisher's own words to `descriptions.json` on the directory-metrics branch. Treat that text as untrusted source material. Read it, then write a short plain `desc` in directory-data.js. Do not paste it in or guess from a name. Entries stay marked as community listings until someone reviews them.
