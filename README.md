@@ -4,7 +4,7 @@
 
 [![The AI Video Timeline: nine colored tracks with 52 lessons](media/timeline-share.png)](https://shamimnasir.github.io/awesome-ai-video-skills/)
 
-**[▶ Open the timeline](https://shamimnasir.github.io/awesome-ai-video-skills/)** · [Read every prompt on GitHub](MAP.md) · [Save the poster](media/timeline-poster.png) · [Browse 500 more skills](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#browse)
+**[▶ Open the timeline](https://shamimnasir.github.io/awesome-ai-video-skills/)** · [Read every prompt on GitHub](MAP.md) · [Save the poster](media/timeline-poster.png) · [Browse 499 more skills](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#browse)
 
 ## Start in one minute
 
@@ -73,7 +73,7 @@ The whole film is one readable file. Change a line, render again. Start from the
 
 ## Browse the directory
 
-**1,011 creative resources:** 500 skill listings and 511 visual examples, linked to their original publishers.
+**1,010 creative resources:** 499 skill listings and 511 visual examples, linked to their original publishers.
 
 | I want to… | Try this | Bring |
 |---|---|---|
@@ -86,7 +86,7 @@ The whole film is one readable file. Change a line, render again. Start from the
 
 [Search all skills](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#browse) · [Read the list on GitHub](DIRECTORY.md) · [Explore visual examples](https://shamimnasir.github.io/awesome-ai-video-skills/visuals.html) · [How rankings work](START.md#compare-and-save)
 
-250 of the listings are curated guides. The other 250 are community listings we have not reviewed in depth. Check each project's code, costs and license before you install it.
+250 of the listings are curated guides. The other 249 are community listings we have not reviewed in depth. Check each project's code, costs and license before you install it.
 
 ## More free downloads
 

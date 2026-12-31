@@ -771,7 +771,7 @@ Help me learn from the results of my video about [YOUR TOPIC]. Ask me for views,
 
 ## Resources
 
-- [500 video skills](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#browse)
+- [499 video skills](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#browse)
 - [511 visual examples](https://shamimnasir.github.io/awesome-ai-video-skills/visuals.html)
 - [Free clip maker](https://shamimnasir.github.io/awesome-ai-video-skills/playground.html#video-kinetic-headline)
 - [108 editing plans and other free downloads](https://shamimnasir.github.io/awesome-ai-video-skills/directory.html#free)
