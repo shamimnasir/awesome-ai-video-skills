@@ -276,6 +276,11 @@ test('every inspiration entry links to its source and has our note',()=>{
  const rows=box.all.flatMap(g=>g[2]);assert.ok(rows.length>30);assert.equal(new Set(rows.map(x=>x.url)).size,rows.length)
  for(const x of rows){assert.ok(x.title&&x.idea,x.url);for(const u of [x.url,x.via])assert.match(u,/^https:\/\/(www\.)?(tiktok\.com|instagram\.com|youtube\.com|viralhooks\.org|ytoutlier\.com)\//)}
 })
+test('the slime only starts on pages that have it and has a fallback',()=>{
+ const js=read('goo.js'),html=read('index.html')
+ assert.match(html,/id="goo"[^>]*aria-hidden="true"/);assert.ok(html.indexOf('map.js')<html.indexOf('goo.js'))
+ assert.match(js,/prefers-reduced-motion/);assert.match(js,/classList\.add\('flat'\)/);assert.match(read('timeline.css'),/\.goo\.flat:after/)
+})
 test('source descriptions are read from quoted, folded and missing headers',async()=>{
  const {parse,collect}=await import('./describe.mjs')
  assert.equal(parse('---\nname: a\ndescription: "Cut: a clip"\n---\n# Hi').said,'Cut: a clip')

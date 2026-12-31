@@ -6,6 +6,11 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pat
   page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(9000)
   await page.goto(url)
   assert.equal(await page.locator('.clip').count(),52);assert.equal(await page.locator('#copykit').isVisible(),false)
+  await page.locator('#goo').scrollIntoViewIfNeeded();const box=await page.locator('#goo canvas').boundingBox(),mx=box.x+box.width/2,my=box.y+box.height/2,slime=()=>page.evaluate(()=>window.goo.state?.())
+  if(await slime()){
+   await page.mouse.move(mx,my);await page.mouse.down();await page.mouse.move(mx+110,my+20,{steps:4});await page.waitForFunction(()=>goo.state().tip.x>.6);await page.mouse.up()
+   assert.equal((await slime()).colour,0,'a pull does not pop it');await page.mouse.move(mx,my);await page.mouse.down();await page.mouse.up();assert.equal((await slime()).colour,1,'a click pops it')
+  }
   await page.fill('#topic','a $5 kite');await page.click('[data-kit=story]')
   assert.equal(await page.locator('.clip.hit').count(),9)
   const [file]=await Promise.all([page.waitForEvent('download'),page.click('#savekit')])
