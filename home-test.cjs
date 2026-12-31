@@ -19,8 +19,14 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pat
   await page.goto(url+'?kit=data&done=hook.nope#clip/mix');assert.equal(await page.innerText('#inside h2'),'Balance the mix')
   await page.keyboard.press('Escape');await page.click('text=Add them');assert.equal(await page.innerText('#count'),'2 of 52 done')
   await page.goto(url+'#entry/remotion-dev/skills/remotion-captions');await page.reload().catch(()=>{});await page.waitForURL(/directory\.html/);assert.ok(await page.locator('#detail').isVisible())
-  for(const href of ['directory.html#browse','visuals.html','playground.html','directory.html#free']){await page.goto(url);assert.ok((await page.locator('.shelf a[href="'+href+'"]').boundingBox()).y<844,href+' is on the first screen')}
+  for(const href of ['hooks.html','directory.html#browse','visuals.html','playground.html','directory.html#free']){await page.goto(url);assert.ok((await page.locator('.shelf a[href="'+href+'"]').boundingBox()).y<844,href+' is on the first screen')}
   await page.fill('.seek input','captions');await page.click('text=Search skills');await page.waitForURL(/directory\.html\?q=captions#browse/);assert.ok(await page.locator('#cards article').count()>5)
+  await page.goto(url.replace('index.html','hooks.html'));assert.equal(await page.locator('#hookcards article').count(),40)
+  await page.fill('#topic','home gardening');assert.match(await page.locator('#hookcards h3').first().innerText(),/home gardening/)
+  assert.ok(await page.locator('#ideas li').count()>10);await page.click('text=/^YouTube outliers/');assert.match(await page.locator('#ideas a').first().getAttribute('href'),/youtube/)
+  await page.click('#types >> text=Mistake');assert.equal(await page.locator('#hookcards article').count(),5)
+  await page.fill('#views','1k\n1k\n1k\n1k\n9k');await page.click('text=Score my videos');assert.match(await page.locator('#scores li').first().innerText(),/9\.0x your usual/)
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
   assert.deepEqual(errors,[]);await page.close();console.log('Timeline passed at '+width+'px')
  }}finally{await browser.close()}
 })()
