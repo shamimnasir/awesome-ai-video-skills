@@ -9,7 +9,7 @@ const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
 const known=ids=>(Array.isArray(ids)?ids:[]).filter(id=>mapClips.some(c=>c.id===id))
 const done=new Set(known(read('timeline-done-v1',[])))
 const params=new URLSearchParams(location.search)
-let kit=mapKits.find(k=>k.id===params.get('kit'))||null,open=null,shown=mapClips[0],timer
+let kit=mapKits.find(k=>k.id===params.get('kit'))||null,open=null,timer
 $('topic').value=read('timeline-topic-v1','')
 const topic=()=>$('topic').value
 const trackOf=c=>mapTracks.find(t=>t.id===c.track)
@@ -34,7 +34,7 @@ for(const t of mapTracks){
  for(const c of t.clips){
   const b=button(row,null,()=>show(c),'clip');b.style.setProperty('--m',c.min)
   const face=el(b,'span');el(face,'b',c.title);el(face,'small',c.min+' min')
-  b.onpointerenter=b.onfocus=()=>{shown=c;still()}
+  b.onpointerenter=()=>window.goo?.tint(t.color);b.onpointerleave=()=>window.goo?.tint()
   nodes.set(c.id,b)
  }
 }
@@ -66,7 +66,7 @@ $('topic').oninput=()=>store('timeline-topic-v1',topic())
 
 // Lesson drawer
 function show(c){
- open=c;shown=c;still()
+ open=c
  const p=$('inside'),t=trackOf(c),order=kit?.clips.includes(c.id)?kitClips(kit):mapClips,at=order.indexOf(c)
  p.replaceChildren();$('clip').style.setProperty('--c',t.color);$('clip').setAttribute('aria-label',c.title)
  const head=el(p,'div',null,'head');el(head,'span',order===mapClips?t.name+', '+c.min+' min':kit.name+', step '+(at+1)+' of '+order.length);button(head,'Close',()=>$('clip').close())
@@ -118,20 +118,10 @@ if(incoming.length){
  button($('offer'),'No thanks',()=>$('offer').replaceChildren())
 }
 
-// Monitor
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,screen=$('screen')
-const scene=()=>recipes.find(r=>r.title===shown.plan)
-function still(){$('now').textContent=shown.title;draw(screen,scene(),.5);$('code').textContent='00:02:00'}
-let last=0,clock=0
-function play(now){
- requestAnimationFrame(play)
- if(now-last<40)return
- const step=Math.min(100,now-last);last=now
- if($('clip').open||!screen.offsetParent||screen.getBoundingClientRect().bottom<0)return
- clock+=step;const t=clock%4000/4000
- $('code').textContent='00:0'+Math.floor(t*4)+':'+String(Math.floor(t*96%24)).padStart(2,'0');draw(screen,scene(),t)
-}
+// On narrow screens the slime sits below the library links, so those stay on the first screen.
+const narrow=matchMedia('(max-width:900px)'),hero=document.querySelector('.hero'),shelf=document.querySelector('.shelf')
+const place=()=>narrow.matches?shelf.after($('goo')):hero.append($('goo'))
+place();narrow.addEventListener('change',place)
 function route(){const c=mapClips.find(c=>'#clip/'+c.id===location.hash);if(c)show(c)}
-still();render();route();addEventListener('hashchange',route)
-if(!calm)requestAnimationFrame(play)
+render();route();addEventListener('hashchange',route)
 })()
