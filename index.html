@@ -12,13 +12,19 @@ else if(/^#(entry\/|(browse|free|story|effects|showcase|packs|help|start|remotio
 </script>
 <link rel="preload" href="media/anek-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="timeline.css">
 </head><body>
-<header class="wrap top"><a class="brand" href="./"><i>▶</i>Awesome AI Video Skills</a><nav aria-label="Main"><a href="#kits">Project kits</a><a href="directory.html#browse">499 skills</a><a href="visuals.html">Gallery</a><a href="directory.html#free">Free downloads</a><a href="https://github.com/shamimnasir/awesome-ai-video-skills">GitHub</a></nav></header>
+<header class="wrap top"><a class="brand" href="./"><i>▶</i>Awesome AI Video Skills</a><nav aria-label="Main"><a href="directory.html#browse">Skill directory</a><a href="visuals.html">Visual gallery</a><a href="playground.html">Clip maker</a><a href="directory.html#free">Free downloads</a><a href="https://github.com/shamimnasir/awesome-ai-video-skills">GitHub</a></nav></header>
 <main class="wrap">
 <div class="hero"><div>
 <h1>The whole craft of AI video, on one timeline.</h1>
-<p>52 short lessons. Each one gives you a task, a full prompt and a way to know it worked. Free, with no signup.</p>
+<p>Learn with 52 short lessons and full prompts. Then find the right tool among 499 AI video skills. Free, with no signup.</p>
 <div class="topic"><label>What is your video about? We put it in every prompt.<input id="topic" maxlength="140" autocomplete="off" placeholder="a bakery that only opens at midnight"></label><a class="btn go" href="playground.html#video-kinetic-headline">Create Video Free</a></div>
 </div><div class="monitor" aria-hidden="true"><canvas id="screen" width="880" height="495"></canvas><div><span id="now"></span><span id="code"></span></div></div></div>
+<nav class="shelf" aria-label="Library">
+<a href="directory.html#browse"><b>Skill directory</b><span>499 skills to search and compare</span></a>
+<a href="visuals.html"><b>Visual gallery</b><span>511 examples to borrow ideas from</span></a>
+<a href="playground.html"><b>Clip maker</b><span>108 clips to edit in your browser</span></a>
+<a href="directory.html#free"><b>Free downloads</b><span>Guides, overlays and video plans</span></a>
+</nav>
 <div id="offer" role="status"></div>
 <div id="timeline">
 <div id="pick" class="row pick" role="group" aria-label="Choose a project"><b>Make a</b></div>
@@ -30,6 +36,16 @@ else if(/^#(entry\/|(browse|free|story|effects|showcase|packs|help|start|remotio
 <p class="hint">Wider clips take longer to practice. Times are our estimates. Your progress stays in this browser.</p>
 </div>
 <noscript><p>The timeline needs JavaScript. <a href="https://github.com/shamimnasir/awesome-ai-video-skills/blob/main/MAP.md">Read every lesson and prompt on GitHub</a>.</p></noscript>
+
+<section id="library"><h2>Find a skill for the job</h2><p>A skill is a set of instructions that teaches an AI agent one task. Search 499 of them by what you want to make.</p>
+<form class="seek" action="directory.html#browse"><input name="q" type="search" required aria-label="Search the skill directory" placeholder="captions or voice"><button class="go">Search skills</button></form>
+<div class="row chips"><b>Try</b><a class="btn" href="directory.html?q=captions#browse">Captions</a><a class="btn" href="directory.html?q=voice#browse">Voice</a><a class="btn" href="directory.html?q=music#browse">Music</a><a class="btn" href="directory.html?q=chart#browse">Charts</a><a class="btn" href="directory.html?q=shorts#browse">Shorts</a><a class="btn" href="directory.html?q=ads#browse">Ads</a><a class="btn" href="directory.html?q=after%20effects#browse">After Effects</a><a class="btn" href="directory.html?q=blender#browse">Blender</a><a class="btn" href="directory.html?q=remotion#browse">Remotion</a><a class="btn" href="directory.html?q=hyperframes#browse">HyperFrames</a><a class="btn" href="directory.html?q=veo#browse">Veo</a></div>
+<ul class="picks"><li><b>Make captions follow speech</b><a href="directory.html#entry/remotion-dev/skills/remotion-captions">Remotion Captions</a><span>Bring a recording or transcript</span></li>
+<li><b>Turn a web page into a launch video</b><a href="directory.html#entry/heygen-com/hyperframes/hyperframes">HyperFrames</a><span>Bring a website or screenshots you own</span></li>
+<li><b>Make a stick figure lesson</b><a href="directory.html#entry/doorlessai/stickman-video-director/directing-stickman-videos">Stickman director</a><span>Bring one idea or a short script</span></li>
+<li><b>Narrate a scene</b><a href="directory.html#entry/elevenlabs/skills/text-to-speech">ElevenLabs Text to Speech</a><span>Bring a script and a voice you may use</span></li>
+<li><b>Animate a chart</b><a href="directory.html#entry/iart-ai/motion-skills/chart-animation">Chart animation</a><span>Bring a few checked numbers</span></li></ul>
+<p class="hint">1,010 resources in total: 499 skills and <a href="visuals.html">511 visual examples</a>. Prefer plain lists? Read <a href="https://github.com/shamimnasir/awesome-ai-video-skills/blob/main/DIRECTORY.md">every skill</a>, <a href="https://github.com/shamimnasir/awesome-ai-video-skills/blob/main/WORKFLOWS.md">108 video plans</a> or <a href="https://github.com/shamimnasir/awesome-ai-video-skills/blob/main/MAP.md">all 52 lessons</a> on GitHub. Check each skill's costs and code before you install it.</p></section>
 
 <section id="kits"><h2>Ten projects, planned from start to finish</h2><p>Copy one brief into ChatGPT, Claude or any AI chat. It contains every prompt in order and tells the AI to work with you one step at a time.</p><ol id="kitlist"></ol></section>
 
@@ -46,9 +62,9 @@ else if(/^#(entry\/|(browse|free|story|effects|showcase|packs|help|start|remotio
 <ul><li><a href="directory.html#story">Paper Story</a><p>The skill that made this video. One idea in, a finished film out, in English or Bangla.</p></li>
 <li><a href="playground.html">108 clips you can edit</a><p>Type your words and save a silent 4-second video from your browser.</p></li>
 <li><a href="directory.html#effects">Three video overlays</a><p>Gold dust, a blue flare and a light leak. Free for personal and commercial work.</p></li>
-<li><a href="visuals.html">1,010 resources to explore</a><p>511 visual examples here, plus <a href="directory.html#browse" style="font-size:inherit">499 skills in the directory</a>.</p></li></ul></div></section>
+<li><a href="visuals.html">511 visual examples</a><p>Effects, layouts and motion ideas, each linked to the person who made it.</p></li></ul></div></section>
 </main>
-<footer class="wrap"><p>Made by <a href="https://x.com/nusagain">Nasir Uddin Shamim</a> in Dhaka, Bangladesh. <a href="https://github.com/shamimnasir/awesome-ai-video-skills/blob/main/SPONSOR.md">Sponsor this project</a></p><p>Found a mistake or a better prompt? <a href="https://github.com/shamimnasir/awesome-ai-video-skills/issues/new?title=Timeline">Tell us on GitHub</a>. The lessons are free to use under the MIT License.</p></footer>
+<footer class="wrap"><p>Explore: <a href="directory.html#browse">Skill directory</a> · <a href="visuals.html">Visual gallery</a> · <a href="playground.html">Clip maker</a> · <a href="directory.html#free">Free downloads</a> · <a href="#kits">Project kits</a></p><p>Made by <a href="https://x.com/nusagain">Nasir Uddin Shamim</a> in Dhaka, Bangladesh. <a href="https://github.com/shamimnasir/awesome-ai-video-skills/blob/main/SPONSOR.md">Sponsor this project</a></p><p>Found a mistake or a better prompt? <a href="https://github.com/shamimnasir/awesome-ai-video-skills/issues/new?title=Timeline">Tell us on GitHub</a>. The lessons are free to use under the MIT License.</p></footer>
 <dialog id="clip"><div id="inside"></div></dialog><div id="toast" role="status"></div>
 <script src="motion.js?v=7"></script><script src="catalog.js"></script><script src="briefs.js"></script><script src="playbooks.js"></script><script src="resources.js"></script><script src="map.js"></script><script src="timeline.js"></script>
 </body></html>
