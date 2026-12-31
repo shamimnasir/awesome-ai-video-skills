@@ -257,6 +257,12 @@ test('homepage loads its scripts and forwards old directory links',()=>{
   let went=null;vm.runInNewContext(code,{location:{hash,search:'',replace:u=>went=u}});assert.equal(went,page&&page+hash,hash)
  }
 })
+test('homepage points to skills and searches that exist',()=>{
+ const html=read('index.html'),{items}=vm.runInNewContext(read('directory-data.js')+';skillIndex')
+ for(const [,key] of html.matchAll(/directory\.html#entry\/([^"]+)"/g))assert.ok(items.some(x=>x.repo+'/'+x.name===key),key)
+ for(const [,q] of html.matchAll(/directory\.html\?q=([^#"]+)#browse/g)){const w=decodeURIComponent(q);assert.ok(items.filter(x=>w.split(' ').every(v=>(x.name+' '+x.desc).toLowerCase().replaceAll('-',' ').includes(v))).length>2,w)}
+ assert.ok(html.includes(items.length+' skills'))
+})
 test('source descriptions are read from quoted, folded and missing headers',async()=>{
  const {parse,collect}=await import('./describe.mjs')
  assert.equal(parse('---\nname: a\ndescription: "Cut: a clip"\n---\n# Hi').said,'Cut: a clip')
