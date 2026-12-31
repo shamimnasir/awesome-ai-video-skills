@@ -24,7 +24,7 @@ const {pathToFileURL}=require('node:url')
  await page.click('.thumb')
  await page.selectOption('#ratio',{index:1})
  await page.fill('#label','আমার ভিডিও')
- assert.match(await page.innerText('#brief'),/আমার ভিডিও/)
+ assert.match(await page.textContent('#brief'),/আমার ভিডিও/)
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
  for(const id of ['png','export']){
  const [dl]=await Promise.all([page.waitForEvent('download'),page.click('#'+id)])

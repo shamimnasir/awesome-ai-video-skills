@@ -136,6 +136,7 @@ function animate(now){
  clock=(clock+Math.min(100,now-prev)/4000)%1;prev=now
  for(let [c,s] of [[hero,{visual:11,id:0,label:'Launch your app'}],...previews]){let r=c.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)draw(c,s,clock)}
 }
+{const q=new URLSearchParams(location.search||'').get('q');if(q)$('query').value=q}
 draw(hero,{visual:11,id:0,label:'Launch your app'},.48);syncMotion();render();route();addEventListener('hashchange',route);requestAnimationFrame(animate)
 if(location.protocol==='https:')fetch('https://raw.githubusercontent.com/shamimnasir/awesome-ai-video-skills/directory-metrics/weekly.json').then(r=>r.ok?r.json():null).then(d=>{if(d?.stats&&Array.isArray(d.missing)){data=d;render()}}).catch(()=>{})
 })()

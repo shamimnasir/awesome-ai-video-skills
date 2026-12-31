@@ -1,0 +1,24 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url'),fs=require('node:fs')
+;(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROME||undefined}),url=pathToFileURL(__dirname+'/index.html').href
+ try{for(const width of [390,1440]){
+  const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'}),errors=[]
+  page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(9000)
+  await page.goto(url)
+  assert.equal(await page.locator('.clip').count(),52);assert.equal(await page.locator('#copykit').isVisible(),false)
+  await page.fill('#topic','a $5 kite');await page.click('[data-kit=story]')
+  assert.equal(await page.locator('.clip.hit').count(),9)
+  const [file]=await Promise.all([page.waitForEvent('download'),page.click('#savekit')])
+  const text=fs.readFileSync(await file.path(),'utf8');assert.ok(text.includes('a $5 kite')&&text.includes('Step 9:'))
+  await page.locator('.clip.hit').first().click();assert.match(await page.innerText('#inside pre'),/a \$5 kite/)
+  await page.click('text=Mark as done');await page.click('text=/^Next:/');assert.match(await page.innerText('#inside .head'),/step \d of 9/)
+  await page.keyboard.press('Escape');assert.equal(await page.innerText('#count'),'1 of 52 done')
+  await page.reload();assert.equal(await page.innerText('#count'),'1 of 52 done')
+  await page.fill('#find','loudness');assert.ok(await page.locator('.clip.hit').count()>0)
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+  await page.goto(url+'?kit=data&done=hook.nope#clip/mix');assert.equal(await page.innerText('#inside h2'),'Balance the mix')
+  await page.keyboard.press('Escape');await page.click('text=Add them');assert.equal(await page.innerText('#count'),'2 of 52 done')
+  await page.goto(url+'#entry/remotion-dev/skills/remotion-captions');await page.reload().catch(()=>{});await page.waitForURL(/directory\.html/);assert.ok(await page.locator('#detail').isVisible())
+  assert.deepEqual(errors,[]);await page.close();console.log('Timeline passed at '+width+'px')
+ }}finally{await browser.close()}
+})()

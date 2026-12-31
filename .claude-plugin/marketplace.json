@@ -12,6 +12,16 @@
       "license": "MIT",
       "keywords": ["video", "animation", "storytelling", "reels", "shorts", "bangla"],
       "skills": ["./skills/paper-story"]
+    },
+    {
+      "name": "video-director",
+      "source": "./",
+      "strict": false,
+      "description": "Guide a video from idea to upload with 52 lessons and 10 project kits.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": ["video", "script", "editing", "captions", "reels", "prompts"],
+      "skills": ["./skills/video-director"]
     }
   ]
 }
