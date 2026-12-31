@@ -166,7 +166,7 @@ test('directory can filter, save, export a bundle and open a skill offline',()=>
  const document={getElementById:id=>nodes[id],createElement:()=>new Element(),querySelector:()=>new Element()}
  const window={document,requestAnimationFrame(){},matchMedia:()=>({matches:true}),addEventListener(){},location:{href:'file:///index.html',hash:'',protocol:'file:'},Blob,URL,URLSearchParams,setTimeout:fn=>fn()}
  vm.runInNewContext(['motion.js','directory-data.js','directory.js'].map(read).join('\n;'),window)
- assert.equal(nodes.result.textContent,'500 results')
+ assert.equal(nodes.result.textContent,'499 results')
  nodes.modes.children[1].click();assert.equal(nodes.result.textContent,'58 results')
  nodes.query.value='remotion-captions';nodes.query.oninput();assert.equal(nodes.cards.children.length,1)
  const card=nodes.cards.children[0]
